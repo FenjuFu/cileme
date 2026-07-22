@@ -1,0 +1,700 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>辞了么 · 打工人续命 App</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="辞了么 · 打工人续命 App：存活签到、上班模拟器、离职资产计算器、职场嘴替。">
+<meta name="theme-color" content="#C9282F">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🫠</text></svg>">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0}
+
+:root{
+  --paper:#F1EBDD; --ink:#25211B; --card:#FBF7EE; --card-2:#F5EFE0;
+  --stamp:#C9282F; --stamp-deep:#9A1B21; --moyu:#2F7C57; --gold:#C79A29;
+  --muted:#8B8271; --line:rgba(37,33,27,.14); --line-strong:rgba(37,33,27,.28);
+  --shadow:0 10px 30px -18px rgba(37,33,27,.5);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --paper:#16151A; --ink:#ECE6D8; --card:#211F25; --card-2:#191820;
+    --stamp:#F2605A; --stamp-deep:#C33B3A; --moyu:#54BE8C; --gold:#E0B84A;
+    --muted:#928A7C; --line:rgba(236,230,216,.14); --line-strong:rgba(236,230,216,.26);
+    --shadow:0 14px 34px -18px rgba(0,0,0,.8);
+  }
+}
+:root[data-theme="light"]{
+  --paper:#F1EBDD; --ink:#25211B; --card:#FBF7EE; --card-2:#F5EFE0;
+  --stamp:#C9282F; --stamp-deep:#9A1B21; --moyu:#2F7C57; --gold:#C79A29;
+  --muted:#8B8271; --line:rgba(37,33,27,.14); --line-strong:rgba(37,33,27,.28);
+  --shadow:0 10px 30px -18px rgba(37,33,27,.5);
+}
+:root[data-theme="dark"]{
+  --paper:#16151A; --ink:#ECE6D8; --card:#211F25; --card-2:#191820;
+  --stamp:#F2605A; --stamp-deep:#C33B3A; --moyu:#54BE8C; --gold:#E0B84A;
+  --muted:#928A7C; --line:rgba(236,230,216,.14); --line-strong:rgba(236,230,216,.26);
+  --shadow:0 14px 34px -18px rgba(0,0,0,.8);
+}
+
+*{box-sizing:border-box}
+html,body{margin:0}
+body{
+  background:var(--paper); color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  -webkit-font-smoothing:antialiased; line-height:1.6; min-height:100dvh;
+}
+
+.app{
+  max-width:460px; margin:0 auto; min-height:100dvh; background:var(--card-2);
+  border-left:1px solid var(--line); border-right:1px solid var(--line);
+  display:flex; flex-direction:column; position:relative;
+}
+@media(min-width:520px){ .app{min-height:calc(100dvh - 48px); margin:24px auto; border:1px solid var(--line); border-radius:22px; overflow:hidden; box-shadow:var(--shadow)} }
+
+header{
+  padding:22px 20px 16px; border-bottom:1px dashed var(--line-strong);
+  display:flex; align-items:center; gap:14px;
+}
+.brand-stamp{
+  border:2.5px solid var(--stamp); color:var(--stamp); border-radius:10px;
+  padding:6px 12px 5px; transform:rotate(-4deg);
+  font-weight:900; font-size:30px; letter-spacing:2px; line-height:1;
+  box-shadow:inset 0 0 0 1px var(--stamp); position:relative; white-space:nowrap;
+}
+.brand-stamp::after{content:"辞";position:absolute;right:-14px;top:-14px;font-size:15px;background:var(--stamp);color:var(--card);width:26px;height:26px;border-radius:50%;display:grid;place-items:center;transform:rotate(8deg);font-weight:900}
+.brand-sub{display:flex;flex-direction:column;gap:2px}
+.brand-sub b{font-size:13px;letter-spacing:.5px}
+.brand-sub span{font-size:11.5px;color:var(--muted);letter-spacing:.3px}
+.theme-btn{margin-left:auto;background:none;border:1px solid var(--line-strong);color:var(--muted);border-radius:9px;width:34px;height:34px;font-size:15px;cursor:pointer;flex:none}
+.theme-btn:hover{color:var(--ink)}
+
+main{flex:1;padding:20px 18px 108px}
+.view{display:none;animation:pop .28s ease}
+.view.on{display:block}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+
+h2.title{font-size:15px;letter-spacing:.4px;margin:0 0 4px;display:flex;align-items:center;gap:8px}
+h2.title .no{font:800 12px/1 ui-monospace,monospace;color:var(--stamp);border:1.5px solid var(--stamp);border-radius:6px;padding:3px 6px}
+.lede{color:var(--muted);font-size:12.5px;margin:0 0 18px}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.card + .card{margin-top:14px}
+
+/* ===== 存活 ===== */
+.streak{text-align:center;padding:26px 18px 22px}
+.streak .big{font:900 64px/1 ui-monospace,monospace;letter-spacing:-2px}
+.streak .big small{font-size:15px;color:var(--muted);font-weight:600;letter-spacing:0}
+.streak .cap{color:var(--muted);font-size:12.5px;margin-top:4px}
+.punch{margin:20px auto 4px;display:block;width:100%;background:var(--stamp);color:#fff;border:none;border-radius:14px;padding:16px;font-size:17px;font-weight:800;letter-spacing:1px;cursor:pointer;box-shadow:0 8px 18px -8px var(--stamp);transition:transform .1s}
+.punch:active{transform:scale(.97)}
+.punch.done{background:var(--moyu);box-shadow:0 8px 18px -8px var(--moyu)}
+.moodrow{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:16px}
+.chip{border:1px solid var(--line-strong);background:none;color:var(--ink);border-radius:999px;padding:7px 13px;font-size:13px;cursor:pointer;transition:.15s}
+.chip:hover{border-color:var(--stamp)}
+.chip.sel{background:var(--stamp);border-color:var(--stamp);color:#fff}
+.meter .lab{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:6px}
+.meter .lab b{color:var(--ink)}
+.track{height:12px;background:var(--card-2);border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.fill{height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--moyu),var(--gold) 55%,var(--stamp));transition:width .5s ease}
+.verdict{margin-top:12px;font-size:13.5px;line-height:1.7;padding:12px 14px;border-left:3px solid var(--stamp);background:var(--card-2);border-radius:0 10px 10px 0}
+
+/* ===== 剧情 ===== */
+.hud{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:14px}
+.hud .h{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 8px;text-align:center}
+.hud .h .k{font-size:10.5px;color:var(--muted);letter-spacing:.3px}
+.hud .h .v{font:800 20px/1.1 ui-monospace,monospace;margin-top:3px}
+.hud .h .v.red{color:var(--stamp)} .hud .h .v.grn{color:var(--moyu)} .hud .h .v.gold{color:var(--gold)}
+.daytag{text-align:center;font-size:11.5px;color:var(--muted);margin:-4px 0 12px;letter-spacing:1px}
+.scene{font-size:15.5px;line-height:1.8;min-height:60px}
+.scene .who{color:var(--stamp);font-weight:700}
+.opts{display:flex;flex-direction:column;gap:9px;margin-top:16px}
+.opt{border:1px solid var(--line-strong);background:var(--card-2);color:var(--ink);border-radius:12px;padding:13px 15px;font-size:14px;text-align:left;cursor:pointer;transition:.15s;line-height:1.5}
+.opt:hover{border-color:var(--stamp);transform:translateY(-1px)}
+.echo{margin-top:14px;font-size:13.5px;line-height:1.7;padding:12px 14px;background:var(--card-2);border-radius:10px;border-left:3px solid var(--gold);display:none}
+.echo.on{display:block;animation:pop .25s ease}
+.ending{text-align:center;padding:26px 18px}
+.ending .em{font-size:52px;line-height:1}
+.ending .ti{font-size:22px;font-weight:900;letter-spacing:1px;margin:10px 0 6px}
+.ending .ti.bad{color:var(--stamp)} .ending .ti.good{color:var(--moyu)} .ending .ti.gold{color:var(--gold)}
+.ending .ds{font-size:14px;line-height:1.75;color:var(--ink);max-width:34ch;margin:0 auto}
+.ending .final{margin-top:14px;font-size:12px;color:var(--muted);font-family:ui-monospace,monospace}
+
+/* ===== 计算器 ===== */
+.field{margin-bottom:13px}
+.field label{display:block;font-size:12.5px;color:var(--muted);margin-bottom:6px;letter-spacing:.3px}
+.field .inp{display:flex;align-items:center;gap:8px;border:1px solid var(--line-strong);border-radius:11px;padding:0 12px;background:var(--card-2)}
+.field .inp:focus-within{border-color:var(--stamp)}
+.field .inp .u{font-size:12px;color:var(--muted);flex:none}
+input[type=number]{flex:1;border:none;background:none;color:var(--ink);font:600 17px/1 ui-monospace,monospace;padding:13px 0;width:100%;outline:none}
+input[type=number]::-webkit-inner-spin-button{opacity:.35}
+.calc-btn{width:100%;background:var(--ink);color:var(--paper);border:none;border-radius:12px;padding:14px;font-size:15px;font-weight:800;letter-spacing:1px;cursor:pointer;margin-top:4px}
+.calc-btn:active{transform:scale(.98)}
+.result{margin-top:16px;display:none}
+.result.on{display:block;animation:pop .3s ease}
+.receipt{background:var(--card);border:1px solid var(--line-strong);border-radius:14px;overflow:hidden;box-shadow:var(--shadow)}
+.receipt .rh{background:var(--ink);color:var(--paper);padding:14px 16px;display:flex;justify-content:space-between;align-items:baseline}
+.receipt .rh b{font-size:14px;letter-spacing:2px}
+.receipt .rh span{font-size:11px;opacity:.7;font-family:ui-monospace,monospace}
+.receipt .rb{padding:16px 18px}
+.stat{display:flex;justify-content:space-between;align-items:baseline;padding:11px 0;border-bottom:1px dashed var(--line)}
+.stat:last-of-type{border-bottom:none}
+.stat .k{font-size:13px;color:var(--muted)}
+.stat .v{font:800 22px/1 ui-monospace,monospace}
+.stat .v small{font-size:12px;color:var(--muted);font-weight:600;margin-left:3px}
+.stat .v.red{color:var(--stamp)} .stat .v.grn{color:var(--moyu)}
+.punchline{margin-top:14px;font-size:13.5px;line-height:1.75;background:var(--card-2);border-radius:10px;padding:13px 15px}
+.stamp-mark{text-align:center;margin-top:14px}
+.stamp-mark span{display:inline-block;border:2.5px solid var(--stamp);color:var(--stamp);transform:rotate(-6deg);border-radius:8px;padding:5px 12px;font-weight:900;letter-spacing:2px;font-size:15px;opacity:.9}
+
+/* ===== 嘴替 ===== */
+textarea{width:100%;border:1px solid var(--line-strong);background:var(--card-2);color:var(--ink);border-radius:12px;padding:13px;font-size:14.5px;font-family:inherit;resize:vertical;min-height:74px;outline:none;line-height:1.6}
+textarea:focus{border-color:var(--stamp)}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}
+.mode{border:1px solid var(--line-strong);background:var(--card);color:var(--ink);border-radius:11px;padding:12px 10px;cursor:pointer;text-align:left;transition:.15s}
+.mode:hover{border-color:var(--stamp);transform:translateY(-1px)}
+.mode b{display:block;font-size:14px;margin-bottom:2px}
+.mode small{color:var(--muted);font-size:11px}
+.reply{margin-top:16px;display:none}
+.reply.on{display:block;animation:pop .3s ease}
+.bubble{background:var(--card);border:1px solid var(--line-strong);border-radius:14px 14px 14px 4px;padding:15px 16px;font-size:15px;line-height:1.8;white-space:pre-wrap}
+.reply-tools{display:flex;gap:9px;margin-top:11px}
+.reply-tools button{flex:1;border:1px solid var(--line-strong);background:var(--card-2);color:var(--ink);border-radius:10px;padding:10px;font-size:13px;font-weight:600;cursor:pointer}
+.reply-tools button:hover{border-color:var(--stamp)}
+.reply-tools button.copied{background:var(--moyu);color:#fff;border-color:var(--moyu)}
+.tag{display:inline-block;font-size:11px;color:var(--stamp);border:1px solid var(--stamp);border-radius:6px;padding:2px 7px;margin-bottom:9px;letter-spacing:.5px}
+.note{margin-top:14px;font-size:11.5px;color:var(--muted);line-height:1.6;background:var(--card-2);border-radius:10px;padding:11px 13px;border:1px dashed var(--line-strong)}
+
+/* share button (shared) */
+.share{width:100%;margin-top:12px;background:none;border:1.5px dashed var(--stamp);color:var(--stamp);border-radius:12px;padding:12px;font-size:14px;font-weight:800;letter-spacing:.5px;cursor:pointer}
+.share:hover{background:var(--stamp);color:#fff;border-style:solid}
+.share:disabled{opacity:.5;cursor:default}
+
+.reset{width:100%;margin-top:10px;background:none;border:1px solid var(--line-strong);color:var(--muted);border-radius:12px;padding:11px;font-size:13px;cursor:pointer}
+.reset:hover{color:var(--ink)}
+
+nav{position:fixed;bottom:0;left:0;right:0;max-width:460px;margin:0 auto;background:var(--card);border-top:1px solid var(--line-strong);display:flex;padding:8px 6px calc(8px + env(safe-area-inset-bottom))}
+@media(min-width:520px){.app nav{position:absolute;bottom:0}}
+.tab{flex:1;background:none;border:none;color:var(--muted);cursor:pointer;padding:8px 2px;border-radius:12px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;letter-spacing:.5px}
+.tab .ic{font-size:20px;line-height:1}
+.tab.on{color:var(--stamp)}
+.foot{text-align:center;color:var(--muted);font-size:10.5px;padding:16px 20px 4px;letter-spacing:.3px;line-height:1.7}
+.hidden-canvas{position:fixed;left:-9999px;top:0}
+</style>
+</head>
+<body>
+
+<div class="app">
+  <header>
+    <div class="brand-stamp">辞了么</div>
+    <div class="brand-sub">
+      <b>打工人续命 App</b>
+      <span>今天，你还没辞职吗？</span>
+    </div>
+    <button class="theme-btn" id="theme" title="切换昼夜（加班模式）">◐</button>
+  </header>
+
+  <main>
+    <!-- 1. 存活 -->
+    <section class="view on" data-view="live">
+      <h2 class="title"><span class="no">01</span> 今日存活签到</h2>
+      <p class="lede">不打卡上班，只打卡「今天还活着，还没辞职」。</p>
+      <div class="card streak">
+        <div class="big" id="days">0<small> 天没跑路</small></div>
+        <div class="cap" id="streakcap">连续苟住的第一天，恭喜。</div>
+        <button class="punch" id="punch">我今天还没辞职 👊</button>
+        <div class="moodrow" id="moods">
+          <button class="chip" data-m="想发疯" data-s="34">🤯 想发疯</button>
+          <button class="chip" data-m="在装死" data-s="20">🫥 在装死</button>
+          <button class="chip" data-m="在摸鱼" data-s="8">🐟 在摸鱼</button>
+          <button class="chip" data-m="已读乱回" data-s="26">📵 已读乱回</button>
+          <button class="chip" data-m="咖啡续命" data-s="30">☕ 咖啡续命</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="meter">
+          <div class="lab"><span>今日发疯指数</span><b id="madnum">—</b></div>
+          <div class="track"><div class="fill" id="madfill"></div></div>
+        </div>
+        <div class="verdict" id="verdict">选一个今天的状态，生成你的职场情绪周报 →</div>
+        <button class="share" id="shareMad">📮 生成发疯周报·存图分享</button>
+      </div>
+    </section>
+
+    <!-- 2. 剧情 -->
+    <section class="view" data-view="story">
+      <h2 class="title"><span class="no">02</span> 上班模拟器</h2>
+      <p class="lede">每天一个荒诞职场事件，你的选择决定结局。班味爆表会出事，钝感力满级能封神。</p>
+      <div class="hud">
+        <div class="h"><div class="k">班味 🫠</div><div class="v red" id="hBan">30</div></div>
+        <div class="h"><div class="k">钝感力 🧱</div><div class="v grn" id="hDun">30</div></div>
+        <div class="h"><div class="k">存款 💰</div><div class="v gold" id="hMoney">8000</div></div>
+      </div>
+      <div class="daytag" id="dayTag">第 1 天 · 共 7 天</div>
+      <div class="card" id="storyCard">
+        <div class="scene" id="scene">又是新的一天。点下面开始你的搬砖人生——</div>
+        <div class="opts" id="opts"><button class="opt" id="startGame">▶ 开始上班（认命）</button></div>
+        <div class="echo" id="echo"></div>
+      </div>
+    </section>
+
+    <!-- 3. 计算器 -->
+    <section class="view" data-view="calc">
+      <h2 class="title"><span class="no">03</span> 离职资产计算器</h2>
+      <p class="lede">你的青春到底值多少钱？裸辞后能当几天咸鱼？</p>
+      <div class="card">
+        <div class="field"><label>税后月薪（元）</label><div class="inp"><span class="u">¥</span><input type="number" id="salary" placeholder="12000" inputmode="numeric"></div></div>
+        <div class="field"><label>在司工龄（年）</label><div class="inp"><input type="number" id="years" placeholder="3" step="0.5" inputmode="decimal"><span class="u">年</span></div></div>
+        <div class="field"><label>日均实际工时（含加班）</label><div class="inp"><input type="number" id="hours" placeholder="10" step="0.5" inputmode="decimal"><span class="u">小时</span></div></div>
+        <div class="field"><label>银行卡余额 / 存款（元）</label><div class="inp"><span class="u">¥</span><input type="number" id="save" placeholder="60000" inputmode="numeric"></div></div>
+        <button class="calc-btn" id="calc">算算这份班值不值得上</button>
+      </div>
+      <div class="result" id="calcResult">
+        <div class="receipt">
+          <div class="rh"><b>青 春 结 算 单</b><span id="ticket">NO.000000</span></div>
+          <div class="rb">
+            <div class="stat"><span class="k">真实时薪（按到手工时）</span><span class="v red" id="rWage">¥0<small>/时</small></span></div>
+            <div class="stat"><span class="k">今年卖出的醒着的时间</span><span class="v" id="rTime">0<small>%</small></span></div>
+            <div class="stat"><span class="k">裸辞后咸鱼续航</span><span class="v grn" id="rFish">0<small>天</small></span></div>
+            <div class="punchline" id="rLine"></div>
+            <div class="stamp-mark"><span id="rStamp">建议再想想</span></div>
+          </div>
+        </div>
+        <button class="share" id="shareCalc">🧾 生成结算单·存图分享</button>
+      </div>
+    </section>
+
+    <!-- 4. 嘴替 -->
+    <section class="view" data-view="mouth">
+      <h2 class="title"><span class="no">04</span> AI 职场嘴替</h2>
+      <p class="lede">把老板/HR 的奇葩语录丢进来，替你把话说完。</p>
+      <div class="card">
+        <textarea id="boss" placeholder="例：把公司当成家 / 这是个锻炼你的好机会 / 年轻人要能吃苦 / 咱们先上线，需求后面再补……"></textarea>
+        <div class="modes">
+          <button class="mode" data-mode="eq"><b>高情商 🙂</b><small>体面得体，滴水不漏</small></button>
+          <button class="mode" data-mode="yy"><b>阴阳怪气 🌗</b><small>笑里藏刀，反手一击</small></button>
+          <button class="mode" data-mode="mad"><b>发疯文学 🤯</b><small>一泻千里，情绪拉满</small></button>
+          <button class="mode" data-mode="letter"><b>辞职信 ✍️</b><small>体面又带点锋芒</small></button>
+        </div>
+      </div>
+      <div class="reply" id="reply">
+        <span class="tag" id="replyTag">高情商</span>
+        <div class="bubble" id="bubble"></div>
+        <div class="reply-tools">
+          <button id="copy">📋 复制</button>
+          <button id="reroll">🎲 换一句</button>
+        </div>
+      </div>
+      <div class="note">当前回复由<b>本地语料库</b>随机生成，离线可用、零成本。接入真模型（任意老板语录实时生成）需要一个后端中转，是免费版和 AI 版的分水岭。</div>
+    </section>
+
+    <p class="foot">辞了么 · 情绪价值 &gt; 功能价值　｜　纯本地运行，不上传任何吐槽<br>候选名：离了个大谱 · 不干了 · 明天不来了</p>
+  </main>
+
+  <nav id="nav">
+    <button class="tab on" data-go="live"><span class="ic">🩹</span>存活</button>
+    <button class="tab" data-go="story"><span class="ic">🎭</span>剧情</button>
+    <button class="tab" data-go="calc"><span class="ic">🧾</span>算账</button>
+    <button class="tab" data-go="mouth"><span class="ic">💬</span>嘴替</button>
+  </nav>
+</div>
+<canvas id="poster" class="hidden-canvas" width="1080" height="1440"></canvas>
+
+<script>
+(function(){
+  "use strict";
+  var $=function(s,r){return (r||document).querySelector(s)};
+  var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+  var pick=function(a){return a[Math.floor(Math.random()*a.length)]};
+  var clamp=function(n,a,b){return Math.max(a,Math.min(b,n))};
+
+  /* ---------- theme ---------- */
+  var root=document.documentElement;
+  function isDark(){var t=root.getAttribute("data-theme");return t?t==="dark":matchMedia("(prefers-color-scheme:dark)").matches}
+  $("#theme").addEventListener("click",function(){root.setAttribute("data-theme",isDark()?"light":"dark")});
+
+  /* ---------- tabs ---------- */
+  $$(".tab").forEach(function(t){
+    t.addEventListener("click",function(){
+      var go=t.getAttribute("data-go");
+      $$(".tab").forEach(function(x){x.classList.toggle("on",x===t)});
+      $$(".view").forEach(function(v){v.classList.toggle("on",v.getAttribute("data-view")===go)});
+      window.scrollTo({top:0,behavior:"smooth"});
+    });
+  });
+
+  /* ================= 存活签到 ================= */
+  var KEY="cileme_v1";
+  function load(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return{}}}
+  function save(o){try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}}
+  function today(){var d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()}
+  function dayDiff(a,b){return Math.round((new Date(b)-new Date(a))/86400000)}
+
+  var st=load(); var moodScore=0, moodName="", curMad=0, curBucket="low", curVerdict="";
+
+  function renderStreak(){
+    var n=st.count||0;
+    $("#days").innerHTML=n+'<small> 天没跑路</small>';
+    var caps=["还没开始，理论上还来得及。","苟住的第 N 天，班味正在渗透。","已经能闻到自己身上的班味了。","你对这份班的感情，只剩惯性。","考虑把工位收拾一下，随时能撤。"];
+    $("#streakcap").textContent=caps[n===0?0:n<3?1:n<8?2:n<20?3:4];
+    var p=$("#punch");
+    if(st.last===today()){p.textContent="今天已确认存活 ✓ 明天见";p.classList.add("done")}
+    else{p.textContent="我今天还没辞职 👊";p.classList.remove("done")}
+  }
+  renderStreak();
+
+  $("#punch").addEventListener("click",function(){
+    var t=today();
+    if(st.last===t){this.textContent="别点了，今天真的还活着 🫠";return}
+    if(st.last&&dayDiff(st.last,t)===1){st.count=(st.count||0)+1}else{st.count=1}
+    st.last=t;save(st);renderStreak();updateMadness(true);
+  });
+
+  var madVerdicts={
+    low:["钝感力拉满，班味在你身上失效了。这种人最后不是升职就是提前退休。","情绪稳定得可疑，建议偷偷更新简历，你已经准备好了。"],
+    mid:["半死不活刚刚好，摸鱼与产出达成微妙平衡。今日 KPI：活着。","还能演，但演技开始下滑。周五五点的会议要小心。"],
+    high:["发疯指数超标。系统建议：厕所是你的私人疗养院，多去几趟。","班味浓度已达临界，再吸一口就要触发『被优化』结局。","情绪已越过临界点。本 App 郑重建议：把辞职信存进草稿箱，随时能发。"]
+  };
+  function updateMadness(punched){
+    var base=st.last===today()?12:0;
+    var m=clamp(base+Math.min((st.count||0)*2,26)+moodScore,0,100);
+    if(!moodName&&!punched&&!st.last)return;
+    curMad=m;
+    $("#madfill").style.width=m+"%"; $("#madnum").textContent=m+" / 100";
+    curBucket=m<30?"low":m<66?"mid":"high";
+    curVerdict=pick(madVerdicts[curBucket]);
+    $("#verdict").innerHTML=curVerdict+(moodName?"　·　今日状态：「"+moodName+"」":"");
+  }
+  $$("#moods .chip").forEach(function(c){
+    c.addEventListener("click",function(){
+      $$("#moods .chip").forEach(function(x){x.classList.toggle("sel",x===c)});
+      moodScore=+c.getAttribute("data-s");moodName=c.getAttribute("data-m");updateMadness(false);
+    });
+  });
+
+  /* ================= 上班模拟器 ================= */
+  var G, EVENTS=[
+    {t:'周五下午五点，老板在群里发：<span class="who">「大家辛苦了，我们开个简短的同步会。」</span>',o:[
+      {x:"硬着头皮进会，一开两小时",b:14,d:-4,m:0,r:"两小时后天已经黑了，你连晚饭都成了加班餐。班味 +14。"},
+      {x:'回「信号不太好，我看下纪要」然后跑路',b:-4,d:12,m:0,r:"你成功用一句话消失在人海。钝感力 +12。"},
+      {x:"已读，回个「收到马上来」，继续摸鱼",b:2,d:10,m:0,r:"『马上』是打工人最伟大的时间单位。钝感力 +10。"}
+    ]},
+    {t:'老板语重心长：<span class="who">「把公司当成家，我们是一家人。」</span>',o:[
+      {x:"感动落泪，主动申请加班到深夜",b:20,d:-6,m:200,r:"家人是不发加班费的，但绩效给了你 200 块安慰。班味 +20。"},
+      {x:'反问「那家里的房贷，公司帮还吗？」',b:-6,d:18,m:0,r:"全场安静了三秒。你赢了气势，输了印象分，但钝感力 +18。"},
+      {x:"保持围笑，不接话",b:4,d:6,m:0,r:"沉默是打工人的高级修养。平安度过。"}
+    ]},
+    {t:'群里 @所有人：<span class="who">「这个线上问题，谁来跟一下？」</span>',o:[
+      {x:"秒回「我来」，当了救火队长",b:12,d:-4,m:400,r:"火扑灭了，绩效 +400，你的头发 -400 根。班味 +12。"},
+      {x:"装死 30 秒，等别人先冒头",b:-2,d:10,m:0,r:"果然有更急的老实人接了。钝感力 +10。"},
+      {x:"直接已读不回，手机扣过来",b:0,d:16,m:0,r:"世界清净了。风险与收益并存，钝感力 +16。"}
+    ]},
+    {t:'HR 笑眯眯敲你：<span class="who">「有空吗？聊聊你的职业规划～」</span>',o:[
+      {x:"掏心掏肺讲三年规划",b:16,d:-6,m:0,r:"你越认真，越像在给自己写述职报告。班味 +16。"},
+      {x:'直球「是要优化我吗？直接说」',b:-4,d:16,m:0,r:"HR 被你问懵了。主动权到手，钝感力 +16。"},
+      {x:"太极推手，什么都说等于没说",b:2,d:8,m:0,r:"你把一场谈话变成了呼吸练习。钝感力 +8。"}
+    ]},
+    {t:'又到周报时间。<span class="who">领导要求「详实、有亮点、可量化」。</span>',o:[
+      {x:"熬夜认真写，配三张图表",b:14,d:-4,m:0,r:"没人会看第二眼，但你对得起自己。班味 +14。"},
+      {x:"让 AI 生成一堆漂亮废话",b:-2,d:12,m:0,r:"『赋能』『抓手』『闭环』一键拉满，完美交差。钝感力 +12。"},
+      {x:"复制上周的，改个日期",b:2,d:14,m:0,r:"周报的本质是复制粘贴的艺术。钝感力 +14。"}
+    ]},
+    {t:'同事把锅甩过来：<span class="who">「这块当时是你对接的吧？」</span>',o:[
+      {x:"算了，忍下来自己扛",b:22,d:-8,m:0,r:"老实人的尽头是背锅侠。班味 +22，血压 +∞。"},
+      {x:"翻出聊天记录，邮件抄送所有人",b:-4,d:16,m:300,r:"证据面前甩锅失败，你的专业度 +1，绩效 +300。钝感力 +16。"},
+      {x:"当场对线，不装了",b:8,d:6,m:0,r:"办公室多云转暴雨。爽是爽了，班味也 +8。"}
+    ]},
+    {t:'老板画了个大饼：<span class="who">「明年公司上市，大家财务自由！」</span>',o:[
+      {x:"两眼放光，选择相信",b:16,d:-6,m:0,r:"饼很大，可惜不能吃。班味 +16。"},
+      {x:'淡定「那期权协议先给我签了呗」',b:-4,d:18,m:0,r:"老板的笑容凝固了。钝感力 +18。"},
+      {x:"点头微笑，心里已读不回",b:0,d:10,m:0,r:"你听过的饼，能开一家烘焙店了。钝感力 +10。"}
+    ]},
+    {t:'团建定在周六，<span class="who">「自愿参加，但最好都来」。</span>',o:[
+      {x:"牺牲周末，全程陪笑",b:18,d:-6,m:-200,r:"周末没了，还随了 200 份子钱。班味 +18。"},
+      {x:"提前请假，理由是「家里有事」",b:-2,d:12,m:0,r:"最万能的理由，最清净的周末。钝感力 +12。"},
+      {x:"当天临时「发烧」",b:0,d:14,m:0,r:"影帝级表演，无人拆穿。钝感力 +14。"}
+    ]},
+    {t:'到点下班，老板恰好走过你工位，<span class="who">扫了一眼。</span>',o:[
+      {x:"默默把包放下，假装还在忙",b:16,d:-6,m:0,r:"表演性加班，观众只有一个，但足够了。班味 +16。"},
+      {x:"背包一甩，「老板再见」头也不回",b:-4,d:16,m:0,r:"下班是我的基本人权。钝感力 +16。"},
+      {x:"去趟厕所躲十分钟再走",b:2,d:10,m:0,r:"厕所，打工人最后的自由领土。钝感力 +10。"}
+    ]}
+  ];
+
+  function newGame(){G={ban:30,dun:30,money:8000,day:1,total:7,used:[],over:false}}
+  function drawHud(){
+    $("#hBan").textContent=Math.round(G.ban);
+    $("#hDun").textContent=Math.round(G.dun);
+    $("#hMoney").textContent=Math.round(G.money);
+    $("#dayTag").textContent=G.over?"结局揭晓":"第 "+G.day+" 天 · 共 "+G.total+" 天";
+  }
+  function nextEvent(){
+    if(G.day>G.total){return ending("survive")}
+    var pool=EVENTS.map(function(_,i){return i}).filter(function(i){return G.used.indexOf(i)<0});
+    if(!pool.length){G.used=[];pool=EVENTS.map(function(_,i){return i})}
+    var idx=pick(pool);G.used.push(idx);var ev=EVENTS[idx];
+    $("#scene").innerHTML=ev.t;
+    $("#echo").classList.remove("on");
+    var box=$("#opts");box.innerHTML="";
+    ev.o.forEach(function(op){
+      var b=document.createElement("button");b.className="opt";b.textContent=op.x;
+      b.addEventListener("click",function(){choose(op)});
+      box.appendChild(b);
+    });
+  }
+  function choose(op){
+    G.ban=clamp(G.ban+op.b,0,120);
+    G.dun=clamp(G.dun+op.d,0,120);
+    G.money=Math.max(G.money+(op.m||0),0);
+    drawHud();
+    var e=$("#echo");e.textContent=op.r;e.classList.add("on");
+    // check extreme endings
+    if(G.ban>=100)return ending("burnout");
+    if(G.dun>=100)return ending("zen");
+    if(G.money>=30000)return ending("rich");
+    G.day++;
+    var box=$("#opts");box.innerHTML="";
+    var b=document.createElement("button");b.className="opt";
+    b.textContent=G.day>G.total?"▶ 查看我的职场结局":"▶ 第 "+G.day+" 天，继续搬砖";
+    b.addEventListener("click",nextEvent);box.appendChild(b);
+    drawHud();
+  }
+
+  var ENDINGS={
+    burnout:{em:"🫠",cls:"bad",ti:"班味浓度爆表",ds:"你把自己活成了公司的耗材。系统监测到你已连续微笑加班，触发 Bad Ending：建议立刻请假就医，人不是电池。",stamp:"以命换钱·不值"},
+    zen:{em:"🧱",cls:"good",ti:"钝感力封神",ds:"班味在你身上彻底失效。老板的饼你一口不吃，PUA 对你已读不回。隐藏结局解锁：提前退休 / 转身创业逆袭。",stamp:"六根清净·封神"},
+    rich:{em:"💰",cls:"gold",ti:"财务自由·辞了吧",ds:"绩效与副业双开花，存款突破临界。你不再需要这份班了——现在轮到你挑公司。",stamp:"有钱任性·辞了"},
+    survive:null
+  };
+  function ending(type){
+    G.over=true;drawHud();
+    var e;
+    if(type==="survive"){
+      e = G.dun>=G.ban
+        ? {em:"🐟",cls:"good",ti:"资深摸鱼大师",ds:"七天平安落地，钝感力压过班味。你参透了职场终极奥义：活着，比什么都强。明天，继续。",stamp:"摸鱼有道·续命"}
+        : {em:"🐂",cls:"bad",ti:"资深牛马",ds:"七天你都扛下来了，代价是班味压过了钝感力。恭喜转正为资深牛马，明天工位见。",stamp:"任劳任怨·牛马"};
+    }else{e=ENDINGS[type]}
+    lastEnding=e;
+    var box=$("#storyCard");
+    box.innerHTML=
+      '<div class="ending"><div class="em">'+e.em+'</div>'+
+      '<div class="ti '+e.cls+'">'+e.ti+'</div>'+
+      '<div class="ds">'+e.ds+'</div>'+
+      '<div class="final">最终 · 班味 '+Math.round(G.ban)+' ｜ 钝感力 '+Math.round(G.dun)+' ｜ 存款 ¥'+Math.round(G.money)+'</div>'+
+      '<button class="share" id="shareStory">🎭 生成结局海报·存图分享</button>'+
+      '<button class="reset" id="again">↻ 再上一天班</button></div>';
+    $("#shareStory").addEventListener("click",shareStory);
+    $("#again").addEventListener("click",startStory);
+  }
+  var lastEnding=null;
+  function startStory(){
+    newGame();drawHud();
+    $("#storyCard").innerHTML='<div class="scene" id="scene"></div><div class="opts" id="opts"></div><div class="echo" id="echo"></div>';
+    nextEvent();
+  }
+  function bootStory(){newGame();drawHud();$("#startGame").addEventListener("click",startStory)}
+  bootStory();
+
+  /* ================= 计算器 ================= */
+  function fmt(n){return n.toLocaleString("zh-CN")}
+  var calcData=null;
+  $("#calc").addEventListener("click",function(){
+    var salary=+$("#salary").value||0, years=+$("#years").value||0,
+        hours=+$("#hours").value||8, saved=+$("#save").value||0;
+    if(salary<=0){$("#salary").focus();return}
+    var monthHours=21.75*hours, wage=salary/monthHours,
+        soldPct=Math.round(hours/16*100),
+        monthlyBurn=Math.max(salary*0.6,2500),
+        fishDays=Math.round(saved/monthlyBurn*30),
+        compMonths=Math.min(Math.floor(years)+1,12), comp=Math.round(salary*compMonths),
+        ticket="NO."+String(Math.abs((salary*7+saved*13+hours*31)%1000000)).padStart(6,"0");
+    $("#rWage").innerHTML="¥"+wage.toFixed(1)+'<small>/时</small>';
+    $("#rTime").innerHTML=soldPct+'<small>%</small>';
+    $("#rFish").innerHTML=fmt(fishDays)+'<small>天</small>';
+    $("#ticket").textContent=ticket;
+    var line,stamp;
+    if(fishDays<45){line="存款只够咸鱼 "+fishDays+" 天，裸辞是勇士行为。真要走，先把这 <b>约 ¥"+fmt(comp)+"</b> 的 N+1 赔偿谈明白，别做冤大头。";stamp="再忍忍·攒钱";}
+    else if(fishDays<180){line="你已攒下 "+Math.round(fishDays/30)+" 个月的咸鱼额度，够 gap 一阵了。每天卖掉 <b>"+soldPct+"%</b> 的清醒时间换这点时薪，值不值你心里有数。";stamp="可以骑驴找马";}
+    else{line="咸鱼续航 "+Math.round(fishDays/30)+" 个月，财务自由的雏形已现。人生苦短，"+soldPct+"% 的清醒时间不该都交给工位。";stamp="辞了吧·你配";}
+    $("#rLine").innerHTML=line;$("#rStamp").textContent=stamp;
+    calcData={wage:wage.toFixed(1),soldPct:soldPct,fishDays:fmt(fishDays),ticket:ticket,line:line.replace(/<[^>]+>/g,""),stamp:stamp};
+    $("#calcResult").classList.add("on");
+    $("#calcResult").scrollIntoView({behavior:"smooth",block:"nearest"});
+  });
+
+  /* ================= 嘴替 ================= */
+  var TAGS={eq:"高情商",yy:"阴阳怪气",mad:"发疯文学",letter:"辞职信"};
+  var BANK={
+    eq:["谢谢您的信任，我先评估一下现有优先级，把时间和产出对齐好了同步给您，避免判断失误影响大盘。","我理解您的期待。为了对结果负责，我想先明确一下范围和验收标准，这样交付的东西才不辜负这份重视。","收到，这个我记下了。基于目前的排期，如果要加这块，可能需要您帮忙拉齐一下资源，我来落地执行。","您说得有道理。我把它拆成能落地的几步，先做确定性最高的部分，剩下的等信息补齐再推进，稳妥一些。"],
+    yy:["把公司当家啊——好的，那家里是不是也该发点年终奖，毕竟一家人不说两家话。","锻炼我是吧，那可太谢谢了，就是这锻炼强度，工伤认定得走一下吗？","『先上线需求后补』我懂，就像先结婚再谈恋爱，主打一个信任先行、风险后置。","年轻人要能吃苦——您说得对，我这就把苦吃完，顺便把您那份也吃了，反正我年轻。","『这是个好机会』我信，毕竟每次好机会都精准绕开涨薪，直奔加班而来。"],
+    mad:["好啊好啊都可以啊反正我一个人当三个人用又不是不行工资照发三分之一我图的就是这个成长图的就是这个班味图的就是下班路上被晚风吹散的最后一点尊严！！","我不是来上班的我是来体验人间疾苦顺便验证一下人的忍耐上限到底在哪原来是没有上限的原来可以一直加原来我也可以是电！！！","行行行您说得都对天大地大老板最大需求最活生生的人最不重要我这就把自己格式化重装成一个没有情绪只会交付的机器嗡嗡嗡——","把公司当家?那我要请一个不想回家的假因为家里有个天天开会到五点半的爹和一个把画饼当早餐的妈！！"]
+  };
+  var LETTER=[
+"尊敬的领导：\n\n感谢公司这段时间给予的『成长机会』，它们确实让我快速成长为一个更清醒的人。\n经过认真评估自己的时薪、发疯指数与咸鱼续航天数，我决定把接下来的时间还给自己。\n\n工作我会站好最后一班岗、做好交接，好聚好散。\n愿公司继续把梦想画在墙上，也愿每位同事早日看清墙的厚度。\n\n此致\n敬礼\n一个决定不当电池的打工人",
+"领导好：\n\n这封信我在草稿箱存了很久，今天终于点了发送。\n不是不够努力，而是想通了：这份班能给我的已经给完了；它拿走的，我不想再给了。\n\n剩余工作我会认真交接，确保项目平稳。感谢同行的每位战友。\n祝公司业务蒸蒸日上，也祝我，早日睡到自然醒。\n\n此致\n敬礼"
+  ];
+  function tuneLetter(boss){var b=pick(LETTER);if(boss)b=b.replace("『成长机会』","『"+boss.slice(0,14)+"』式的成长机会");return b}
+  var lastMode=null;
+  function genReply(mode){
+    lastMode=mode;var boss=$("#boss").value.trim();var txt;
+    if(mode==="letter"){txt=tuneLetter(boss)}
+    else{txt=pick(BANK[mode]);
+      if(boss&&mode==="yy")txt="他说：「"+boss.slice(0,20)+"」\n我说："+txt;
+      else if(boss&&mode==="mad")txt="就因为一句「"+boss.slice(0,16)+"」，"+txt;}
+    $("#replyTag").textContent=TAGS[mode];$("#bubble").textContent=txt;
+    $("#reply").classList.add("on");$("#reply").scrollIntoView({behavior:"smooth",block:"nearest"});
+  }
+  $$(".mode").forEach(function(b){b.addEventListener("click",function(){genReply(b.getAttribute("data-mode"))})});
+  $("#reroll").addEventListener("click",function(){if(lastMode)genReply(lastMode)});
+  $("#copy").addEventListener("click",function(){
+    var self=this,t=$("#bubble").textContent;
+    var done=function(){self.textContent="✓ 已复制";self.classList.add("copied");setTimeout(function(){self.textContent="📋 复制";self.classList.remove("copied")},1400)};
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,done)}else{done()}
+  });
+
+  /* ================= 海报生成 + 存图 ================= */
+  var cvs=$("#poster"), ctx=cvs.getContext("2d");
+  var THEMES={
+    light:{bg:"#F1EBDD",bg2:"#FBF7EE",ink:"#25211B",muted:"#8B8271",stamp:"#C9282F",line:"rgba(37,33,27,.18)"},
+    dark:{bg:"#16151A",bg2:"#211F25",ink:"#ECE6D8",muted:"#928A7C",stamp:"#F2605A",line:"rgba(236,230,216,.2)"}
+  };
+  function roundRect(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
+  function wrap(text,x,y,maxW,lh){
+    var chars=text.split(""),line="",yy=y;
+    for(var i=0;i<chars.length;i++){var test=line+chars[i];
+      if(ctx.measureText(test).width>maxW&&line){ctx.fillText(line,x,yy);line=chars[i];yy+=lh}else{line=test}}
+    if(line)ctx.fillText(line,x,yy);return yy;
+  }
+  var CF='-apple-system,"PingFang SC","Microsoft YaHei",sans-serif';
+  var MF='ui-monospace,Menlo,Consolas,monospace';
+
+  // spec:{kind, headline, big, bigUnit, rows:[[k,v]], quote, stamp}
+  function drawPoster(spec){
+    var T=THEMES[isDark()?"dark":"light"];
+    ctx.clearRect(0,0,1080,1440);
+    ctx.fillStyle=T.bg;ctx.fillRect(0,0,1080,1440);
+    // outer plate
+    ctx.fillStyle=T.bg2;roundRect(56,56,968,1328,40);ctx.fill();
+    ctx.strokeStyle=T.line;ctx.lineWidth=2;roundRect(56,56,968,1328,40);ctx.stroke();
+
+    // header stamp logo
+    ctx.save();ctx.translate(150,190);ctx.rotate(-0.06);
+    ctx.strokeStyle=T.stamp;ctx.lineWidth=6;roundRect(-14,-58,250,104,18);ctx.stroke();
+    ctx.fillStyle=T.stamp;ctx.font="900 74px "+CF;ctx.textBaseline="middle";ctx.fillText("辞了么",8,-4);
+    ctx.restore();
+    ctx.fillStyle=T.muted;ctx.font="500 26px "+CF;ctx.textAlign="left";ctx.textBaseline="alphabetic";
+    ctx.fillText("打工人续命 App · "+spec.kind,150,290);
+
+    // divider
+    ctx.strokeStyle=T.line;ctx.beginPath();ctx.setLineDash([10,10]);ctx.moveTo(150,330);ctx.lineTo(930,330);ctx.stroke();ctx.setLineDash([]);
+
+    // headline
+    ctx.fillStyle=T.ink;ctx.font="800 44px "+CF;
+    var hy=wrap(spec.headline,150,400,780,64);
+
+    // big number
+    ctx.fillStyle=T.stamp;ctx.font="900 150px "+MF;ctx.textAlign="center";
+    ctx.fillText(spec.big,540,hy+230);
+    if(spec.bigUnit){ctx.fillStyle=T.muted;ctx.font="600 40px "+CF;ctx.fillText(spec.bigUnit,540,hy+290)}
+    ctx.textAlign="left";
+
+    // rows
+    var ry=hy+380;
+    (spec.rows||[]).forEach(function(row){
+      ctx.fillStyle=T.muted;ctx.font="500 30px "+CF;ctx.fillText(row[0],150,ry);
+      ctx.fillStyle=T.ink;ctx.font="800 34px "+MF;ctx.textAlign="right";ctx.fillText(row[1],930,ry);ctx.textAlign="left";
+      ctx.strokeStyle=T.line;ctx.beginPath();ctx.setLineDash([6,8]);ctx.moveTo(150,ry+24);ctx.lineTo(930,ry+24);ctx.stroke();ctx.setLineDash([]);
+      ry+=76;
+    });
+
+    // quote box
+    if(spec.quote){
+      ry+=14;
+      ctx.fillStyle=T.bg;roundRect(150,ry-6,780,0,0);
+      ctx.fillStyle=T.ink;ctx.font="500 30px "+CF;
+      var qy=wrap(spec.quote,150,ry+34,780,46);
+      ry=qy+40;
+    }
+
+    // stamp mark
+    if(spec.stamp){
+      ctx.save();ctx.translate(540,1250);ctx.rotate(-0.09);
+      ctx.strokeStyle=T.stamp;ctx.lineWidth=5;
+      var sw=ctx.measureText?0:0;ctx.font="900 46px "+CF;
+      var tw=ctx.measureText(spec.stamp).width+56;
+      roundRect(-tw/2,-42,tw,84,14);ctx.stroke();
+      ctx.fillStyle=T.stamp;ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(spec.stamp,0,2);
+      ctx.restore();ctx.textAlign="left";ctx.textBaseline="alphabetic";
+    }
+    // footer
+    ctx.fillStyle=T.muted;ctx.font="500 24px "+CF;ctx.textAlign="center";
+    ctx.fillText("辞了么 · 今天你还没辞职吗？",540,1350);ctx.textAlign="left";
+  }
+
+  // 托管在 claude.ai Artifact 时走 downloads 能力（需用户确认）；
+  // 独立部署（GitHub Pages / 本地打开）时退回浏览器原生下载。
+  function deliver(blob,filename){
+    if(window.claude&&window.claude.downloads){
+      return window.claude.downloads.save({filename:filename,data:blob});
+    }
+    return new Promise(function(res){
+      var url=URL.createObjectURL(blob),a=document.createElement("a");
+      a.href=url;a.download=filename;document.body.appendChild(a);a.click();
+      document.body.removeChild(a);setTimeout(function(){URL.revokeObjectURL(url)},1000);
+      res({status:"saved"});
+    });
+  }
+  function savePoster(spec,filename,btn){
+    drawPoster(spec);
+    var orig=btn?btn.textContent:"";if(btn){btn.textContent="生成中…";btn.disabled=true}
+    cvs.toBlob(function(blob){
+      if(!blob){if(btn){btn.textContent="生成失败";btn.disabled=false}return}
+      deliver(blob,filename).then(function(){
+        if(btn){btn.textContent="✓ 已存图";setTimeout(function(){btn.textContent=orig;btn.disabled=false},1800)}
+      },function(err){
+        if(btn){btn.textContent=(err&&err.code==="declined")?"已取消":"存图失败";setTimeout(function(){btn.textContent=orig;btn.disabled=false},1800)}
+      });
+    },"image/png");
+  }
+
+  $("#shareMad").addEventListener("click",function(){
+    if(!curVerdict){$("#verdict").innerHTML="先选一个今天的状态，再生成周报 →";return}
+    savePoster({
+      kind:"发疯周报",
+      headline:"我这周的职场发疯实录",
+      big:curMad,bigUnit:"/ 100　发疯指数",
+      rows:[["连续没跑路",(st.count||0)+" 天"],["今日状态",moodName||"未选"],["班味诊断",curBucket==="high"?"浓度超标":curBucket==="mid"?"半死不活":"钝感封神"]],
+      quote:curVerdict,
+      stamp:curBucket==="high"?"建议辞了":curBucket==="mid"?"再苟一苟":"心态稳健"
+    },"辞了么-发疯周报.png",this);
+  });
+
+  $("#shareCalc").addEventListener("click",function(){
+    if(!calcData){return}
+    savePoster({
+      kind:"青春结算单",
+      headline:"我的青春，结算单来了",
+      big:"¥"+calcData.wage,bigUnit:"元 / 小时　真实时薪",
+      rows:[["今年卖掉的清醒时间",calcData.soldPct+" %"],["裸辞后咸鱼续航",calcData.fishDays+" 天"],["单据编号",calcData.ticket]],
+      quote:calcData.line,
+      stamp:calcData.stamp
+    },"辞了么-青春结算单.png",this);
+  });
+
+  function shareStory(){
+    if(!lastEnding)return;var e=lastEnding;var btn=$("#shareStory");
+    savePoster({
+      kind:"上班模拟器·结局",
+      headline:"我的七天职场结局：",
+      big:e.em,bigUnit:e.ti,
+      rows:[["班味 🫠",Math.round(G.ban)+""],["钝感力 🧱",Math.round(G.dun)+""],["存款 💰","¥"+Math.round(G.money)]],
+      quote:e.ds,
+      stamp:e.stamp
+    },"辞了么-职场结局.png",btn);
+  }
+})();
+</script>
+</body>
+</html>
