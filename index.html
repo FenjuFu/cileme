@@ -287,7 +287,7 @@ nav{position:fixed;bottom:0;left:0;right:0;max-width:460px;margin:0 auto;backgro
           <button id="reroll">🎲 换一句</button>
         </div>
       </div>
-      <div class="note">当前回复由<b>本地语料库</b>随机生成，离线可用、零成本。接入真模型（任意老板语录实时生成）需要一个后端中转，是免费版和 AI 版的分水岭。</div>
+      <div class="note">配好 <b>worker/</b> 后端后，这里由真模型实时生成，任意老板语录都能接。未配置或后端不可用时自动回退到<b>本地语料库</b>，离线也能用。</div>
     </section>
 
     <p class="foot">辞了么 · 情绪价值 &gt; 功能价值　｜　纯本地运行，不上传任何吐槽<br>候选名：离了个大谱 · 不干了 · 明天不来了</p>
@@ -305,6 +305,11 @@ nav{position:fixed;bottom:0;left:0;right:0;max-width:460px;margin:0 auto;backgro
 <script>
 (function(){
   "use strict";
+
+  // 嘴替后端地址。填上 worker/ 部署后的 URL 即可接入真模型；
+  // 留空则整站离线运行，嘴替回退到本地语料库。
+  var API_BASE = "";
+
   var $=function(s,r){return (r||document).querySelector(s)};
   var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
   var pick=function(a){return a[Math.floor(Math.random()*a.length)]};
@@ -536,15 +541,43 @@ nav{position:fixed;bottom:0;left:0;right:0;max-width:460px;margin:0 auto;backgro
 "领导好：\n\n这封信我在草稿箱存了很久，今天终于点了发送。\n不是不够努力，而是想通了：这份班能给我的已经给完了；它拿走的，我不想再给了。\n\n剩余工作我会认真交接，确保项目平稳。感谢同行的每位战友。\n祝公司业务蒸蒸日上，也祝我，早日睡到自然醒。\n\n此致\n敬礼"
   ];
   function tuneLetter(boss){var b=pick(LETTER);if(boss)b=b.replace("『成长机会』","『"+boss.slice(0,14)+"』式的成长机会");return b}
-  var lastMode=null;
+  function localReply(mode,boss){
+    if(mode==="letter")return tuneLetter(boss);
+    var txt=pick(BANK[mode]);
+    if(boss&&mode==="yy")return "他说：「"+boss.slice(0,20)+"」\n我说："+txt;
+    if(boss&&mode==="mad")return "就因为一句「"+boss.slice(0,16)+"」，"+txt;
+    return txt;
+  }
+  function show(mode,txt,tag){
+    $("#replyTag").textContent=tag||TAGS[mode];
+    $("#bubble").textContent=txt;
+    $("#reply").classList.add("on");
+    $("#reply").scrollIntoView({behavior:"smooth",block:"nearest"});
+  }
+
+  var lastMode=null,busy=false;
   function genReply(mode){
-    lastMode=mode;var boss=$("#boss").value.trim();var txt;
-    if(mode==="letter"){txt=tuneLetter(boss)}
-    else{txt=pick(BANK[mode]);
-      if(boss&&mode==="yy")txt="他说：「"+boss.slice(0,20)+"」\n我说："+txt;
-      else if(boss&&mode==="mad")txt="就因为一句「"+boss.slice(0,16)+"」，"+txt;}
-    $("#replyTag").textContent=TAGS[mode];$("#bubble").textContent=txt;
-    $("#reply").classList.add("on");$("#reply").scrollIntoView({behavior:"smooth",block:"nearest"});
+    if(busy)return;
+    lastMode=mode;
+    var boss=$("#boss").value.trim();
+    if(!API_BASE){ show(mode,localReply(mode,boss)); return; }
+    if(!boss&&mode!=="letter"){ show(mode,"先把老板那句话粘进来 👆"); return; }
+
+    busy=true;
+    show(mode,"正在组织语言…","生成中");
+    fetch(API_BASE.replace(/\/$/,"")+"/api/mouthpiece",{
+      method:"POST",
+      headers:{"content-type":"application/json"},
+      body:JSON.stringify({quote:boss,mode:mode})
+    }).then(function(r){
+      return r.json().then(function(d){ return {ok:r.ok,data:d} });
+    }).then(function(res){
+      if(res.ok&&res.data&&res.data.text){ show(mode,res.data.text,res.data.label); }
+      else if(res.data&&res.data.error==="rate_limited"){ show(mode,res.data.message); }
+      else { show(mode,localReply(mode,boss),TAGS[mode]+" · 离线"); }
+    }).catch(function(){
+      show(mode,localReply(mode,boss),TAGS[mode]+" · 离线");
+    }).then(function(){ busy=false; });
   }
   $$(".mode").forEach(function(b){b.addEventListener("click",function(){genReply(b.getAttribute("data-mode"))})});
   $("#reroll").addEventListener("click",function(){if(lastMode)genReply(lastMode)});

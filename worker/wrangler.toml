@@ -1,0 +1,17 @@
+name = "cileme-api"
+main = "src/index.js"
+compatibility_date = "2026-07-22"
+compatibility_flags = ["nodejs_compat"]
+
+[vars]
+# 逗号分隔的前端来源白名单。留空表示放行任意来源（仅本地开发时可接受）。
+ALLOWED_ORIGINS = ""
+# 每 IP 每分钟允许的请求数，仅在绑定了下面的 KV 后生效。
+RATE_LIMIT_PER_MIN = "20"
+
+# 限流用的 KV。不绑定也能跑，只是没有限流。
+# 先执行：wrangler kv namespace create RATE_LIMIT
+# 再把返回的 id 填进来并取消注释。
+# [[kv_namespaces]]
+# binding = "RATE_LIMIT"
+# id = "在这里填 KV namespace id"
