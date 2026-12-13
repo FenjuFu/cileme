@@ -1,62 +1,59 @@
 # 辞了么
 
-> 打工人续命 App —— 今天，你还没辞职吗？
+**「明早九点要，今晚能不能再出三版？」**
 
-一个职场荒诞题材的极简互动 Web App。零依赖、纯前端、单文件，打开即用。
+在聊天框里打了个「好」，又删了。把这句话丢给辞了么，先看一眼「发疯文学」，笑完再切到「高情商」，问清楚明早到底要交哪一版。
 
-产品内核不是「好用」，而是「好玩」和「解压」：把职场里那些说不出口的荒诞瞬间，
-做成能玩、能算、能截图发出去的东西。
+[在线体验](https://cileme.awesome-astron-workflow.dev/) · [Android 测试版](https://github.com/FenjuFu/cileme/releases/tag/v0.1.0) · [端侧模型](#在手机上运行-spark) · [自行部署](#自行部署)
 
-## 四个模块
+| 今日存活 | 上班模拟器 | 离职算账 | AI 职场嘴替 |
+| :---: | :---: | :---: | :---: |
+| ![签到和心情](docs/today.png) | ![选择如何应对](docs/story.png) | ![结算时薪与存款](docs/calc.png) | ![Spark 生成的回复](docs/reply.png) |
 
-| 模块 | 说明 |
-| --- | --- |
-| 🩹 **今日存活签到** | 不打卡上班，只打卡「今天还活着，还没辞职」。记录连续天数、今日状态，生成发疯指数与职场情绪周报。 |
-| 🎭 **上班模拟器** | 荒诞职场事件 × 分支选择 × 三属性（班味 / 钝感力 / 存款）。班味爆表触发 Bad Ending，钝感力满级解锁隐藏结局。 |
-| 🧾 **离职资产计算器** | 输入月薪、工龄、日均工时、存款，算出真实时薪、卖掉了多少清醒时间、裸辞后的咸鱼续航天数，以及 N+1 赔偿粗估。 |
-| 💬 **职场嘴替** | 把老板 / HR 的奇葩语录丢进来，生成高情商、阴阳怪气、发疯文学、辞职信四种回复。 |
+*网页版手机尺寸截图，使用示例输入。*
 
-三处结果（发疯周报 / 青春结算单 / 职场结局）都可**一键生成竖版海报并存图**，
-为社交平台的截图分享而设计。
+## 今天想怎么过
 
-## 运行
+- **签到**　挑一个今天的状态，看看连续多少天没跑路，生成一张情绪周报。
+- **玩一局**　在职场事件里做选择。班味、钝感力和存款会跟着变，试试看能不能打出隐藏结局。
+- **算一笔账**　填入月薪、工龄、工时和存款，看看实际时薪和存款能撑几天。结算单里的 N+1 是简化估算。
+- **找个嘴替**　高情商、阴阳怪气、发疯文学、辞职信，选一种口吻生成草稿。可以换一句、复制，再决定发不发。
 
-无需构建、无需安装依赖，直接打开：
+情绪周报、剧情结局和结算单都能存成 1080 × 1440 的 PNG。分享结算单前记得检查金额。
 
-```bash
-start index.html
+## 选一种运行方式
+
+| 入口 | 嘴替如何生成 | 数据去向 |
+| --- | --- | --- |
+| [在线版](https://cileme.awesome-astron-workflow.dev/) | 讯飞 MaaS · Spark-X2.6-4B | 点击风格或换一句时发送输入和风格。勾选「仅用本地语料」可关闭云端生成 |
+| Android ARM64 | 导入 GGUF 后使用 llama.cpp 在手机上推理 | APK 不申请联网权限，模型副本保存在应用私有目录 |
+| 双击下载的 `index.html` | 内置语料，离线可用 | 全程在浏览器内运行 |
+
+签到写入当前浏览器或应用的本地存储。工资、存款和剧情选择留在当前页面。模型不可用时，回复标签会标明本地语料。清除应用或站点数据会重置记录。
+
+## 在手机上运行 Spark
+
+1. 在 Android 10 及以上的 64 位 ARM 手机上安装 [测试版 APK](https://github.com/FenjuFu/cileme/releases/download/v0.1.0/cileme-0.1.0-arm64.apk)。安装后即可使用四个模块。
+2. 需要端侧生成时，另行下载 [Spark-X2.6-4B-Q4_K_M.gguf](https://huggingface.co/XHToken/Spark-X2.6-4B-GGUF/resolve/fae6a00409d2eca299624e8690f8f15617c4552e/Spark-X2.6-4B-Q4_K_M.gguf)。文件约 3.54 GB，导入前另留 4 GB 空间。
+3. 在「嘴替」点「导入 Spark GGUF」，选中文件，等待校验。生成结果带有「端侧 Spark」标记。移除模型只删除应用内副本。
+
+当前版本按 SHA-256 校验指定权重。设备需要足够的可用内存加载模型，速度取决于手机。已在 Windows 上验证 GGUF 推理，Android 真机运行待测。详见 [Android 构建与验证](android/README.md)。
+
+## 自行部署
+
+```sh
+git clone https://github.com/FenjuFu/cileme.git
+cd cileme
+npm run build
 ```
 
-或用任意静态服务器托管：
+静态页面生成到 `public/index.html`。要运行在线嘴替，在 Vercel 导入仓库，选择 Other，在服务端设置 `ASTRON_MAAS_API_KEY` 后部署。也可以在配置本地环境变量后运行 `npx vercel dev`。
 
-```bash
-npx serve .
-```
+- [服务端函数](api/mouthpiece.js) 接收 `POST /api/mouthpiece`，例如 `{"quote":"这个需求今晚能做完吗？","mode":"eq"}`。口吻可选 `eq`、`yy`、`mad`、`letter`，输入上限 500 字符，辞职信允许留空。
+- 与 [Awesome Astron Workflow 的聊天页](https://www.awesome-astron-workflow.dev/chat) 一样，服务端通过 Bearer 认证请求 MaaS。可用 `ASTRON_MAAS_BASE_URL` 覆盖完整聊天接口地址，`ASTRON_MAAS_MODEL` 覆盖默认的 `spark-x2.6-4b`。密钥只放服务端。
+- 函数按实例限流，每分钟每个 IP 最多 6 次、每实例最多 40 次。多实例的总用量需在供应商侧设置预算或配额。
+- 另保留 [Cloudflare Worker + Anthropic 部署方式](worker/README.md)，两种后端共用[四种风格提示词](worker/src/prompts.mjs)。
 
-## 技术说明
+## 许可
 
-- 单文件 `index.html`，原生 HTML / CSS / JS，无框架无外部请求。
-- 签到数据存 `localStorage`，**不上传任何内容**，纯本地运行。
-- 海报由 Canvas 绘制导出 PNG（1080×1440）。
-  托管在 Claude Artifact 环境时走 `window.claude.downloads` 能力（需用户确认保存），
-  独立部署时退回浏览器原生下载。
-- 支持浅色 / 深色双主题：跟随系统 `prefers-color-scheme`，右上角可手动切换。
-
-## Roadmap
-
-- [x] **嘴替接入真模型**。后端在 [worker/](worker/)：一个极薄的 Cloudflare Worker，
-      在服务端持有模型 key，前端只 POST 老板语录 + 风格。部署后把 URL 填进
-      `index.html` 顶部的 `API_BASE` 常量即可；未配置或后端不可用时自动回退到本地语料库，
-      离线仍能玩。
-- [ ] 剧情事件库扩充到 20+，增加多周目与隐藏结局。
-- [ ] 海报加入二维码与「职场人格测试」结果卡。
-- [ ] 匿名避雷与互助社区（公司雷点、HR 话术拆解、赔偿谈判技巧）。
-
-## 命名备注
-
-「辞了么」涉及离职、裁员等敏感词，应用商店上架与内容分发可能受限。
-备选名：**离了个大谱** / **不干了** / **明天不来了**。
-
-## License
-
-MIT
+代码采用 [MIT](LICENSE)。Android 推理使用 [llama.cpp](https://github.com/ggml-org/llama.cpp)，模型遵循 [XHToken 模型仓库](https://huggingface.co/XHToken/Spark-X2.6-4B-GGUF) 的许可条款。端侧设计参考了[黑匣子日记](https://github.com/Karl-XZ/blackbox-diary)。

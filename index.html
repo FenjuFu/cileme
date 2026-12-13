@@ -271,7 +271,10 @@ nav{position:fixed;bottom:0;left:0;right:0;max-width:460px;margin:0 auto;backgro
       <h2 class="title"><span class="no">04</span> AI 职场嘴替</h2>
       <p class="lede">把老板/HR 的奇葩语录丢进来，替你把话说完。</p>
       <div class="card">
-        <textarea id="boss" placeholder="例：把公司当成家 / 这是个锻炼你的好机会 / 年轻人要能吃苦 / 咱们先上线，需求后面再补……"></textarea>
+        <textarea id="boss" maxlength="500" placeholder="例：把公司当成家 / 这是个锻炼你的好机会 / 年轻人要能吃苦 / 咱们先上线，需求后面再补……"></textarea>
+        <div class="note" id="privacy">本地语料模式 · 文字留在本机</div>
+        <label id="offline" hidden style="font-size:13px"><input type="checkbox" id="onlyLocal" style="width:auto"> 仅用本地语料</label>
+        <div id="models" hidden><div class="reply-tools"><button id="import">导入 Spark GGUF</button><button id="forget">移除模型</button></div></div>
         <div class="modes">
           <button class="mode" data-mode="eq"><b>高情商 🙂</b><small>体面得体，滴水不漏</small></button>
           <button class="mode" data-mode="yy"><b>阴阳怪气 🌗</b><small>笑里藏刀，反手一击</small></button>
@@ -287,7 +290,7 @@ nav{position:fixed;bottom:0;left:0;right:0;max-width:460px;margin:0 auto;backgro
           <button id="reroll">🎲 换一句</button>
         </div>
       </div>
-      <div class="note">配好 <b>worker/</b> 后端后，这里由真模型实时生成，任意老板语录都能接。未配置或后端不可用时自动回退到<b>本地语料库</b>，离线也能用。</div>
+
     </section>
 
     <p class="foot">辞了么 · 情绪价值 &gt; 功能价值　｜　纯本地运行，不上传任何吐槽<br>候选名：离了个大谱 · 不干了 · 明天不来了</p>
@@ -306,11 +309,25 @@ nav{position:fixed;bottom:0;left:0;right:0;max-width:460px;margin:0 auto;backgro
 (function(){
   "use strict";
 
-  // 嘴替后端地址。填上 worker/ 部署后的 URL 即可接入真模型；
-  // 留空则整站离线运行，嘴替回退到本地语料库。
-  var API_BASE = "";
-
   var $=function(s,r){return (r||document).querySelector(s)};
+  var device = window.Cileme;
+  var API_BASE = !device && location.hostname !== "fenjufu.github.io" && /^https?:$/.test(location.protocol) ? location.origin : "";
+  var tip = $("#privacy");
+  if(device){
+    $("#models").hidden=false;
+    function refreshModel(){
+      tip.textContent=device.status();
+      $("#forget").hidden=!device.ready();
+    }
+    window.refreshModel=refreshModel;
+    refreshModel();
+    $("#import").onclick=function(){if(!busy)device.pick()};
+    $("#forget").onclick=function(){if(!busy)device.remove()};
+  }else if(API_BASE){
+    $("#offline").hidden=false;
+    tip.textContent="点击风格或换一句，会把上方文字和所选风格发送至云端模型（本站使用讯飞 MaaS）。请先删去姓名、公司和机密信息。";
+  }
+
   var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
   var pick=function(a){return a[Math.floor(Math.random()*a.length)]};
   var clamp=function(n,a,b){return Math.max(a,Math.min(b,n))};
@@ -560,7 +577,18 @@ nav{position:fixed;bottom:0;left:0;right:0;max-width:460px;margin:0 auto;backgro
     if(busy)return;
     lastMode=mode;
     var boss=$("#boss").value.trim();
-    if(!API_BASE){ show(mode,localReply(mode,boss)); return; }
+    if(device && device.ready()){
+      if(!boss && mode!=="letter")return show(mode,"先把老板那句话粘进来 👆");
+      busy=true;
+      show(mode,"正在手机上生成，首次加载需要一点时间…","端侧 Spark");
+      window.finishReply=function(text){
+        busy=false;
+        show(mode,text||localReply(mode,boss),TAGS[mode]+(text?" · 端侧 Spark":" · 推理失败，使用语料"));
+      };
+      device.generate(mode,boss);
+      return;
+    }
+    if(!API_BASE||$("#onlyLocal").checked){ show(mode,localReply(mode,boss),TAGS[mode]+" · 本地语料"); return; }
     if(!boss&&mode!=="letter"){ show(mode,"先把老板那句话粘进来 👆"); return; }
 
     busy=true;
@@ -573,10 +601,10 @@ nav{position:fixed;bottom:0;left:0;right:0;max-width:460px;margin:0 auto;backgro
       return r.json().then(function(d){ return {ok:r.ok,data:d} });
     }).then(function(res){
       if(res.ok&&res.data&&res.data.text){ show(mode,res.data.text,res.data.label); }
-      else if(res.data&&res.data.error==="rate_limited"){ show(mode,res.data.message); }
-      else { show(mode,localReply(mode,boss),TAGS[mode]+" · 离线"); }
+      else if(res.data&&res.data.error==="rate_limited"){ show(mode,localReply(mode,boss),"请求频繁 · 本地语料"); }
+      else { show(mode,localReply(mode,boss),TAGS[mode]+" · 服务不可用，使用本地语料"); }
     }).catch(function(){
-      show(mode,localReply(mode,boss),TAGS[mode]+" · 离线");
+      show(mode,localReply(mode,boss),TAGS[mode]+" · 服务不可用，使用本地语料");
     }).then(function(){ busy=false; });
   }
   $$(".mode").forEach(function(b){b.addEventListener("click",function(){genReply(b.getAttribute("data-mode"))})});
@@ -584,7 +612,8 @@ nav{position:fixed;bottom:0;left:0;right:0;max-width:460px;margin:0 auto;backgro
   $("#copy").addEventListener("click",function(){
     var self=this,t=$("#bubble").textContent;
     var done=function(){self.textContent="✓ 已复制";self.classList.add("copied");setTimeout(function(){self.textContent="📋 复制";self.classList.remove("copied")},1400)};
-    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,done)}else{done()}
+    if(device){device.copy(t);done();return}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){self.textContent="请长按文字复制"})}else{self.textContent="请长按文字复制"}
   });
 
   /* ================= 海报生成 + 存图 ================= */
@@ -669,6 +698,9 @@ nav{position:fixed;bottom:0;left:0;right:0;max-width:460px;margin:0 auto;backgro
   // 托管在 claude.ai Artifact 时走 downloads 能力（需用户确认）；
   // 独立部署（GitHub Pages / 本地打开）时退回浏览器原生下载。
   function deliver(blob,filename){
+    if(device)return new Promise(function(resolve,reject){
+      device.save(cvs.toDataURL().split(",")[1])?resolve():reject();
+    });
     if(window.claude&&window.claude.downloads){
       return window.claude.downloads.save({filename:filename,data:blob});
     }

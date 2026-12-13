@@ -1,0 +1,11 @@
+/*
+!/index.html
+!/build.mjs
+!/package.json
+!/vercel.json
+!/api
+!/worker
+/worker/*
+!/worker/src
+/worker/src/*
+!/worker/src/prompts.mjs

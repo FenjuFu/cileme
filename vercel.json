@@ -1,0 +1,1 @@
+{"outputDirectory":"public","buildCommand":"node build.mjs","functions":{"api/mouthpiece.js":{"maxDuration":45}}}

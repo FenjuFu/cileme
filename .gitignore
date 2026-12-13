@@ -1,7 +1,16 @@
 node_modules/
 dist/
+public/
 .DS_Store
 Thumbs.db
 *.log
 .vscode/
 .idea/
+.local/
+.vercel/
+.env*
+.dev.vars*
+*.gguf
+*.jks
+*.apk
+.wrangler/
