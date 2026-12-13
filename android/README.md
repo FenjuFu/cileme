@@ -10,7 +10,7 @@ Android 10+，arm64-v8a。原生 Activity 和 WebView 加载 APK 内的 index.ht
 powershell -ExecutionPolicy Bypass -File android/build.ps1
 ```
 
-脚本拉取 [固定版本的 llama.cpp](https://github.com/ggml-org/llama.cpp/tree/e68935ee8bf472222daf5508688dc2f6d059138f)，编译 ARM64 共享库并生成 dist/cileme-0.1.0-arm64.apk。首次构建会生成本机签名文件 .local/cileme.jks 和 .local/signing-password，请妥善备份和保护。更新已安装版本需要同一签名。
+脚本拉取 [固定版本的 llama.cpp](https://github.com/ggml-org/llama.cpp/tree/e68935ee8bf472222daf5508688dc2f6d059138f)，编译 ARM64 共享库并生成 dist/cileme-0.2.0-arm64.apk。首次构建会生成本机签名文件 .local/cileme.jks 和 .local/signing-password，请妥善备份和保护。更新已安装版本需要同一签名。
 
 ## 测试步骤
 

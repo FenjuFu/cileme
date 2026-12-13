@@ -16,9 +16,13 @@ test('rejects invalid requests before upstream and limits requests', async t => 
   assert.equal((await send({mode:'letter'},'https://elsewhere.example')).code,403);
   assert.equal(fetch.mock.callCount(),0);
   for(const mode of ['letter','eq','yy','mad','eq','yy']){
-    const result=await send({mode,quote:mode==='letter'?'':'测试',model:'override'});
+    const english = mode !== 'yy';
+    const result=await send({mode,lang:english?'en':undefined,quote:mode==='letter'?'':'测试',model:'override'});
     assert.equal(result.data.text,'草稿');
-    assert.notEqual(JSON.parse(fetch.mock.calls.at(-1).arguments[1].body).model,'override');
+    const payload=JSON.parse(fetch.mock.calls.at(-1).arguments[1].body);
+    assert.notEqual(payload.model,'override');
+    assert.equal(payload.messages[0].content.includes('Write in English'),english);
+    assert.equal(result.data.label.startsWith(english?{eq:'Diplomatic',mad:'Unhinged',letter:'I quit'}[mode]:'阴阳怪气'),true);
   }
   assert.equal((await send({mode:'letter'})).code,429);
   assert.equal(fetch.mock.callCount(),6);

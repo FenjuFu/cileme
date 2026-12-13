@@ -16,7 +16,7 @@ Invoke-BuildTool "$llvm/llvm-strip.exe" -o "$dir/lib/arm64-v8a/libcileme.so" .lo
 Invoke-BuildTool javac -encoding UTF-8 --release 8 -classpath $platform -d "$dir/classes" android/Main.java
 Invoke-BuildTool jar cf "$dir/app.jar" -C "$dir/classes" .
 Invoke-BuildTool "$bt/d8.bat" --min-api 29 --lib $platform --output $dir "$dir/app.jar"
-Invoke-BuildTool "$bt/aapt.exe" package -f -M android/AndroidManifest.xml -I $platform -A "$dir/assets" -F "$dir/base.apk"
+Invoke-BuildTool "$bt/aapt.exe" package -f -M android/AndroidManifest.xml -S android/res -I $platform -A "$dir/assets" -F "$dir/base.apk"
 Invoke-BuildTool jar uf "$dir/base.apk" -C $dir classes.dex -C $dir lib
 Invoke-BuildTool "$bt/zipalign.exe" -f -P 16 4 "$dir/base.apk" "$dir/aligned.apk"
 $key = ".local/cileme.jks"
@@ -27,7 +27,7 @@ if (!(Test-Path $key)) {
     }
     Invoke-BuildTool keytool -genkeypair -alias cileme -keystore $key "-storepass:file" $pass "-keypass:file" $pass -keyalg RSA -keysize 3072 -validity 10000 -dname CN=Cileme
 }
-$apk = "dist/cileme-0.1.0-arm64.apk"
+$apk = "dist/cileme-0.2.0-arm64.apk"
 Invoke-BuildTool "$bt/apksigner.bat" sign --ks $key --ks-pass "file:$pass" --out $apk "$dir/aligned.apk"
 Invoke-BuildTool "$bt/apksigner.bat" verify --verbose $apk
 Invoke-BuildTool "$bt/aapt.exe" dump permissions $apk
