@@ -19,6 +19,8 @@ public class Main extends Activity {
     private static final ExecutorService jobs = Executors.newSingleThreadExecutor();
     private static final AtomicBoolean busy = new AtomicBoolean();
     private WebView web;
+    private volatile boolean english;
+    private String local(String zh,String en){return english ? en : zh;}
     private File model;
     private static native byte[] infer(String path, byte[] prompt);
 
@@ -49,20 +51,21 @@ public class Main extends Activity {
     }
 
     public final class Bridge {
+        @JavascriptInterface public void language(boolean en){english=en;}
         @JavascriptInterface public boolean ready(){ return model.isFile(); }
         @JavascriptInterface public String status(){
-            if (busy.get()) return "正在处理，请保持应用开启…";
-            return ready() ? "Spark-X2.6-4B · 仅在手机上生成" :
-                "当前使用本地语料。可导入官方 Spark-X2.6-4B-Q4_K_M.gguf，需另留约 4 GB 空间。";
+            if (busy.get()) return local("正在处理，请保持应用开启…","Working\u2026 Keep the app open.");
+            return ready() ? local("Spark-X2.6-4B · 仅在手机上生成","Spark-X2.6-4B \u00b7 Runs on this phone") :
+                local("当前使用本地语料。可导入官方 Spark-X2.6-4B-Q4_K_M.gguf，需另留约 4 GB 空间。","Offline drafts. Import Spark-X2.6-4B-Q4_K_M.gguf for on-device AI. Allow 4 GB of extra space.");
         }
         @JavascriptInterface public void pick(){
             if(!busy.get()) runOnUiThread(()->startActivityForResult(
                 new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("*/*"), 1));
         }
         @JavascriptInterface public void remove(){
-            runOnUiThread(()->new AlertDialog.Builder(Main.this).setMessage("移除应用内的模型副本？原文件将保留。")
-                .setNegativeButton("取消", null).setPositiveButton("移除",(d,i)->{
-                    if (!busy.get() && !model.delete()) toast("移除失败");
+            runOnUiThread(()->new AlertDialog.Builder(Main.this).setMessage(local("移除应用内的模型副本？原文件将保留。","Remove the app\u2019s copy of the model? The original file will stay on your phone."))
+                .setNegativeButton(local("取消","Cancel"), null).setPositiveButton(local("移除","Remove"),(d,i)->{
+                    if (!busy.get() && !model.delete()) toast(local("移除失败","Couldn\u2019t remove the model"));
                     js("refreshModel()");
                 }).show());
         }
@@ -73,23 +76,24 @@ public class Main extends Activity {
                 try {
                     String style;
                     switch(mode){
-                        case "yy": style="用两句轻松的反讽回应，表面赞同，点出矛盾。"; break;
-                        case "mad": style="用夸张的排比句吐槽，荒诞好笑，限五句。"; break;
-                        case "letter": style="写一封简短的辞职信，称呼用尊敬的领导，勿编造姓名，含称呼、离职意愿、交接和匿名落款。"; break;
-                        default: style="先问清哪个任务最优先，再协商范围和时间。不要直接答应加班或承诺全部交付。限三句。";
+                        case "yy": style=local("用两句轻松的反讽回应，表面赞同，点出矛盾。","Respond with one dry, witty line of workplace sarcasm."); break;
+                        case "mad": style=local("用夸张的排比句吐槽，荒诞好笑，限五句。","Write a comically exaggerated private rant in three lines. No threats."); break;
+                        case "letter": style=local("写一封简短的辞职信，称呼用尊敬的领导，勿编造姓名，含称呼、离职意愿、交接和匿名落款。","Draft a short resignation email offering a handover. Sign off as [Your name]."); break;
+                        default: style=local("先问清哪个任务最优先，再协商范围和时间。不要直接答应加班或承诺全部交付。限三句。","Ask which task comes first and negotiate scope or timing. Do not agree to overtime. Two short sentences.");
                     }
-                    String prompt="<｜start▁of▁sentence｜><|System|>\n你是职场嘴替。直接用简体中文写回复，不解释，不辱骂。"
+                    String prompt="<｜start▁of▁sentence｜><|System|>\n"
+                        +local("你是职场嘴替。直接用简体中文写回复，不解释，不辱骂。","Write in English as an employee replying to a manager. Output only the draft. No invented names or dates. ")
                         +style+"<｜end▁of▁sentence｜><｜start▁of▁sentence｜><|User|>"
-                        +(quote.isEmpty()?"写一封通用辞职信":quote.replace("<","＜"))
+                        +(quote.isEmpty()?local("写一封通用辞职信","Draft my resignation."):quote.replace("<","＜"))
                         +"<｜end▁of▁sentence｜><｜start▁of▁sentence｜><|Bot|></think>";
                     System.loadLibrary("cileme");
                     answer=new String(infer(model.getPath(),prompt.getBytes(UTF_8)),UTF_8).trim();
-                } catch(Exception | LinkageError error){ toast("模型加载失败"); }
+                } catch(Exception | LinkageError error){ toast(local("模型加载失败","Couldn\u2019t load the model")); }
                 finally { busy.set(false); js("finishReply("+JSONObject.quote(answer)+");refreshModel()"); }
             });
         }
         @JavascriptInterface public void copy(String text){
-            runOnUiThread(()->getSystemService(ClipboardManager.class).setPrimaryClip(ClipData.newPlainText("辞了么",text)));
+            runOnUiThread(()->getSystemService(ClipboardManager.class).setPrimaryClip(ClipData.newPlainText(local("辞了么","Quit Yet?"),text)));
         }
         @JavascriptInterface public boolean save(String png){
             ContentValues v=new ContentValues();
@@ -132,10 +136,10 @@ public class Main extends Activity {
                 }
                 StringBuilder hash=new StringBuilder();
                 for(byte b:digest.digest())hash.append(String.format("%02x",b&255));
-                if(!SHA.equals(hash.toString()))toast("文件校验不符，请选择指定版本的完整 GGUF");
+                if(!SHA.equals(hash.toString()))toast(local("文件校验不符，请选择指定版本的完整 GGUF","Checksum mismatch. Select the complete GGUF listed in the app."));
                 else if(!temp.renameTo(model))throw new IOException();
-                else toast("模型已就绪");
-            }catch(Exception e){toast("导入失败，请检查文件和可用空间");}
+                else toast(local("模型已就绪","Model ready"));
+            }catch(Exception e){toast(local("导入失败，请检查文件和可用空间","Import failed. Check the file and free space."));}
             finally {temp.delete();busy.set(false);js("refreshModel()");}
         });
     }

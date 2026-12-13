@@ -182,6 +182,16 @@ nav{position:fixed;bottom:0;left:0;right:0;max-width:460px;margin:0 auto;backgro
 .tab.on{color:var(--stamp)}
 .foot{text-align:center;color:var(--muted);font-size:10.5px;padding:16px 20px 4px;letter-spacing:.3px;line-height:1.7}
 .hidden-canvas{position:fixed;left:-9999px;top:0}
+#theme{margin-left:0}
+#lang{width:42px;padding:0;white-space:nowrap;font-size:13px}
+html:lang(en) .punch{letter-spacing:0;font-size:16px}
+header{gap:10px}
+html:lang(en) .brand-stamp{font-size:23px;letter-spacing:-1px}
+html:lang(en) .brand-stamp::after{content:"!"}
+html:lang(en) .stat .v{white-space:nowrap}
+html:lang(en) .stat,.receipt .rh{gap:6px}
+html:lang(en) .brand-sub{margin-left:6px}
+@media(max-width:365px){.brand-sub{display:none}}
 </style>
 </head>
 <body>
@@ -193,6 +203,7 @@ nav{position:fixed;bottom:0;left:0;right:0;max-width:460px;margin:0 auto;backgro
       <b>打工人续命 App</b>
       <span>今天，你还没辞职吗？</span>
     </div>
+    <button id="lang" class="theme-btn" lang="en">EN</button>
     <button class="theme-btn" id="theme" title="切换昼夜（加班模式）">◐</button>
   </header>
 
@@ -293,7 +304,7 @@ nav{position:fixed;bottom:0;left:0;right:0;max-width:460px;margin:0 auto;backgro
 
     </section>
 
-    <p class="foot">辞了么 · 情绪价值 &gt; 功能价值　｜　纯本地运行，不上传任何吐槽<br>候选名：离了个大谱 · 不干了 · 明天不来了</p>
+    <p class="foot">辞了么 · 今天，你还没辞职吗？</p>
   </main>
 
   <nav id="nav">
@@ -310,8 +321,109 @@ nav{position:fixed;bottom:0;left:0;right:0;max-width:460px;margin:0 auto;backgro
   "use strict";
 
   var $=function(s,r){return (r||document).querySelector(s)};
+  var params=new URLSearchParams(location.search), lang=params.get("lang");
+  try{lang=lang||localStorage.getItem("cileme_language")}catch(e){}
+  var en=lang==="en"||(lang!=="zh"&&/^en/i.test(navigator.language));
+  function L(zh,english){return en?english:zh}
+  document.documentElement.lang=L("zh-CN","en");
+  $("#lang").textContent=L("EN","中文");
+  $("#lang").lang=L("en","zh-CN");
+  $("#lang").onclick=function(){
+    var next=L("en","zh");
+    try{localStorage.setItem("cileme_language",next)}catch(e){}
+    if(window.Cileme){location.reload();return}
+    params.set("lang",next);
+    location.search=params.toString();
+  };
+  var currency=L("¥","$");
+  if(en){
+    document.title="Quit Yet? · Still here. Barely.";
+    document.querySelector('meta[name="description"]').content="Check in, survive a week at work, run the numbers and draft the reply you wish you could send.";
+    $("#theme").title="Toggle dark mode";
+    $("#boss").placeholder="We need it by nine tomorrow. Can you do three more versions tonight?";
+    $("#salary").placeholder="4500";
+    $("#save").placeholder="13500";
+    $("#calc").insertAdjacentHTML("beforebegin",'<div class="field"><label for="spend">Monthly spending</label><div class="inp"><span class="u">$</span><input type="number" min="0" id="spend" placeholder="60% of take-home pay" inputmode="decimal"></div></div>');
+    var labels={
+    "¥":"$", "¥0":"$0",
+    "辞了么": "Quit Yet?",
+    "打工人续命 App": "Still here.",
+    "今天，你还没辞职吗？": "Barely.",
+    "今日存活签到": "Daily check-in",
+    "不打卡上班，只打卡「今天还活着，还没辞职」。": "Forget clocking in. Did you make it through another day without quitting?",
+    "天没跑路": "days and counting",
+    "连续苟住的第一天，恭喜。": "One day down.",
+    "我今天还没辞职 👊": "Still here. 👊",
+    "🤯 想发疯": "🤯 Losing it",
+    "🫥 在装死": "🫥 Playing dead",
+    "🐟 在摸鱼": "🐟 Coasting",
+    "📵 已读乱回": "📵 Replying on autopilot",
+    "☕ 咖啡续命": "☕ Running on coffee",
+    "今日发疯指数": "How close am I to snapping?",
+    "选一个今天的状态，生成你的职场情绪周报 →": "Pick a mood to get your burnout report.",
+    "📮 生成发疯周报·存图分享": "📮 Save my mood card",
+    "上班模拟器": "Seven days at work",
+    "每天一个荒诞职场事件，你的选择决定结局。班味爆表会出事，钝感力满级能封神。": "Seven days. Nine ways for work to ruin them. Max out Stress and you crash. Max out Chill for a secret ending.",
+    "班味 🫠": "Stress 🫠",
+    "钝感力 🧱": "Chill 🧱",
+    "存款 💰": "Savings 💰",
+    "第 1 天 · 共 7 天": "Day 1 of 7",
+    "又是新的一天。点下面开始你的搬砖人生——": "Your inbox is full. Your coffee is empty.",
+    "▶ 开始上班（认命）": "▶ Fine. Let’s clock in.",
+    "离职资产计算器": "Can I afford to quit?",
+    "你的青春到底值多少钱？裸辞后能当几天咸鱼？": "How long could you go without a paycheck? All amounts in US dollars (USD).",
+    "税后月薪（元）": "Monthly take-home pay",
+    "在司工龄（年）": "Time at this job",
+    "年": "yrs",
+    "日均实际工时（含加班）": "Hours a day, including overtime",
+    "小时": "hrs",
+    "银行卡余额 / 存款（元）": "Savings",
+    "算算这份班值不值得上": "Do the math",
+    "青 春 结 算 单": "The real cost",
+    "真实时薪（按到手工时）": "Take-home pay per hour",
+    "今年卖出的醒着的时间": "Waking hours at work",
+    "裸辞后咸鱼续航": "Time off I can afford",
+    "/时": "/hr",
+    "天": "days",
+    "建议再想想": "Sleep on it",
+    "🧾 生成结算单·存图分享": "🧾 Save my receipt",
+    "AI 职场嘴替": "What do I say back?",
+    "把老板/HR 的奇葩语录丢进来，替你把话说完。": "Paste the message from your boss. Pick a tone. Maybe don’t send the third one.",
+    "本地语料模式 · 文字留在本机": "Offline drafts · Your words stay on this device.",
+    "仅用本地语料": "Use offline drafts only",
+    "导入 Spark GGUF": "Import Spark GGUF",
+    "移除模型": "Remove model",
+    "高情商 🙂": "Diplomatic 🙂",
+    "体面得体，滴水不漏": "Push back politely",
+    "阴阳怪气 🌗": "Deadpan 🌗",
+    "笑里藏刀，反手一击": "Dry as a Monday memo",
+    "发疯文学 🤯": "Unhinged 🤯",
+    "一泻千里，情绪拉满": "For your eyes only",
+    "辞职信 ✍️": "I quit ✍️",
+    "体面又带点锋芒": "Draft my resignation",
+    "高情商": "Diplomatic",
+    "📋 复制": "📋 Copy",
+    "🎲 换一句": "🎲 Try again",
+    "存活": "Check in",
+    "剧情": "Play",
+    "算账": "Quit math",
+    "嘴替": "Replies",
+    "辞了么 · 今天，你还没辞职吗？": "Quit Yet? · Still here. Barely."
+};
+    var walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+    while(walker.nextNode()){
+      var node=walker.currentNode, key=node.data.trim();
+      if(Object.prototype.hasOwnProperty.call(labels,key))node.data=node.data.replace(key,labels[key]);
+    }
+    $("#years").closest(".field").hidden=true;
+    $("#moods").querySelectorAll(".chip").forEach(function(c){
+      c.dataset.m=c.textContent.slice(c.textContent.indexOf(" ")+1);
+    });
+    $("#calc").insertAdjacentHTML("afterend",'<p class="note">Assumes 21.75 workdays per month and 16 waking hours per day. Leave spending blank to use 60% of take-home pay.</p>');
+  }
   var device = window.Cileme;
   var API_BASE = !device && location.hostname !== "fenjufu.github.io" && /^https?:$/.test(location.protocol) ? location.origin : "";
+  if(device)device.language(en);
   var tip = $("#privacy");
   if(device){
     $("#models").hidden=false;
@@ -325,7 +437,7 @@ nav{position:fixed;bottom:0;left:0;right:0;max-width:460px;margin:0 auto;backgro
     $("#forget").onclick=function(){if(!busy)device.remove()};
   }else if(API_BASE){
     $("#offline").hidden=false;
-    tip.textContent="点击风格或换一句，会把上方文字和所选风格发送至云端模型（本站使用讯飞 MaaS）。请先删去姓名、公司和机密信息。";
+    tip.textContent=L("点击风格或换一句，会把上方文字和所选风格发送至云端模型（本站使用讯飞 MaaS）。请先删去姓名、公司和机密信息。","Choosing a tone or tapping Try again sends your text and tone to iFLYTEK MaaS. Remove names and confidential details first.");
   }
 
   var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
@@ -358,26 +470,26 @@ nav{position:fixed;bottom:0;left:0;right:0;max-width:460px;margin:0 auto;backgro
 
   function renderStreak(){
     var n=st.count||0;
-    $("#days").innerHTML=n+'<small> 天没跑路</small>';
-    var caps=["还没开始，理论上还来得及。","苟住的第 N 天，班味正在渗透。","已经能闻到自己身上的班味了。","你对这份班的感情，只剩惯性。","考虑把工位收拾一下，随时能撤。"];
+    $("#days").innerHTML=n+L("<small> 天没跑路</small>",n===1?"<small> day and counting</small>":"<small> days and counting</small>");
+    var caps=[L("还没开始，理论上还来得及。","Still time to make a run for it."),L("苟住的第 N 天，班味正在渗透。","Another day, another “quick question.”"),L("已经能闻到自己身上的班味了。","You’ve started saying “circle back” at home."),L("你对这份班的感情，只剩惯性。","At this point, muscle memory gets you to work."),L("考虑把工位收拾一下，随时能撤。","Maybe start taking your mugs home.")];
     $("#streakcap").textContent=caps[n===0?0:n<3?1:n<8?2:n<20?3:4];
     var p=$("#punch");
-    if(st.last===today()){p.textContent="今天已确认存活 ✓ 明天见";p.classList.add("done")}
-    else{p.textContent="我今天还没辞职 👊";p.classList.remove("done")}
+    if(st.last===today()){p.textContent=L("今天已确认存活 ✓ 明天见","Made it through today ✓");p.classList.add("done")}
+    else{p.textContent=L("我今天还没辞职 👊","Still here. 👊");p.classList.remove("done")}
   }
   renderStreak();
 
   $("#punch").addEventListener("click",function(){
     var t=today();
-    if(st.last===t){this.textContent="别点了，今天真的还活着 🫠";return}
+    if(st.last===t){this.textContent=L("别点了，今天真的还活着 🫠","Yes, you’re still here. We checked. 🫠");return}
     if(st.last&&dayDiff(st.last,t)===1){st.count=(st.count||0)+1}else{st.count=1}
     st.last=t;save(st);renderStreak();updateMadness(true);
   });
 
   var madVerdicts={
-    low:["钝感力拉满，班味在你身上失效了。这种人最后不是升职就是提前退休。","情绪稳定得可疑，建议偷偷更新简历，你已经准备好了。"],
-    mid:["半死不活刚刚好，摸鱼与产出达成微妙平衡。今日 KPI：活着。","还能演，但演技开始下滑。周五五点的会议要小心。"],
-    high:["发疯指数超标。系统建议：厕所是你的私人疗养院，多去几趟。","班味浓度已达临界，再吸一口就要触发『被优化』结局。","情绪已越过临界点。本 App 郑重建议：把辞职信存进草稿箱，随时能发。"]
+    low:[L("钝感力拉满，班味在你身上失效了。这种人最后不是升职就是提前退休。","Nothing sticks to you. You’re either getting promoted or retiring early."),L("情绪稳定得可疑，建议偷偷更新简历，你已经准备好了。","Suspiciously calm. Might be a good day to update your résumé.")],
+    mid:[L("半死不活刚刚好，摸鱼与产出达成微妙平衡。今日 KPI：活着。","Just enough work to look busy. Today’s KPI is a pulse."),L("还能演，但演技开始下滑。周五五点的会议要小心。","The smile is slipping. Watch out for that Friday 5 p.m. invite.")],
+    high:[L("发疯指数超标。系统建议：厕所是你的私人疗养院，多去几趟。","You’re one ping away from snapping. Time for a very long coffee break."),L("班味浓度已达临界，再吸一口就要触发『被优化』结局。","Your out-of-office reply is starting to sound like a love letter."),L("情绪已越过临界点。本 App 郑重建议：把辞职信存进草稿箱，随时能发。","Write the resignation email. Save it as a draft. Go get lunch.")]
   };
   function updateMadness(punched){
     var base=st.last===today()?12:0;
@@ -387,7 +499,7 @@ nav{position:fixed;bottom:0;left:0;right:0;max-width:460px;margin:0 auto;backgro
     $("#madfill").style.width=m+"%"; $("#madnum").textContent=m+" / 100";
     curBucket=m<30?"low":m<66?"mid":"high";
     curVerdict=pick(madVerdicts[curBucket]);
-    $("#verdict").innerHTML=curVerdict+(moodName?"　·　今日状态：「"+moodName+"」":"");
+    $("#verdict").innerHTML=curVerdict+(en?(moodName?" · "+moodName:""):moodName?"　·　今日状态：「"+moodName+"」":"");
   }
   $$("#moods .chip").forEach(function(c){
     c.addEventListener("click",function(){
@@ -398,59 +510,59 @@ nav{position:fixed;bottom:0;left:0;right:0;max-width:460px;margin:0 auto;backgro
 
   /* ================= 上班模拟器 ================= */
   var G, EVENTS=[
-    {t:'周五下午五点，老板在群里发：<span class="who">「大家辛苦了，我们开个简短的同步会。」</span>',o:[
-      {x:"硬着头皮进会，一开两小时",b:14,d:-4,m:0,r:"两小时后天已经黑了，你连晚饭都成了加班餐。班味 +14。"},
-      {x:'回「信号不太好，我看下纪要」然后跑路',b:-4,d:12,m:0,r:"你成功用一句话消失在人海。钝感力 +12。"},
-      {x:"已读，回个「收到马上来」，继续摸鱼",b:2,d:10,m:0,r:"『马上』是打工人最伟大的时间单位。钝感力 +10。"}
+    {t:L("周五下午五点，老板在群里发：<span class=\"who\">「大家辛苦了，我们开个简短的同步会。」</span>","Friday, 5 p.m. Your boss pings the team: <span class=\"who\">“Quick sync before we wrap up?”</span>"),o:[
+      {x:L("硬着头皮进会，一开两小时","Join the call. It lasts two hours."),b:14,d:-4,m:0,r:L("两小时后天已经黑了，你连晚饭都成了加班餐。班味 +14。","Dinner is now a business expense. Stress +14.")},
+      {x:L("回「信号不太好，我看下纪要」然后跑路","“Bad connection. I’ll catch up on the notes.”"),b:-4,d:12,m:0,r:L("你成功用一句话消失在人海。钝感力 +12。","A spotty signal saves your evening. Chill +12.")},
+      {x:L("已读，回个「收到马上来」，继续摸鱼","Say “Joining now!” Stay on the couch."),b:2,d:10,m:0,r:L("『马上』是打工人最伟大的时间单位。钝感力 +10。","“Now” is a wonderfully elastic word. Chill +10.")}
     ]},
-    {t:'老板语重心长：<span class="who">「把公司当成家，我们是一家人。」</span>',o:[
-      {x:"感动落泪，主动申请加班到深夜",b:20,d:-6,m:200,r:"家人是不发加班费的，但绩效给了你 200 块安慰。班味 +20。"},
-      {x:'反问「那家里的房贷，公司帮还吗？」',b:-6,d:18,m:0,r:"全场安静了三秒。你赢了气势，输了印象分，但钝感力 +18。"},
-      {x:"保持围笑，不接话",b:4,d:6,m:0,r:"沉默是打工人的高级修养。平安度过。"}
+    {t:L("老板语重心长：<span class=\"who\">「把公司当成家，我们是一家人。」</span>","Your boss leans in. <span class=\"who\">“We’re a family here.”</span>"),o:[
+      {x:L("感动落泪，主动申请加班到深夜","Tear up and work until midnight."),b:20,d:-6,m:200,r:L("家人是不发加班费的，但绩效给了你 200 块安慰。班味 +20。","No overtime for family. You get a $50 bonus. Stress +20.")},
+      {x:L("反问「那家里的房贷，公司帮还吗？」","“Great. Can we split the mortgage?”"),b:-6,d:18,m:0,r:L("全场安静了三秒。你赢了气势，输了印象分，但钝感力 +18。","Three seconds of absolute silence. Worth it. Chill +18.")},
+      {x:L("保持围笑，不接话","Smile. Keep smiling."),b:4,d:6,m:0,r:L("沉默是打工人的高级修养。平安度过。","You let the moment pass without adopting anyone.")}
     ]},
-    {t:'群里 @所有人：<span class="who">「这个线上问题，谁来跟一下？」</span>',o:[
-      {x:"秒回「我来」，当了救火队长",b:12,d:-4,m:400,r:"火扑灭了，绩效 +400，你的头发 -400 根。班味 +12。"},
-      {x:"装死 30 秒，等别人先冒头",b:-2,d:10,m:0,r:"果然有更急的老实人接了。钝感力 +10。"},
-      {x:"直接已读不回，手机扣过来",b:0,d:16,m:0,r:"世界清净了。风险与收益并存，钝感力 +16。"}
+    {t:L("群里 @所有人：<span class=\"who\">「这个线上问题，谁来跟一下？」</span>","A message goes out to everyone: <span class=\"who\">“Who can take a look at this production issue?”</span>"),o:[
+      {x:L("秒回「我来」，当了救火队长","“I’m on it.”"),b:12,d:-4,m:400,r:L("火扑灭了，绩效 +400，你的头发 -400 根。班味 +12。","You earn $100 and lose 400 hairs. Stress +12.")},
+      {x:L("装死 30 秒，等别人先冒头","Give it thirty seconds."),b:-2,d:10,m:0,r:L("果然有更急的老实人接了。钝感力 +10。","Someone else blinks first. Chill +10.")},
+      {x:L("直接已读不回，手机扣过来","Turn your phone face down."),b:0,d:16,m:0,r:L("世界清净了。风险与收益并存，钝感力 +16。","A risky little slice of peace. Chill +16.")}
     ]},
-    {t:'HR 笑眯眯敲你：<span class="who">「有空吗？聊聊你的职业规划～」</span>',o:[
-      {x:"掏心掏肺讲三年规划",b:16,d:-6,m:0,r:"你越认真，越像在给自己写述职报告。班味 +16。"},
-      {x:'直球「是要优化我吗？直接说」',b:-4,d:16,m:0,r:"HR 被你问懵了。主动权到手，钝感力 +16。"},
-      {x:"太极推手，什么都说等于没说",b:2,d:8,m:0,r:"你把一场谈话变成了呼吸练习。钝感力 +8。"}
+    {t:L("HR 笑眯眯敲你：<span class=\"who\">「有空吗？聊聊你的职业规划～」</span>","HR sends a smiley face. <span class=\"who\">“Got a minute to talk about your future here?”</span>"),o:[
+      {x:L("掏心掏肺讲三年规划","Walk them through your three-year plan."),b:16,d:-6,m:0,r:L("你越认真，越像在给自己写述职报告。班味 +16。","You just wrote your own performance review. Stress +16.")},
+      {x:L("直球「是要优化我吗？直接说」","“Am I getting laid off?”"),b:-4,d:16,m:0,r:L("HR 被你问懵了。主动权到手，钝感力 +16。","Suddenly HR needs a minute. Chill +16.")},
+      {x:L("太极推手，什么都说等于没说","Talk for ten minutes. Say nothing."),b:2,d:8,m:0,r:L("你把一场谈话变成了呼吸练习。钝感力 +8。","A master class in breathing through meetings. Chill +8.")}
     ]},
-    {t:'又到周报时间。<span class="who">领导要求「详实、有亮点、可量化」。</span>',o:[
-      {x:"熬夜认真写，配三张图表",b:14,d:-4,m:0,r:"没人会看第二眼，但你对得起自己。班味 +14。"},
-      {x:"让 AI 生成一堆漂亮废话",b:-2,d:12,m:0,r:"『赋能』『抓手』『闭环』一键拉满，完美交差。钝感力 +12。"},
-      {x:"复制上周的，改个日期",b:2,d:14,m:0,r:"周报的本质是复制粘贴的艺术。钝感力 +14。"}
+    {t:L("又到周报时间。<span class=\"who\">领导要求「详实、有亮点、可量化」。</span>","Weekly update time. <span class=\"who\">“Make it detailed. Show impact. Include numbers.”</span>"),o:[
+      {x:L("熬夜认真写，配三张图表","Stay up late making three charts."),b:14,d:-4,m:0,r:L("没人会看第二眼，但你对得起自己。班味 +14。","At least one person saw them. You. Stress +14.")},
+      {x:L("让 AI 生成一堆漂亮废话","Ask AI for two paragraphs of corporate fluff."),b:-2,d:12,m:0,r:L("『赋能』『抓手』『闭环』一键拉满，完美交差。钝感力 +12。","Three synergies and a closed loop later, you’re done. Chill +12.")},
+      {x:L("复制上周的，改个日期","Change the date on last week’s report."),b:2,d:14,m:0,r:L("周报的本质是复制粘贴的艺术。钝感力 +14。","A historic week for efficiency. Chill +14.")}
     ]},
-    {t:'同事把锅甩过来：<span class="who">「这块当时是你对接的吧？」</span>',o:[
-      {x:"算了，忍下来自己扛",b:22,d:-8,m:0,r:"老实人的尽头是背锅侠。班味 +22，血压 +∞。"},
-      {x:"翻出聊天记录，邮件抄送所有人",b:-4,d:16,m:300,r:"证据面前甩锅失败，你的专业度 +1，绩效 +300。钝感力 +16。"},
-      {x:"当场对线，不装了",b:8,d:6,m:0,r:"办公室多云转暴雨。爽是爽了，班味也 +8。"}
+    {t:L("同事把锅甩过来：<span class=\"who\">「这块当时是你对接的吧？」</span>","A coworker spots a mistake. <span class=\"who\">“You owned that part, right?”</span>"),o:[
+      {x:L("算了，忍下来自己扛","Take the blame."),b:22,d:-8,m:0,r:L("老实人的尽头是背锅侠。班味 +22，血压 +∞。","Congratulations on your new role as office scapegoat. Stress +22.")},
+      {x:L("翻出聊天记录，邮件抄送所有人","Find the email. Hit Reply All."),b:-4,d:16,m:300,r:L("证据面前甩锅失败，你的专业度 +1，绩效 +300。钝感力 +16。","The receipts earn you $75. Chill +16.")},
+      {x:L("当场对线，不装了","Call them out on the spot."),b:8,d:6,m:0,r:L("办公室多云转暴雨。爽是爽了，班味也 +8。","The office forecast calls for thunderstorms. Stress +8.")}
     ]},
-    {t:'老板画了个大饼：<span class="who">「明年公司上市，大家财务自由！」</span>',o:[
-      {x:"两眼放光，选择相信",b:16,d:-6,m:0,r:"饼很大，可惜不能吃。班味 +16。"},
-      {x:'淡定「那期权协议先给我签了呗」',b:-4,d:18,m:0,r:"老板的笑容凝固了。钝感力 +18。"},
-      {x:"点头微笑，心里已读不回",b:0,d:10,m:0,r:"你听过的饼，能开一家烘焙店了。钝感力 +10。"}
+    {t:L("老板画了个大饼：<span class=\"who\">「明年公司上市，大家财务自由！」</span>","Your boss has big news. <span class=\"who\">“Once we go public next year, we’ll all be rich!”</span>"),o:[
+      {x:L("两眼放光，选择相信","Start shopping for a boat."),b:16,d:-6,m:0,r:L("饼很大，可惜不能吃。班味 +16。","Your bank balance remains unimpressed. Stress +16.")},
+      {x:L("淡定「那期权协议先给我签了呗」","“Can I get those options in writing?”"),b:-4,d:18,m:0,r:L("老板的笑容凝固了。钝感力 +18。","The smile freezes. Chill +18.")},
+      {x:L("点头微笑，心里已读不回","Nod and mentally unsubscribe."),b:0,d:10,m:0,r:L("你听过的饼，能开一家烘焙店了。钝感力 +10。","You’ve heard this pitch in three different fiscal years. Chill +10.")}
     ]},
-    {t:'团建定在周六，<span class="who">「自愿参加，但最好都来」。</span>',o:[
-      {x:"牺牲周末，全程陪笑",b:18,d:-6,m:-200,r:"周末没了，还随了 200 份子钱。班味 +18。"},
-      {x:"提前请假，理由是「家里有事」",b:-2,d:12,m:0,r:"最万能的理由，最清净的周末。钝感力 +12。"},
-      {x:"当天临时「发烧」",b:0,d:14,m:0,r:"影帝级表演，无人拆穿。钝感力 +14。"}
+    {t:L("团建定在周六，<span class=\"who\">「自愿参加，但最好都来」。</span>","The team outing is on Saturday. <span class=\"who\">“Totally optional. We expect to see everyone there.”</span>"),o:[
+      {x:L("牺牲周末，全程陪笑","Go. Smile for every photo."),b:18,d:-6,m:-200,r:L("周末没了，还随了 200 份子钱。班味 +18。","That cost you a Saturday and $50. Stress +18.")},
+      {x:L("提前请假，理由是「家里有事」","“Sorry, family plans.”"),b:-2,d:12,m:0,r:L("最万能的理由，最清净的周末。钝感力 +12。","You and your couch have a standing appointment. Chill +12.")},
+      {x:L("当天临时「发烧」","Wake up with a mysterious fever."),b:0,d:14,m:0,r:L("影帝级表演，无人拆穿。钝感力 +14。","A stunning performance. A full recovery by lunch. Chill +14.")}
     ]},
-    {t:'到点下班，老板恰好走过你工位，<span class="who">扫了一眼。</span>',o:[
-      {x:"默默把包放下，假装还在忙",b:16,d:-6,m:0,r:"表演性加班，观众只有一个，但足够了。班味 +16。"},
-      {x:"背包一甩，「老板再见」头也不回",b:-4,d:16,m:0,r:"下班是我的基本人权。钝感力 +16。"},
-      {x:"去趟厕所躲十分钟再走",b:2,d:10,m:0,r:"厕所，打工人最后的自由领土。钝感力 +10。"}
+    {t:L("到点下班，老板恰好走过你工位，<span class=\"who\">扫了一眼。</span>","You’re packing up right on time. <span class=\"who\">Your boss walks past and glances at your bag.</span>"),o:[
+      {x:L("默默把包放下，假装还在忙","Put it down. Open a spreadsheet."),b:16,d:-6,m:0,r:L("表演性加班，观众只有一个，但足够了。班味 +16。","Overtime theater for an audience of one. Stress +16.")},
+      {x:L("背包一甩，「老板再见」头也不回","“See you tomorrow!” Keep walking."),b:-4,d:16,m:0,r:L("下班是我的基本人权。钝感力 +16。","You just left work at the end of the workday. Groundbreaking. Chill +16.")},
+      {x:L("去趟厕所躲十分钟再走","Hide in the restroom for ten minutes."),b:2,d:10,m:0,r:L("厕所，打工人最后的自由领土。钝感力 +10。","The last room in the building with no calendar invites. Chill +10.")}
     ]}
   ];
 
-  function newGame(){G={ban:30,dun:30,money:8000,day:1,total:7,used:[],over:false}}
+  function newGame(){G={ban:30,dun:30,money:en?2000:8000,day:1,total:7,used:[],over:false}}
   function drawHud(){
     $("#hBan").textContent=Math.round(G.ban);
     $("#hDun").textContent=Math.round(G.dun);
-    $("#hMoney").textContent=Math.round(G.money);
-    $("#dayTag").textContent=G.over?"结局揭晓":"第 "+G.day+" 天 · 共 "+G.total+" 天";
+    $("#hMoney").textContent=currency+fmt(Math.round(G.money));
+    $("#dayTag").textContent=G.over?L("结局揭晓","Your ending"):en?"Day "+G.day+" of "+G.total:"第 "+G.day+" 天 · 共 "+G.total+" 天";
   }
   function nextEvent(){
     if(G.day>G.total){return ending("survive")}
@@ -469,25 +581,25 @@ nav{position:fixed;bottom:0;left:0;right:0;max-width:460px;margin:0 auto;backgro
   function choose(op){
     G.ban=clamp(G.ban+op.b,0,120);
     G.dun=clamp(G.dun+op.d,0,120);
-    G.money=Math.max(G.money+(op.m||0),0);
+    G.money=Math.max(G.money+(op.m||0)/(en?4:1),0);
     drawHud();
     var e=$("#echo");e.textContent=op.r;e.classList.add("on");
     // check extreme endings
     if(G.ban>=100)return ending("burnout");
     if(G.dun>=100)return ending("zen");
-    if(G.money>=30000)return ending("rich");
+    if(G.money>=(en?7500:30000))return ending("rich");
     G.day++;
     var box=$("#opts");box.innerHTML="";
     var b=document.createElement("button");b.className="opt";
-    b.textContent=G.day>G.total?"▶ 查看我的职场结局":"▶ 第 "+G.day+" 天，继续搬砖";
+    b.textContent=G.day>G.total?L("▶ 查看我的职场结局","▶ See how it ends"):en?"▶ Day "+G.day+" · Keep going":"▶ 第 "+G.day+" 天，继续搬砖";
     b.addEventListener("click",nextEvent);box.appendChild(b);
     drawHud();
   }
 
   var ENDINGS={
-    burnout:{em:"🫠",cls:"bad",ti:"班味浓度爆表",ds:"你把自己活成了公司的耗材。系统监测到你已连续微笑加班，触发 Bad Ending：建议立刻请假就医，人不是电池。",stamp:"以命换钱·不值"},
-    zen:{em:"🧱",cls:"good",ti:"钝感力封神",ds:"班味在你身上彻底失效。老板的饼你一口不吃，PUA 对你已读不回。隐藏结局解锁：提前退休 / 转身创业逆袭。",stamp:"六根清净·封神"},
-    rich:{em:"💰",cls:"gold",ti:"财务自由·辞了吧",ds:"绩效与副业双开花，存款突破临界。你不再需要这份班了——现在轮到你挑公司。",stamp:"有钱任性·辞了"},
+    burnout:{em:"🫠",cls:"bad",ti:L("班味浓度爆表","Burned out"),ds:L("你把自己活成了公司的耗材。系统监测到你已连续微笑加班，触发 Bad Ending：建议立刻请假就医，人不是电池。","You gave the job everything. It still wants a quick call. Time to take a day off."),stamp:L("以命换钱·不值","Out of office")},
+    zen:{em:"🧱",cls:"good",ti:L("钝感力封神","Unbothered"),ds:L("班味在你身上彻底失效。老板的饼你一口不吃，PUA 对你已读不回。隐藏结局解锁：提前退休 / 转身创业逆袭。","Secret ending unlocked. You let the last “urgent” message sit unread and started making plans of your own."),stamp:L("六根清净·封神","Zen mode")},
+    rich:{em:"💰",cls:"gold",ti:L("财务自由·辞了吧","I quit!"),ds:L("绩效与副业双开花，存款突破临界。你不再需要这份班了——现在轮到你挑公司。","Between the bonuses and the side gig, you can afford to pick your next job."),stamp:L("有钱任性·辞了","Cashed out")},
     survive:null
   };
   function ending(type){
@@ -495,8 +607,8 @@ nav{position:fixed;bottom:0;left:0;right:0;max-width:460px;margin:0 auto;backgro
     var e;
     if(type==="survive"){
       e = G.dun>=G.ban
-        ? {em:"🐟",cls:"good",ti:"资深摸鱼大师",ds:"七天平安落地，钝感力压过班味。你参透了职场终极奥义：活着，比什么都强。明天，继续。",stamp:"摸鱼有道·续命"}
-        : {em:"🐂",cls:"bad",ti:"资深牛马",ds:"七天你都扛下来了，代价是班味压过了钝感力。恭喜转正为资深牛马，明天工位见。",stamp:"任劳任怨·牛马"};
+        ? {em:"🐟",cls:"good",ti:L("资深摸鱼大师","Expert coaster"),ds:L("七天平安落地，钝感力压过班味。你参透了职场终极奥义：活着，比什么都强。明天，继续。","Seven days in, and you still have a life outside work. See you tomorrow. During office hours."),stamp:L("摸鱼有道·续命","Still afloat")}
+        : {em:"🐂",cls:"bad",ti:L("资深牛马","Employee of the month"),ds:L("七天你都扛下来了，代价是班味压过了钝感力。恭喜转正为资深牛马，明天工位见。","You made it through the week. Your reward is another week."),stamp:L("任劳任怨·牛马","Send coffee")};
     }else{e=ENDINGS[type]}
     lastEnding=e;
     var box=$("#storyCard");
@@ -504,9 +616,9 @@ nav{position:fixed;bottom:0;left:0;right:0;max-width:460px;margin:0 auto;backgro
       '<div class="ending"><div class="em">'+e.em+'</div>'+
       '<div class="ti '+e.cls+'">'+e.ti+'</div>'+
       '<div class="ds">'+e.ds+'</div>'+
-      '<div class="final">最终 · 班味 '+Math.round(G.ban)+' ｜ 钝感力 '+Math.round(G.dun)+' ｜ 存款 ¥'+Math.round(G.money)+'</div>'+
-      '<button class="share" id="shareStory">🎭 生成结局海报·存图分享</button>'+
-      '<button class="reset" id="again">↻ 再上一天班</button></div>';
+      '<div class="final">'+L('最终 · 班味 ','Stress ')+Math.round(G.ban)+L(' ｜ 钝感力 ',' · Chill ')+Math.round(G.dun)+L(' ｜ 存款 ¥',' · Savings $')+Math.round(G.money)+'</div>'+
+      '<button class="share" id="shareStory">'+L('🎭 生成结局海报·存图分享','🎭 Save my ending')+'</button>'+
+      '<button class="reset" id="again">'+L('↻ 再上一天班','↻ Play again')+'</button></div>';
     $("#shareStory").addEventListener("click",shareStory);
     $("#again").addEventListener("click",startStory);
   }
@@ -520,47 +632,53 @@ nav{position:fixed;bottom:0;left:0;right:0;max-width:460px;margin:0 auto;backgro
   bootStory();
 
   /* ================= 计算器 ================= */
-  function fmt(n){return n.toLocaleString("zh-CN")}
+  function fmt(n){return n.toLocaleString(en?"en-US":"zh-CN")}
   var calcData=null;
   $("#calc").addEventListener("click",function(){
     var salary=+$("#salary").value||0, years=+$("#years").value||0,
         hours=+$("#hours").value||8, saved=+$("#save").value||0;
+    if(en && $("#spend").value!=="" && +$("#spend").value<=0){$("#spend").focus();return}
     if(salary<=0){$("#salary").focus();return}
     var monthHours=21.75*hours, wage=salary/monthHours,
         soldPct=Math.round(hours/16*100),
-        monthlyBurn=Math.max(salary*0.6,2500),
+        monthlyBurn=en?(+$("#spend").value||salary*0.6):Math.max(salary*0.6,2500),
         fishDays=Math.round(saved/monthlyBurn*30),
         compMonths=Math.min(Math.floor(years)+1,12), comp=Math.round(salary*compMonths),
         ticket="NO."+String(Math.abs((salary*7+saved*13+hours*31)%1000000)).padStart(6,"0");
-    $("#rWage").innerHTML="¥"+wage.toFixed(1)+'<small>/时</small>';
+    $("#rWage").innerHTML=currency+wage.toFixed(en?2:1)+L('<small>/时</small>','<small>/hr</small>');
     $("#rTime").innerHTML=soldPct+'<small>%</small>';
-    $("#rFish").innerHTML=fmt(fishDays)+'<small>天</small>';
+    $("#rFish").innerHTML=fmt(fishDays)+L('<small>天</small>',fishDays===1?'<small> day</small>':'<small> days</small>');
     $("#ticket").textContent=ticket;
     var line,stamp;
-    if(fishDays<45){line="存款只够咸鱼 "+fishDays+" 天，裸辞是勇士行为。真要走，先把这 <b>约 ¥"+fmt(comp)+"</b> 的 N+1 赔偿谈明白，别做冤大头。";stamp="再忍忍·攒钱";}
+    if(en){
+      line="At $"+fmt(Math.round(monthlyBurn*100)/100)+" a month, your savings would last "+fishDays+(fishDays===1?" day.":" days.");
+      if(fishDays<45)line+=" That’s a short runway. Keep the job hunt going.";
+      stamp=fishDays<45?"Keep saving":fishDays<180?"Start looking":"Room to breathe";
+    }else if(fishDays<45){line="存款只够咸鱼 "+fishDays+" 天，裸辞是勇士行为。真要走，先把这 <b>约 ¥"+fmt(comp)+"</b> 的 N+1 赔偿谈明白，别做冤大头。";stamp="再忍忍·攒钱";}
     else if(fishDays<180){line="你已攒下 "+Math.round(fishDays/30)+" 个月的咸鱼额度，够 gap 一阵了。每天卖掉 <b>"+soldPct+"%</b> 的清醒时间换这点时薪，值不值你心里有数。";stamp="可以骑驴找马";}
     else{line="咸鱼续航 "+Math.round(fishDays/30)+" 个月，财务自由的雏形已现。人生苦短，"+soldPct+"% 的清醒时间不该都交给工位。";stamp="辞了吧·你配";}
     $("#rLine").innerHTML=line;$("#rStamp").textContent=stamp;
-    calcData={wage:wage.toFixed(1),soldPct:soldPct,fishDays:fmt(fishDays),ticket:ticket,line:line.replace(/<[^>]+>/g,""),stamp:stamp};
+    calcData={wage:wage.toFixed(en?2:1),soldPct:soldPct,fishDays:fmt(fishDays),ticket:ticket,line:line.replace(/<[^>]+>/g,""),stamp:stamp};
     $("#calcResult").classList.add("on");
     $("#calcResult").scrollIntoView({behavior:"smooth",block:"nearest"});
   });
 
   /* ================= 嘴替 ================= */
-  var TAGS={eq:"高情商",yy:"阴阳怪气",mad:"发疯文学",letter:"辞职信"};
+  var TAGS={eq:L("高情商","Diplomatic"),yy:L("阴阳怪气","Deadpan"),mad:L("发疯文学","Unhinged"),letter:L("辞职信","I quit")};
   var BANK={
-    eq:["谢谢您的信任，我先评估一下现有优先级，把时间和产出对齐好了同步给您，避免判断失误影响大盘。","我理解您的期待。为了对结果负责，我想先明确一下范围和验收标准，这样交付的东西才不辜负这份重视。","收到，这个我记下了。基于目前的排期，如果要加这块，可能需要您帮忙拉齐一下资源，我来落地执行。","您说得有道理。我把它拆成能落地的几步，先做确定性最高的部分，剩下的等信息补齐再推进，稳妥一些。"],
-    yy:["把公司当家啊——好的，那家里是不是也该发点年终奖，毕竟一家人不说两家话。","锻炼我是吧，那可太谢谢了，就是这锻炼强度，工伤认定得走一下吗？","『先上线需求后补』我懂，就像先结婚再谈恋爱，主打一个信任先行、风险后置。","年轻人要能吃苦——您说得对，我这就把苦吃完，顺便把您那份也吃了，反正我年轻。","『这是个好机会』我信，毕竟每次好机会都精准绕开涨薪，直奔加班而来。"],
-    mad:["好啊好啊都可以啊反正我一个人当三个人用又不是不行工资照发三分之一我图的就是这个成长图的就是这个班味图的就是下班路上被晚风吹散的最后一点尊严！！","我不是来上班的我是来体验人间疾苦顺便验证一下人的忍耐上限到底在哪原来是没有上限的原来可以一直加原来我也可以是电！！！","行行行您说得都对天大地大老板最大需求最活生生的人最不重要我这就把自己格式化重装成一个没有情绪只会交付的机器嗡嗡嗡——","把公司当家?那我要请一个不想回家的假因为家里有个天天开会到五点半的爹和一个把画饼当早餐的妈！！"]
+    eq:[L("谢谢您的信任，我先评估一下现有优先级，把时间和产出对齐好了同步给您，避免判断失误影响大盘。","Which of my current priorities should I move to make room for this?"),L("我理解您的期待。为了对结果负责，我想先明确一下范围和验收标准，这样交付的东西才不辜负这份重视。","What would a good first draft look like, and when do you need it?"),L("收到，这个我记下了。基于目前的排期，如果要加这块，可能需要您帮忙拉齐一下资源，我来落地执行。","Could we agree on the must-haves first? Then I can give you a realistic timeline."),L("您说得有道理。我把它拆成能落地的几步，先做确定性最高的部分，剩下的等信息补齐再推进，稳妥一些。","I can take a look. Who else is available to help if the deadline stays the same?")],
+    yy:[L("把公司当家啊——好的，那家里是不是也该发点年终奖，毕竟一家人不说两家话。","Perfect. I was worried the rest of my evening might go to waste."),L("锻炼我是吧，那可太谢谢了，就是这锻炼强度，工伤认定得走一下吗？","I’ll put that right between my two other top priorities."),L("『先上线需求后补』我懂，就像先结婚再谈恋爱，主打一个信任先行、风险后置。","Great news for my professional development. Less so for my dinner."),L("年轻人要能吃苦——您说得对，我这就把苦吃完，顺便把您那份也吃了，反正我年轻。","I see the calendar and I are working with different definitions of “quick.”"),L("『这是个好机会』我信，毕竟每次好机会都精准绕开涨薪，直奔加班而来。","It’s uncanny how often opportunity knocks after five.")],
+    mad:[L("好啊好啊都可以啊反正我一个人当三个人用又不是不行工资照发三分之一我图的就是这个成长图的就是这个班味图的就是下班路上被晚风吹散的最后一点尊严！！","Sure, let me just split into three people. Do we all get paid or do we have to share the one chair?"),L("我不是来上班的我是来体验人间疾苦顺便验证一下人的忍耐上限到底在哪原来是没有上限的原来可以一直加原来我也可以是电！！！","I closed the laptop. I made dinner. I sat down. And somehow, through the walls, I heard the spreadsheet calling my name."),L("行行行您说得都对天大地大老板最大需求最活生生的人最不重要我这就把自己格式化重装成一个没有情绪只会交付的机器嗡嗡嗡——","Every time I finish my to-do list it grows two more heads and books a meeting with me."),L("把公司当家?那我要请一个不想回家的假因为家里有个天天开会到五点半的爹和一个把画饼当早餐的妈！！","I would love a quiet evening. Just once. As a little treat. PLEASE.")]
   };
   var LETTER=[
-"尊敬的领导：\n\n感谢公司这段时间给予的『成长机会』，它们确实让我快速成长为一个更清醒的人。\n经过认真评估自己的时薪、发疯指数与咸鱼续航天数，我决定把接下来的时间还给自己。\n\n工作我会站好最后一班岗、做好交接，好聚好散。\n愿公司继续把梦想画在墙上，也愿每位同事早日看清墙的厚度。\n\n此致\n敬礼\n一个决定不当电池的打工人",
-"领导好：\n\n这封信我在草稿箱存了很久，今天终于点了发送。\n不是不够努力，而是想通了：这份班能给我的已经给完了；它拿走的，我不想再给了。\n\n剩余工作我会认真交接，确保项目平稳。感谢同行的每位战友。\n祝公司业务蒸蒸日上，也祝我，早日睡到自然醒。\n\n此致\n敬礼"
+L("尊敬的领导：\n\n感谢公司这段时间给予的『成长机会』，它们确实让我快速成长为一个更清醒的人。\n经过认真评估自己的时薪、发疯指数与咸鱼续航天数，我决定把接下来的时间还给自己。\n\n工作我会站好最后一班岗、做好交接，好聚好散。\n愿公司继续把梦想画在墙上，也愿每位同事早日看清墙的厚度。\n\n此致\n敬礼\n一个决定不当电池的打工人","Hi,\n\nPlease accept this as my resignation. I’ve decided it’s time to move on. I’ll document my work and help the team with the handover.\n\nThanks for everything I’ve learned here.\n\nBest,\n[Your name]"),
+L("领导好：\n\n这封信我在草稿箱存了很久，今天终于点了发送。\n不是不够努力，而是想通了：这份班能给我的已经给完了；它拿走的，我不想再给了。\n\n剩余工作我会认真交接，确保项目平稳。感谢同行的每位战友。\n祝公司业务蒸蒸日上，也祝我，早日睡到自然醒。\n\n此致\n敬礼","Hello,\n\nI’m writing to resign from my position. I’m grateful for the people I’ve worked with, and I’m ready for a change. I’ll make sure the team has everything it needs for a smooth transition.\n\nAll the best,\n[Your name]")
   ];
-  function tuneLetter(boss){var b=pick(LETTER);if(boss)b=b.replace("『成长机会』","『"+boss.slice(0,14)+"』式的成长机会");return b}
+  function tuneLetter(boss){var b=pick(LETTER);if(!en&&boss)b=b.replace("『成长机会』","『"+boss.slice(0,14)+"』式的成长机会");return b}
   function localReply(mode,boss){
     if(mode==="letter")return tuneLetter(boss);
     var txt=pick(BANK[mode]);
+    if(en)return txt;
     if(boss&&mode==="yy")return "他说：「"+boss.slice(0,20)+"」\n我说："+txt;
     if(boss&&mode==="mad")return "就因为一句「"+boss.slice(0,16)+"」，"+txt;
     return txt;
@@ -578,42 +696,42 @@ nav{position:fixed;bottom:0;left:0;right:0;max-width:460px;margin:0 auto;backgro
     lastMode=mode;
     var boss=$("#boss").value.trim();
     if(device && device.ready()){
-      if(!boss && mode!=="letter")return show(mode,"先把老板那句话粘进来 👆");
+      if(!boss && mode!=="letter")return show(mode,L("先把老板那句话粘进来 👆","Paste the message first 👆"));
       busy=true;
-      show(mode,"正在手机上生成，首次加载需要一点时间…","端侧 Spark");
+      show(mode,L("正在手机上生成，首次加载需要一点时间…","Writing on your phone. The first draft may take a while…"),L("端侧 Spark","On-device Spark"));
       window.finishReply=function(text){
         busy=false;
-        show(mode,text||localReply(mode,boss),TAGS[mode]+(text?" · 端侧 Spark":" · 推理失败，使用语料"));
+        show(mode,text||localReply(mode,boss),TAGS[mode]+(text?L(" · 端侧 Spark"," · On-device Spark"):L(" · 推理失败，使用语料"," · Model failed, offline draft")));
       };
       device.generate(mode,boss);
       return;
     }
-    if(!API_BASE||$("#onlyLocal").checked){ show(mode,localReply(mode,boss),TAGS[mode]+" · 本地语料"); return; }
-    if(!boss&&mode!=="letter"){ show(mode,"先把老板那句话粘进来 👆"); return; }
+    if(!API_BASE||$("#onlyLocal").checked){ show(mode,localReply(mode,boss),TAGS[mode]+L(" · 本地语料"," · Offline draft")); return; }
+    if(!boss&&mode!=="letter"){ show(mode,L("先把老板那句话粘进来 👆","Paste the message first 👆")); return; }
 
     busy=true;
-    show(mode,"正在组织语言…","生成中");
+    show(mode,L("正在组织语言…","Finding the right words…"),L("生成中","Writing…"));
     fetch(API_BASE.replace(/\/$/,"")+"/api/mouthpiece",{
       method:"POST",
       headers:{"content-type":"application/json"},
-      body:JSON.stringify({quote:boss,mode:mode})
+      body:JSON.stringify({quote:boss,mode:mode,lang:en?"en":"zh"})
     }).then(function(r){
       return r.json().then(function(d){ return {ok:r.ok,data:d} });
     }).then(function(res){
       if(res.ok&&res.data&&res.data.text){ show(mode,res.data.text,res.data.label); }
-      else if(res.data&&res.data.error==="rate_limited"){ show(mode,localReply(mode,boss),"请求频繁 · 本地语料"); }
-      else { show(mode,localReply(mode,boss),TAGS[mode]+" · 服务不可用，使用本地语料"); }
+      else if(res.data&&res.data.error==="rate_limited"){ show(mode,localReply(mode,boss),L("请求频繁 · 本地语料","Rate limit reached · Offline draft")); }
+      else { show(mode,localReply(mode,boss),TAGS[mode]+L(" · 服务不可用，使用本地语料"," · Service unavailable, offline draft")); }
     }).catch(function(){
-      show(mode,localReply(mode,boss),TAGS[mode]+" · 服务不可用，使用本地语料");
+      show(mode,localReply(mode,boss),TAGS[mode]+L(" · 服务不可用，使用本地语料"," · Service unavailable, offline draft"));
     }).then(function(){ busy=false; });
   }
   $$(".mode").forEach(function(b){b.addEventListener("click",function(){genReply(b.getAttribute("data-mode"))})});
   $("#reroll").addEventListener("click",function(){if(lastMode)genReply(lastMode)});
   $("#copy").addEventListener("click",function(){
     var self=this,t=$("#bubble").textContent;
-    var done=function(){self.textContent="✓ 已复制";self.classList.add("copied");setTimeout(function(){self.textContent="📋 复制";self.classList.remove("copied")},1400)};
+    var done=function(){self.textContent=L("✓ 已复制","✓ Copied");self.classList.add("copied");setTimeout(function(){self.textContent=L("📋 复制","📋 Copy");self.classList.remove("copied")},1400)};
     if(device){device.copy(t);done();return}
-    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){self.textContent="请长按文字复制"})}else{self.textContent="请长按文字复制"}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){self.textContent=L("请长按文字复制","Press and hold to copy")})}else{self.textContent=L("请长按文字复制","Press and hold to copy")}
   });
 
   /* ================= 海报生成 + 存图 ================= */
@@ -624,7 +742,7 @@ nav{position:fixed;bottom:0;left:0;right:0;max-width:460px;margin:0 auto;backgro
   };
   function roundRect(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
   function wrap(text,x,y,maxW,lh){
-    var chars=text.split(""),line="",yy=y;
+    var chars=en?text.match(/\S+\s*/g)||[]:text.split(""),line="",yy=y;
     for(var i=0;i<chars.length;i++){var test=line+chars[i];
       if(ctx.measureText(test).width>maxW&&line){ctx.fillText(line,x,yy);line=chars[i];yy+=lh}else{line=test}}
     if(line)ctx.fillText(line,x,yy);return yy;
@@ -644,10 +762,10 @@ nav{position:fixed;bottom:0;left:0;right:0;max-width:460px;margin:0 auto;backgro
     // header stamp logo
     ctx.save();ctx.translate(150,190);ctx.rotate(-0.06);
     ctx.strokeStyle=T.stamp;ctx.lineWidth=6;roundRect(-14,-58,250,104,18);ctx.stroke();
-    ctx.fillStyle=T.stamp;ctx.font="900 74px "+CF;ctx.textBaseline="middle";ctx.fillText("辞了么",8,-4);
+    ctx.fillStyle=T.stamp;ctx.font="900 74px "+CF;ctx.textBaseline="middle";ctx.fillText(L("辞了么","Quit Yet?"),0,-4,220);
     ctx.restore();
     ctx.fillStyle=T.muted;ctx.font="500 26px "+CF;ctx.textAlign="left";ctx.textBaseline="alphabetic";
-    ctx.fillText("打工人续命 App · "+spec.kind,150,290);
+    ctx.fillText(L("打工人续命 App · ","Still here. Barely. · ")+spec.kind,150,290);
 
     // divider
     ctx.strokeStyle=T.line;ctx.beginPath();ctx.setLineDash([10,10]);ctx.moveTo(150,330);ctx.lineTo(930,330);ctx.stroke();ctx.setLineDash([]);
@@ -658,7 +776,7 @@ nav{position:fixed;bottom:0;left:0;right:0;max-width:460px;margin:0 auto;backgro
 
     // big number
     ctx.fillStyle=T.stamp;ctx.font="900 150px "+MF;ctx.textAlign="center";
-    ctx.fillText(spec.big,540,hy+230);
+    ctx.fillText(spec.big,540,hy+230,770);
     if(spec.bigUnit){ctx.fillStyle=T.muted;ctx.font="600 40px "+CF;ctx.fillText(spec.bigUnit,540,hy+290)}
     ctx.textAlign="left";
 
@@ -692,7 +810,7 @@ nav{position:fixed;bottom:0;left:0;right:0;max-width:460px;margin:0 auto;backgro
     }
     // footer
     ctx.fillStyle=T.muted;ctx.font="500 24px "+CF;ctx.textAlign="center";
-    ctx.fillText("辞了么 · 今天你还没辞职吗？",540,1350);ctx.textAlign="left";
+    ctx.fillText(L("辞了么 · 今天你还没辞职吗？","Quit Yet? · Still here. Barely."),540,1350);ctx.textAlign="left";
   }
 
   // 托管在 claude.ai Artifact 时走 downloads 能力（需用户确认）；
@@ -713,51 +831,51 @@ nav{position:fixed;bottom:0;left:0;right:0;max-width:460px;margin:0 auto;backgro
   }
   function savePoster(spec,filename,btn){
     drawPoster(spec);
-    var orig=btn?btn.textContent:"";if(btn){btn.textContent="生成中…";btn.disabled=true}
+    var orig=btn?btn.textContent:"";if(btn){btn.textContent=L("生成中…","Saving…");btn.disabled=true}
     cvs.toBlob(function(blob){
-      if(!blob){if(btn){btn.textContent="生成失败";btn.disabled=false}return}
+      if(!blob){if(btn){btn.textContent=L("生成失败","Couldn’t create image");btn.disabled=false}return}
       deliver(blob,filename).then(function(){
-        if(btn){btn.textContent="✓ 已存图";setTimeout(function(){btn.textContent=orig;btn.disabled=false},1800)}
+        if(btn){btn.textContent=L("✓ 已存图","✓ Saved");setTimeout(function(){btn.textContent=orig;btn.disabled=false},1800)}
       },function(err){
-        if(btn){btn.textContent=(err&&err.code==="declined")?"已取消":"存图失败";setTimeout(function(){btn.textContent=orig;btn.disabled=false},1800)}
+        if(btn){btn.textContent=(err&&err.code==="declined")?L("已取消","Canceled"):L("存图失败","Couldn’t save");setTimeout(function(){btn.textContent=orig;btn.disabled=false},1800)}
       });
     },"image/png");
   }
 
   $("#shareMad").addEventListener("click",function(){
-    if(!curVerdict){$("#verdict").innerHTML="先选一个今天的状态，再生成周报 →";return}
+    if(!curVerdict){$("#verdict").innerHTML=L("先选一个今天的状态，再生成周报 →","Pick a mood first.");return}
     savePoster({
-      kind:"发疯周报",
-      headline:"我这周的职场发疯实录",
-      big:curMad,bigUnit:"/ 100　发疯指数",
-      rows:[["连续没跑路",(st.count||0)+" 天"],["今日状态",moodName||"未选"],["班味诊断",curBucket==="high"?"浓度超标":curBucket==="mid"?"半死不活":"钝感封神"]],
+      kind:L("发疯周报","Mood report"),
+      headline:L("我这周的职场发疯实录","How close am I to snapping?"),
+      big:curMad,bigUnit:L("/ 100　发疯指数","/ 100 on the meltdown meter"),
+      rows:[[L("连续没跑路","Streak"),(st.count||0)+L(" 天",st.count===1?" day":" days")],[L("今日状态","Mood"),moodName||L("未选","Undecided")],[L("班味诊断","Verdict"),curBucket==="high"?L("浓度超标","Running hot"):curBucket==="mid"?L("半死不活","Hanging on"):L("钝感封神","Unbothered")]],
       quote:curVerdict,
-      stamp:curBucket==="high"?"建议辞了":curBucket==="mid"?"再苟一苟":"心态稳健"
-    },"辞了么-发疯周报.png",this);
+      stamp:curBucket==="high"?L("建议辞了","Time for a break"):curBucket==="mid"?L("再苟一苟","One day at a time"):L("心态稳健","Cool as ice")
+    },L("辞了么-发疯周报.png","quit-yet-mood.png"),this);
   });
 
   $("#shareCalc").addEventListener("click",function(){
     if(!calcData){return}
     savePoster({
-      kind:"青春结算单",
-      headline:"我的青春，结算单来了",
-      big:"¥"+calcData.wage,bigUnit:"元 / 小时　真实时薪",
-      rows:[["今年卖掉的清醒时间",calcData.soldPct+" %"],["裸辞后咸鱼续航",calcData.fishDays+" 天"],["单据编号",calcData.ticket]],
+      kind:L("青春结算单","Quit math"),
+      headline:L("我的青春，结算单来了","What’s my time worth?"),
+      big:currency+calcData.wage,bigUnit:L("元 / 小时　真实时薪","USD per hour after tax"),
+      rows:[[L("今年卖掉的清醒时间","Waking hours at work"),calcData.soldPct+" %"],[L("裸辞后咸鱼续航","Time off I can afford"),calcData.fishDays+L(" 天",calcData.fishDays==="1"?" day":" days")],[L("单据编号","Receipt"),calcData.ticket]],
       quote:calcData.line,
       stamp:calcData.stamp
-    },"辞了么-青春结算单.png",this);
+    },L("辞了么-青春结算单.png","quit-yet-receipt.png"),this);
   });
 
   function shareStory(){
     if(!lastEnding)return;var e=lastEnding;var btn=$("#shareStory");
     savePoster({
-      kind:"上班模拟器·结局",
-      headline:"我的七天职场结局：",
+      kind:L("上班模拟器·结局","Seven days at work"),
+      headline:L("我的七天职场结局：","How my week ended"),
       big:e.em,bigUnit:e.ti,
-      rows:[["班味 🫠",Math.round(G.ban)+""],["钝感力 🧱",Math.round(G.dun)+""],["存款 💰","¥"+Math.round(G.money)]],
+      rows:[[L("班味 🫠","Stress 🫠"),Math.round(G.ban)+""],[L("钝感力 🧱","Chill 🧱"),Math.round(G.dun)+""],[L("存款 💰","Savings 💰"),currency+fmt(Math.round(G.money))]],
       quote:e.ds,
       stamp:e.stamp
-    },"辞了么-职场结局.png",btn);
+    },L("辞了么-职场结局.png","quit-yet-ending.png"),btn);
   }
 })();
 </script>

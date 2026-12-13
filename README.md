@@ -1,10 +1,14 @@
-# 辞了么
+# 辞了么 · Quit Yet?
+
+[English README](README.en.md) · [Try it in English](https://cileme.awesome-astron-workflow.dev/?lang=en)
+
+右上角切换语言。中文版用人民币，英文版用美元并可填写月支出。切换时重新加载页面，保留签到记录，金额不做汇率换算。
 
 **「明早九点要，今晚能不能再出三版？」**
 
 在聊天框里打了个「好」，又删了。把这句话丢给辞了么，先看一眼「发疯文学」，笑完再切到「高情商」，问清楚明早到底要交哪一版。
 
-[在线体验](https://cileme.awesome-astron-workflow.dev/) · [Android 测试版](https://github.com/FenjuFu/cileme/releases/tag/v0.1.0) · [端侧模型](#在手机上运行-spark) · [自行部署](#自行部署)
+[在线体验](https://cileme.awesome-astron-workflow.dev/?lang=zh) · [Android 测试版](https://github.com/FenjuFu/cileme/releases/tag/v0.2.0) · [端侧模型](#在手机上运行-spark) · [自行部署](#自行部署)
 
 | 今日存活 | 上班模拟器 | 离职算账 | AI 职场嘴替 |
 | :---: | :---: | :---: | :---: |
@@ -25,7 +29,7 @@
 
 | 入口 | 嘴替如何生成 | 数据去向 |
 | --- | --- | --- |
-| [在线版](https://cileme.awesome-astron-workflow.dev/) | 讯飞 MaaS · Spark-X2.6-4B | 点击风格或换一句时发送输入和风格。勾选「仅用本地语料」可关闭云端生成 |
+| [在线版](https://cileme.awesome-astron-workflow.dev/?lang=zh) | 讯飞 MaaS · Spark-X2.6-4B | 点击风格或换一句时发送输入、风格和语言。勾选「仅用本地语料」可关闭云端生成 |
 | Android ARM64 | 导入 GGUF 后使用 llama.cpp 在手机上推理 | APK 不申请联网权限，模型副本保存在应用私有目录 |
 | 双击下载的 `index.html` | 内置语料，离线可用 | 全程在浏览器内运行 |
 
@@ -33,7 +37,7 @@
 
 ## 在手机上运行 Spark
 
-1. 在 Android 10 及以上的 64 位 ARM 手机上安装 [测试版 APK](https://github.com/FenjuFu/cileme/releases/download/v0.1.0/cileme-0.1.0-arm64.apk)。安装后即可使用四个模块。
+1. 在 Android 10 及以上的 64 位 ARM 手机上安装 [测试版 APK](https://github.com/FenjuFu/cileme/releases/download/v0.2.0/cileme-0.2.0-arm64.apk)。安装后即可使用四个模块。
 2. 需要端侧生成时，另行下载 [Spark-X2.6-4B-Q4_K_M.gguf](https://huggingface.co/XHToken/Spark-X2.6-4B-GGUF/resolve/fae6a00409d2eca299624e8690f8f15617c4552e/Spark-X2.6-4B-Q4_K_M.gguf)。文件约 3.54 GB，导入前另留 4 GB 空间。
 3. 在「嘴替」点「导入 Spark GGUF」，选中文件，等待校验。生成结果带有「端侧 Spark」标记。移除模型只删除应用内副本。
 

@@ -1,4 +1,4 @@
-import { MODES, SYSTEM } from '../worker/src/prompts.mjs';
+import { MODES, SYSTEM, EN_MODES, EN_SYSTEM } from '../worker/src/prompts.mjs';
 
 // Per warm instance. Provider quotas remain the hard budget across regions.
 const hits = new Map();
@@ -31,7 +31,8 @@ export default async function handler(req, res) {
   if (!key) return fail(503, 'configuration');
   if (limited(req.headers['x-vercel-forwarded-for'] || req.headers['x-real-ip'] || 'unknown'))
     return fail(429, 'rate_limited');
-  const spec = MODES[mode];
+  const en = req.body.lang === "en";
+  const spec = (en ? EN_MODES : MODES)[mode];
   const model = process.env.ASTRON_MAAS_MODEL || 'spark-x2.6-4b';
   try {
     const response = await fetch(process.env.ASTRON_MAAS_BASE_URL ||
@@ -41,8 +42,8 @@ export default async function handler(req, res) {
       body: JSON.stringify({
         model, temperature: 0.7, max_tokens: spec.maxTokens, thinking: { type: 'disabled' },
         messages: [
-          { role: 'system', content: SYSTEM + '\n' + spec.style },
-          { role: 'user', content: quote.trim() ? '老板原话：' + quote.trim() : '请写一封通用辞职信。' }
+          { role: 'system', content: (en ? EN_SYSTEM : SYSTEM) + '\n' + spec.style },
+          { role: 'user', content: en ? (quote.trim() ? "Manager: " + quote.trim() : "Draft my resignation.") : quote.trim() ? '老板原话：' + quote.trim() : '请写一封通用辞职信。' }
         ]
       })
     });

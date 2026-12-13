@@ -2,7 +2,7 @@ import Anthropic from "@anthropic-ai/sdk";
 
 const MODEL = "claude-opus-4-8";
 
-import { MODES, SYSTEM } from "./prompts.mjs";
+import { MODES, SYSTEM, EN_MODES, EN_SYSTEM } from "./prompts.mjs";
 
 const json = (data, status, origin) =>
   new Response(JSON.stringify(data), {
@@ -93,7 +93,8 @@ export default {
 
     const mode = String(body?.mode || "");
     const quote = String(body?.quote || "").trim().slice(0, 500);
-    const spec = MODES[mode];
+    const en = body?.lang === "en";
+    const spec = (en ? EN_MODES : MODES)[mode];
 
     if (!Object.hasOwn(MODES, mode)) {
       return json(
@@ -106,7 +107,7 @@ export default {
       return json({ error: "empty_quote", message: "先把老板那句话粘进来" }, 400, origin);
     }
 
-    const userText = quote
+    const userText = en ? (quote ? "Manager: " + quote : "Draft my resignation.") + "\n\n" + spec.style : quote
       ? `老板/HR 说的原话是：「${quote}」\n\n${spec.style}`
       : `用户没有提供具体语录，就写一封通用的辞职信。\n\n${spec.style}`;
 
@@ -115,7 +116,7 @@ export default {
       const response = await client.messages.create({
         model: MODEL,
         max_tokens: spec.maxTokens,
-        system: SYSTEM,
+        system: en ? EN_SYSTEM : SYSTEM,
         thinking: { type: "adaptive" },
         output_config: { effort: "low" },
         messages: [{ role: "user", content: userText }],
