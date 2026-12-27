@@ -1,14 +1,8 @@
 # 辞了么 · Quit Yet?
 
-[English README](README.en.md) · [Try it in English](https://cileme.awesome-astron-workflow.dev/?lang=en)
+**「明早九点要，今晚能不能再出三版？」** 把已经打好的「好」删掉，先让 Spark 帮你问清优先级。如果在工作中遇到霸凌、骚扰或伤病，也可以按工作地查资料、整理事实，起草一封正式的求助询问。
 
-右上角切换语言。中文版用人民币，英文版用美元并可填写月支出。切换时重新加载页面，保留签到记录，金额不做汇率换算。
-
-**「明早九点要，今晚能不能再出三版？」**
-
-在聊天框里打了个「好」，又删了。把这句话丢给辞了么，先看一眼「发疯文学」，笑完再切到「高情商」，问清楚明早到底要交哪一版。
-
-[在线体验](https://cileme.awesome-astron-workflow.dev/?lang=zh) · [Android 测试版](https://github.com/FenjuFu/cileme/releases/tag/v0.2.0) · [端侧模型](#在手机上运行-spark) · [自行部署](#自行部署)
+[在线体验](https://cileme.awesome-astron-workflow.dev/?lang=zh) · [下载 Android 测试版 APK](https://github.com/FenjuFu/cileme/releases/download/v0.3.0/cileme-0.3.0-arm64.apk) · [v0.3.0 发布说明](https://github.com/FenjuFu/cileme/releases/tag/v0.3.0) · [English README](README.en.md)
 
 | 今日存活 | 上班模拟器 | 离职算账 | AI 职场嘴替 |
 | :---: | :---: | :---: | :---: |
@@ -16,42 +10,45 @@
 
 *网页版手机尺寸截图，使用示例输入。*
 
-## 今天想怎么过
+## 五个板块
 
-- **签到**　挑一个今天的状态，看看连续多少天没跑路，生成一张情绪周报。
-- **玩一局**　在职场事件里做选择。班味、钝感力和存款会跟着变，试试看能不能打出隐藏结局。
-- **算一笔账**　填入月薪、工龄、工时和存款，看看实际时薪和存款能撑几天。结算单里的 N+1 是简化估算。
-- **找个嘴替**　高情商、阴阳怪气、发疯文学、辞职信，选一种口吻生成草稿。可以换一句、复制，再决定发不发。
+- **存活签到**。选一个状态，看看签到连了几天，生成情绪周报。
+- **上班模拟器**。在七天剧情里做选择，看班味、钝感力和存款如何变化。也可以练习四种真实职场情境的应对步骤。
+- **离职算账**。输入月薪、工时和存款，估算实际时薪和离职后存款能撑几天。
+- **AI 职场嘴替**。用高情商、阴阳怪气、发疯文学或辞职信起草回复，自己决定如何使用。
+- **职场权益**。按工作地和议题找官方资源，复制事件记录模板，或用 Spark 起草一份求助询问。
 
-情绪周报、剧情结局和结算单都能存成 1080 × 1440 的 PNG。分享结算单前记得检查金额。
-
-## 选一种运行方式
-
-| 入口 | 嘴替如何生成 | 数据去向 |
-| --- | --- | --- |
-| [在线版](https://cileme.awesome-astron-workflow.dev/?lang=zh) | 讯飞 MaaS · Spark-X2.6-4B | 点击风格或换一句时发送输入、风格和语言。勾选「仅用本地语料」可关闭云端生成 |
-| Android ARM64 | 导入 GGUF 后使用 llama.cpp 在手机上推理 | APK 不申请联网权限，模型副本保存在应用私有目录 |
-| 双击下载的 `index.html` | 内置语料，离线可用 | 全程在浏览器内运行 |
-
-签到写入当前浏览器或应用的本地存储。工资、存款和剧情选择留在当前页面。模型不可用时，回复标签会标明本地语料。清除应用或站点数据会重置记录。
+情绪周报、剧情结局和离职结算单可保存为 1080 × 1440 PNG。右上角切换语言。中文版使用人民币，英文版使用美元并可填写月支出。切换语言保留签到记录。
 
 ## 职场权益指南
 
-[打开权益指南](https://cileme.awesome-astron-workflow.dev/?lang=zh#rights) · [下载公开资料索引（JSON）](https://cileme.awesome-astron-workflow.dev/workplace-rights.json)
+[打开权益指南](https://cileme.awesome-astron-workflow.dev/?lang=zh#rights) · [下载开源资料索引（JSON）](https://cileme.awesome-astron-workflow.dev/workplace-rights.json)
 
-按工作地查职场霸凌、职场性骚扰、工伤、职业病的官方指南与求助入口。首批收录 11 个国家的资料以及国际组织和欧盟机构的参考资料。其他国家可从 ILO NATLEX 按国家和议题继续查询。
+首批 44 条官方资料覆盖 11 个国家，以及 ILO、WHO 等国际组织和欧盟机构。按职场霸凌、职场性骚扰、工伤或职业病筛选。列表以外的地区可通过 ILO NATLEX 按工作地查询。
 
-网站提供情境练习、可复制的事件记录模板和本地求助草稿。事件模板参考 [chronology 技能](https://github.com/anthropics/claude-for-legal/blob/main/litigation-legal/skills/chronology/SKILL.md) 的来源记录方式，逐条记录事实、信息来源和待核实的问题。点击 Spark-X2.6-4B 起草只发送议题编号和语言。用自己的副本填写详情，提交前向所在地机构确认流程和时限。
+![网页版职场权益指南和 Android 下载入口](docs/rights.png)
 
-资料索引随项目以 MIT 许可开源，链接指向各发布机构的原文。补录时修改 [index.html](index.html) 中的 `rights-catalogue` 和地区列表，按地区、议题、发布机构、中英文标题、官方链接与资源类型登记，核对适用范围和链接后提交 PR。
+中英文网页和 Android 都提供情境练习、事件记录模板及内置求助草稿。事件模板参考 [chronology 技能](https://github.com/anthropics/claude-for-legal/blob/main/litigation-legal/skills/chronology/SKILL.md)，逐条记录事实、信息来源和待核实的问题。网页用 Spark 起草只发送议题编号和语言。Android 导入模型后在本机起草，官方链接在系统浏览器打开。
 
-## 在手机上运行 Spark
+资料索引采用 MIT 许可，链接指向各发布机构的原文。补录请修改 [index.html](index.html) 中的 `rights-catalogue` 和地区列表，登记地区、议题、发布机构、中英文标题、官方链接和类型，并核对适用范围。
 
-1. 在 Android 10 及以上的 64 位 ARM 手机上安装 [测试版 APK](https://github.com/FenjuFu/cileme/releases/download/v0.2.0/cileme-0.2.0-arm64.apk)。安装后即可使用四个模块。
-2. 需要端侧生成时，另行下载 [Spark-X2.6-4B-Q4_K_M.gguf](https://huggingface.co/XHToken/Spark-X2.6-4B-GGUF/resolve/fae6a00409d2eca299624e8690f8f15617c4552e/Spark-X2.6-4B-Q4_K_M.gguf)。文件约 3.54 GB，导入前另留 4 GB 空间。
-3. 在「嘴替」点「导入 Spark GGUF」，选中文件，等待校验。生成结果带有「端侧 Spark」标记。移除模型只删除应用内副本。
+## Android 测试版 v0.3.0
 
-当前版本按 SHA-256 校验指定权重。设备需要足够的可用内存加载模型，速度取决于手机。已在 Windows 上验证 GGUF 推理，Android 真机运行待测。详见 [Android 构建与验证](android/README.md)。
+1. 在 Android 10 或更高版本的 ARM64 手机上安装 [v0.3.0 APK](https://github.com/FenjuFu/cileme/releases/download/v0.3.0/cileme-0.3.0-arm64.apk)。新版沿用 v0.2.0 的发布签名，支持覆盖安装。五个板块和内置草稿可离线使用。
+2. 需要端侧生成时，另行下载 [Spark-X2.6-4B-Q4_K_M.gguf](https://huggingface.co/XHToken/Spark-X2.6-4B-GGUF/resolve/fae6a00409d2eca299624e8690f8f15617c4552e/Spark-X2.6-4B-Q4_K_M.gguf)，文件约 3.54 GB。导入前另留约 4 GB 空间。
+3. 在「嘴替」或「权益」点「导入 Spark GGUF」。应用校验 SHA-256，然后用 llama.cpp 在手机上生成。已有模型可继续使用，移除模型只删除应用内副本。
+
+应用的 APK 不申请联网权限。设备需有足够的可用内存加载模型。构建和验证记录见 [Android 说明](android/README.md)。
+
+## 运行方式与数据
+
+| 入口 | 生成方式 | 数据 |
+| --- | --- | --- |
+| [在线版](https://cileme.awesome-astron-workflow.dev/?lang=zh) | 讯飞 MaaS · Spark-X2.6-4B，另有内置草稿 | 嘴替请求发送输入、风格和语言。权益请求发送议题编号和语言 |
+| Android ARM64 | 内置草稿，导入 GGUF 后可用端侧 Spark | 模型副本保存在应用私有目录，推理在手机上完成 |
+| 下载后打开 `index.html` | 内置草稿 | 在当前浏览器离线运行 |
+
+网页版嘴替可勾选「仅用本地语料」。签到存于当前设备，工资、存款和剧情选择留在当前页面。事件记录模板复制后由你在自己的设备上填写。
 
 ## 自行部署
 
@@ -59,14 +56,15 @@
 git clone https://github.com/FenjuFu/cileme.git
 cd cileme
 npm run build
+node --test api.test.mjs
 ```
 
-静态页面生成到 `public/index.html`。要运行在线嘴替，在 Vercel 导入仓库，选择 Other，在服务端设置 `ASTRON_MAAS_API_KEY` 后部署。也可以在配置本地环境变量后运行 `npx vercel dev`。
+构建输出为 `public/index.html` 和 `public/workplace-rights.json`。部署到 Vercel 时，在服务端配置 `ASTRON_MAAS_API_KEY`。本地可用 `npx vercel dev`。可选的 `ASTRON_MAAS_BASE_URL` 和 `ASTRON_MAAS_MODEL` 分别覆盖聊天接口地址与默认模型 `spark-x2.6-4b`。
 
-- [服务端函数](api/mouthpiece.js) 接收 `POST /api/mouthpiece`，例如 `{"quote":"这个需求今晚能做完吗？","mode":"eq"}`。口吻可选 `eq`、`yy`、`mad`、`letter`，输入上限 500 字符，辞职信允许留空。
-- 与 [Awesome Astron Workflow 的聊天页](https://www.awesome-astron-workflow.dev/chat) 一样，服务端通过 Bearer 认证请求 MaaS。可用 `ASTRON_MAAS_BASE_URL` 覆盖完整聊天接口地址，`ASTRON_MAAS_MODEL` 覆盖默认的 `spark-x2.6-4b`。密钥只放服务端。
-- 函数按实例限流，每分钟每个 IP 最多 6 次、每实例最多 40 次。多实例的总用量需在供应商侧设置预算或配额。
-- 另保留 [Cloudflare Worker + Anthropic 部署方式](worker/README.md)，两种后端共用[四种风格提示词](worker/src/prompts.mjs)。
+- 嘴替请求示例 `{"mode":"eq","quote":"这个需求今晚能做完吗？","lang":"zh"}`
+- 权益草稿请求示例 `{"mode":"rights","topic":"injury","lang":"zh"}`
+- 两类请求均发送到 [POST /api/mouthpiece](api/mouthpiece.js)。同一实例每个 IP 每分钟最多 6 次。
+- [Cloudflare Worker + Anthropic](worker/README.md) 可作为原有四种嘴替风格的备选部署方式。
 
 ## 许可
 

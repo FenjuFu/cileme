@@ -182,6 +182,12 @@ nav{position:fixed;bottom:0;left:0;right:0;max-width:460px;margin:0 auto;backgro
 .foot{text-align:center;color:var(--muted);font-size:10.5px;padding:16px 20px 4px;letter-spacing:.3px;line-height:1.7}
 .hidden-canvas{position:fixed;left:-9999px;top:0}
 #theme{margin-left:0}
+.android-download{padding:10px 18px 0}
+.android-download a{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;padding:7px 10px;border:1px solid var(--line-strong);border-radius:10px;background:var(--card);color:var(--ink);text-decoration:none}
+.android-download a:hover,.android-download a:focus-visible{border-color:var(--stamp)}
+.android-download a b{font-size:13px}
+.android-download a small{font-size:11px;text-align:right}
+
 #lang{width:42px;padding:0;white-space:nowrap;font-size:13px}
 html:lang(en) .punch{letter-spacing:0;font-size:16px}
 header{gap:10px}
@@ -234,6 +240,11 @@ html:lang(en) .brand-sub{margin-left:6px}
     <button id="lang" class="theme-btn" lang="en">EN</button>
     <button class="theme-btn" id="theme" title="切换昼夜（加班模式）">◐</button>
   </header>
+  <div class="android-download" id="android-download" hidden>
+    <a href="https://github.com/FenjuFu/cileme/releases/download/v0.3.0/cileme-0.3.0-arm64.apk" id="android-apk">
+      <b id="android-download-label">下载 Android 测试版 ↓</b><small>v0.3.0 · ARM64</small>
+    </a>
+  </div>
 
   <main>
     <!-- 1. 存活 -->
@@ -563,15 +574,17 @@ html:lang(en) .brand-sub{margin-left:6px}
   var device = window.Cileme;
   var API_BASE = !device && location.hostname !== "fenjufu.github.io" && /^https?:$/.test(location.protocol) ? location.origin : "";
   if(device)device.language(en);
+  $("#android-download").hidden = !!device || !/^https?:$/.test(location.protocol);
+  $("#android-download-label").textContent = L("下载 Android 测试版 ↓", "Download Android beta ↓");
   var tip = $("#privacy");
   if(device){
     $("#models").hidden=false;
     function refreshModel(){
       tip.textContent=device.status();
       $("#forget").hidden=!device.ready();
+      refreshRightsSpark();
     }
     window.refreshModel=refreshModel;
-    refreshModel();
     $("#import").onclick=function(){if(!busy)device.pick()};
     $("#forget").onclick=function(){if(!busy)device.remove()};
   }else if(API_BASE){
@@ -670,7 +683,7 @@ html:lang(en) .brand-sub{margin-left:6px}
   };
   var rightTopicSelect = $("#rights-topic"), rightRegionSelect = $("#rights-region");
   var rightDraft = $("#rights-draft"), rightStatus = $("#rights-status"), rightSpark = $("#rights-spark");
-  var draftRequest = 0;
+  var draftRequest = 0, nativeDraftPending = false;
   Object.keys(rightTopics).forEach(function(key){
     rightTopicSelect.add(new Option(rightTopics[key].name, key));
   });
@@ -692,7 +705,10 @@ html:lang(en) .brand-sub{margin-left:6px}
     rightJson.href = URL.createObjectURL(new Blob([catalogueText], {type:"application/json"}));
     rightJson.download = "workplace-rights.json";
   }
-  if(!API_BASE){
+  if(device){
+    $(".rights-footer a:last-child").removeAttribute("target");
+    $("#rights-draft-note").textContent = L("使用内置草稿，或导入 Spark GGUF 后在手机上起草。具体经历请在自己的副本里填写。", "Use the built-in draft, or import Spark GGUF to draft on your phone. Add personal details in your own copy.");
+  }else if(!API_BASE){
     $("#rights-draft-note").textContent = L("复制本地草稿后，在自己的副本里补充具体经历。", "Copy the offline draft and add details in your own copy.");
   }
 
@@ -701,12 +717,12 @@ html:lang(en) .brand-sub{margin-left:6px}
       help: L("求助或办理", "Help or filing"), guide: L("官方指南", "Official guidance"),
       standard: L("法规或标准", "Law or standard"), directory: L("目录", "Directory")
     };
-    list.replaceChildren();
+    list.textContent = "";
     rightSources.filter(function(source){return source.region === region && source.topics.includes(topic);})
       .forEach(function(source){
         var item = document.createElement("li"), link = document.createElement("a"), publisher = document.createElement("small");
         link.href = source.url;
-        link.target = "_blank";
+        if(!device) link.target = "_blank";
         link.rel = "noopener noreferrer";
         link.textContent = L(source.title.zh, source.title.en);
         publisher.textContent = source.publisher + " · " + types[source.type];
@@ -748,7 +764,7 @@ html:lang(en) .brand-sub{margin-left:6px}
 
   function resetRightDraft() {
     draftRequest += 1;
-    rightSpark.disabled = false;
+    rightSpark.disabled = nativeDraftPending;
     var info = rightTopics[rightTopicSelect.value];
     rightDraft.value = L("您好，我想咨询" + info.name + "相关的求助流程。\n\n", "Hello, I’m looking for help with a " + info.name.toLowerCase() + " concern.\n\n")
       + info.ask + L("\n\n情况简述：[事后自行补充]\n谢谢。", "\n\nBrief summary: [add privately]\nThank you.");
@@ -757,16 +773,44 @@ html:lang(en) .brand-sub{margin-left:6px}
 
   rightTopicSelect.addEventListener("change", function(){renderRights(); renderPractice(); resetRightDraft();});
   rightRegionSelect.addEventListener("change", renderRights);
-  rightSpark.hidden = !API_BASE;
+  function refreshRightsSpark(){
+    rightSpark.textContent = device.ready()
+      ? L("用端侧 Spark 起草", "Draft with on-device Spark")
+      : L("导入 Spark GGUF", "Import Spark GGUF");
+  }
+  rightSpark.hidden = !device && !API_BASE;
+  if(device) window.refreshModel();
   rightSpark.addEventListener("click", async function(){
+    if(device && !device.ready()){
+      device.pick();
+      return;
+    }
     var request = ++draftRequest;
+    var topic = rightTopicSelect.value;
     rightSpark.disabled = true;
     rightStatus.textContent = L("Spark 正在起草…", "Spark is drafting…");
+    if(device){
+      nativeDraftPending = true;
+      window.finishRightsReply = function(text){
+        delete window.finishRightsReply;
+        nativeDraftPending = false;
+        rightSpark.disabled = false;
+        if(request !== draftRequest) return;
+        if(text){
+          rightDraft.value = text + L("\n\n情况简述：[自行补充]", "\n\nBrief summary: [add privately]");
+          rightStatus.textContent = L("端侧 Spark-X2.6-4B", "On-device Spark-X2.6-4B");
+        }else{
+          rightStatus.textContent = L("端侧模型暂时不可用，仍可复制当前草稿。", "On-device Spark is unavailable. You can still copy the current draft.");
+        }
+      };
+      device.generate("rights", topic);
+      return;
+    }
     try {
       var response = await fetch(API_BASE + "/api/mouthpiece", {
         method: "POST",
         headers: {"Content-Type": "application/json"},
-        body: JSON.stringify({mode: "rights", topic: rightTopicSelect.value, lang: L("zh","en")})
+        body: JSON.stringify({mode: "rights", topic: topic, lang: L("zh","en")})
       });
       if (!response.ok) throw new Error("draft");
       var result = await response.json();
