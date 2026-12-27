@@ -2,7 +2,7 @@
 
 **「明早九点要，今晚能不能再出三版？」** 把已经打好的「好」删掉，先让 Spark 帮你问清优先级。如果在工作中遇到霸凌、骚扰或伤病，也可以按工作地查资料、整理事实，起草一封正式的求助询问。
 
-[在线体验](https://cileme.awesome-astron-workflow.dev/?lang=zh) · [下载 Android 测试版 APK](https://github.com/FenjuFu/cileme/releases/download/v0.3.0/cileme-0.3.0-arm64.apk) · [v0.3.0 发布说明](https://github.com/FenjuFu/cileme/releases/tag/v0.3.0) · [English README](README.en.md)
+[在线体验](https://cileme.awesome-astron-workflow.dev/?lang=zh) · [下载 Android 测试版 APK](https://github.com/FenjuFu/cileme/releases/download/v0.3.1/cileme-0.3.1-arm64.apk) · [v0.3.1 发布说明](https://github.com/FenjuFu/cileme/releases/tag/v0.3.1) · [English README](README.en.md)
 
 | 今日存活 | 上班模拟器 | 离职算账 | AI 职场嘴替 |
 | :---: | :---: | :---: | :---: |
@@ -28,13 +28,13 @@
 
 ![网页版职场权益指南和 Android 下载入口](docs/rights.png)
 
-中英文网页和 Android 都提供情境练习、事件记录模板及内置求助草稿。事件模板参考 [chronology 技能](https://github.com/anthropics/claude-for-legal/blob/main/litigation-legal/skills/chronology/SKILL.md)，逐条记录事实、信息来源和待核实的问题。求助草稿可直接编辑，切换议题会保留当前页面的修改。Spark 生成的新稿会保留已编辑内容。网页起草只发送议题编号和语言。Android 导入模型后在本机起草，官方链接在系统浏览器打开。
+中英文网页和 Android 都提供情境练习、事件记录模板及内置求助草稿。事件模板参考 [chronology 技能](https://github.com/anthropics/claude-for-legal/blob/main/litigation-legal/skills/chronology/SKILL.md)，逐条记录事实、信息来源和待核实的问题。在「我的经历」输入事实后，可以立即用本地模板整理，也能让网页 Spark 补充求助问题。网页只发送议题、语言及问题格式，经历留在当前页面并在本地加入草稿。Android 导入模型后可在手机上根据经历起草，官方链接在系统浏览器打开。新稿保留手写修改。
 
 资料索引采用 MIT 许可，链接指向各发布机构的原文。补录请修改 [index.html](index.html) 中的 `rights-catalogue` 和地区列表，登记地区、议题、发布机构、中英文标题、官方链接和类型，并核对适用范围。
 
-## Android 测试版 v0.3.0
+## Android 测试版 v0.3.1
 
-1. 在 Android 10 或更高版本的 ARM64 手机上安装 [v0.3.0 APK](https://github.com/FenjuFu/cileme/releases/download/v0.3.0/cileme-0.3.0-arm64.apk)。新版沿用 v0.2.0 的发布签名，支持覆盖安装。五个板块和内置草稿可离线使用。
+1. 在 Android 10 或更高版本的 ARM64 手机上安装 [v0.3.1 APK](https://github.com/FenjuFu/cileme/releases/download/v0.3.1/cileme-0.3.1-arm64.apk)。新版沿用 v0.2.0 的发布签名，支持覆盖安装。五个板块和内置草稿可离线使用。
 2. 需要端侧生成时，另行下载 [Spark-X2.6-4B-Q4_K_M.gguf](https://huggingface.co/XHToken/Spark-X2.6-4B-GGUF/resolve/fae6a00409d2eca299624e8690f8f15617c4552e/Spark-X2.6-4B-Q4_K_M.gguf)，文件约 3.54 GB。导入前另留约 4 GB 空间。
 3. 在「嘴替」或「权益」点「导入 Spark GGUF」。应用校验 SHA-256，然后用 llama.cpp 在手机上生成。已有模型可继续使用，移除模型只删除应用内副本。
 
@@ -44,7 +44,7 @@
 
 | 入口 | 生成方式 | 数据 |
 | --- | --- | --- |
-| [在线版](https://cileme.awesome-astron-workflow.dev/?lang=zh) | 讯飞 MaaS · Spark-X2.6-4B，另有内置草稿 | 嘴替请求发送输入、风格和语言。权益请求发送议题编号和语言 |
+| [在线版](https://cileme.awesome-astron-workflow.dev/?lang=zh) | 讯飞 MaaS · Spark-X2.6-4B，另有内置草稿 | 嘴替请求发送输入、风格和语言。权益请求发送议题编号、语言和输出格式 |
 | Android ARM64 | 内置草稿，导入 GGUF 后可用端侧 Spark | 模型副本保存在应用私有目录，推理在手机上完成 |
 | 下载后打开 `index.html` | 内置草稿 | 在当前浏览器离线运行 |
 

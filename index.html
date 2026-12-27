@@ -217,7 +217,11 @@ html:lang(en) .brand-sub{margin-left:6px}
 .rights textarea{display:block;min-height:10em;resize:vertical;font-size:14px;line-height:1.65}
 #rights-drafting{border-top:3px solid var(--stamp)}
 #rights-draft{height:13em;background:var(--card);padding:12px 13px}
-#rights-draft:focus-visible{outline-offset:1px}
+#rights-draft:focus-visible,#rights-experience:focus-visible{outline-offset:1px}
+#rights-experience{background:var(--card);min-height:7.5em}
+#rights-privacy{font-size:12px;margin:8px 0 0}
+#rights-draft-topic{color:var(--stamp);font-size:13px;font-weight:700}
+.rights-draft-output{margin-top:16px;padding-top:3px;border-top:1px solid var(--line)}
 .rights-editor-label{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:12px 0 5px}
 .rights-editor-label small{font-size:11px;color:var(--ink);opacity:.74;text-align:right}
 #rights-spark{background:var(--ink);border-color:var(--ink);color:var(--paper)}
@@ -255,8 +259,8 @@ html:lang(en) .brand-sub{margin-left:6px}
     <button class="theme-btn" id="theme" title="切换昼夜（加班模式）">◐</button>
   </header>
   <div class="android-download" id="android-download" hidden>
-    <a href="https://github.com/FenjuFu/cileme/releases/download/v0.3.0/cileme-0.3.0-arm64.apk" id="android-apk">
-      <b id="android-download-label">下载 Android 测试版 ↓</b><small>v0.3.0 · ARM64</small>
+    <a href="https://github.com/FenjuFu/cileme/releases/download/v0.3.1/cileme-0.3.1-arm64.apk" id="android-apk">
+      <b id="android-download-label">下载 Android 测试版 ↓</b><small>v0.3.1 · ARM64</small>
     </a>
   </div>
 
@@ -374,6 +378,9 @@ html:lang(en) .brand-sub{margin-left:6px}
         <h3 data-rights-en="What you can prepare">先准备什么</h3>
         <p id="rights-first"></p>
         <p id="rights-fields"></p>
+        <div class="rights-actions rights-entry">
+          <button type="button" data-open-rights="draft" data-rights-en="Write a request for help">写求助草稿</button>
+        </div>
         <details id="rights-timeline">
           <summary data-rights-en="Private incident log template">个人事件记录模板</summary>
           <p data-rights-en="Copy this blank template and fill it in on your own device. Use one entry per event.">复制空白模板，在自己的设备上填写，每件事单独记一条。</p>
@@ -404,21 +411,35 @@ html:lang(en) .brand-sub{margin-left:6px}
       </div>
       <div class="card" id="rights-drafting">
         <h3 id="rights-drafting-title" tabindex="-1" data-rights-en="Draft a request for help">起草一份求助询问</h3>
-        <p id="rights-draft-note" data-rights-en="Edit the draft below. Spark-X2.6-4B sends only the selected topic and language to iFLYTEK MaaS. Copy your draft before closing the page.">可以直接编辑下方草稿。Spark-X2.6-4B 起草只向讯飞 MaaS 发送所选议题和语言。关闭页面前请复制草稿。</p>
+        <p id="rights-draft-topic"></p>
+        <p id="rights-experience-help" data-rights-en="Note what happened, when, what records you have and what help you want.">写下发生时间、经过、已有记录和你想得到的帮助。</p>
         <div class="rights-editor-label">
-          <label for="rights-draft" data-rights-en="Help request draft">求助草稿</label>
-          <small data-rights-en="Stays on this page">文字留在此页</small>
+          <label for="rights-experience" data-rights-en="My experience (optional)">我的经历（可选）</label>
+          <small id="rights-experience-count">0 / 1000</small>
         </div>
-        <textarea id="rights-draft" rows="7" autocomplete="off" spellcheck="false" aria-describedby="rights-draft-note"></textarea>
+        <textarea id="rights-experience" rows="4" maxlength="1000" autocomplete="off" spellcheck="false"
+          aria-describedby="rights-experience-help rights-privacy"></textarea>
+        <p id="rights-privacy"></p>
         <div class="rights-actions">
-          <button type="button" id="rights-spark" hidden data-rights-en="Draft with Spark-X2.6-4B">用 Spark-X2.6-4B 起草</button>
-          <button type="button" id="rights-copy" data-rights-en="Copy draft">复制草稿</button>
+          <button type="button" id="rights-spark" hidden>用 Spark 起草</button>
+          <button type="button" id="rights-local" data-rights-en="Build a local draft">用本地模板整理</button>
         </div>
         <p id="rights-status" role="status"></p>
+        <div class="rights-draft-output">
+          <div class="rights-editor-label">
+            <label for="rights-draft" data-rights-en="Help request draft">求助草稿</label>
+            <small id="rights-draft-note" data-rights-en="Editable · copy before closing">可编辑 · 离开前请复制</small>
+          </div>
+          <textarea id="rights-draft" rows="7" autocomplete="off" spellcheck="false" aria-describedby="rights-draft-note"></textarea>
+          <div class="rights-actions">
+            <button type="button" id="rights-copy" data-rights-en="Copy draft">复制草稿</button>
+          </div>
+        </div>
         <div class="rights-generated" id="rights-generated" hidden>
-          <h4 data-rights-en="New Spark draft">Spark 生成稿</h4>
+          <h4 data-rights-en="New draft">新草稿</h4>
           <p class="rights-generated-text" id="rights-generated-text"></p>
           <div class="rights-actions">
+            <button type="button" id="rights-new-copy" data-rights-en="Copy the new draft">复制新草稿</button>
             <button type="button" id="rights-insert" data-rights-en="Add below my draft">插入到草稿末尾</button>
           </div>
         </div>
@@ -709,7 +730,10 @@ html:lang(en) .brand-sub{margin-left:6px}
   var rightTopicSelect = $("#rights-topic"), rightRegionSelect = $("#rights-region");
   var rightDraft = $("#rights-draft"), rightStatus = $("#rights-status"), rightSpark = $("#rights-spark");
   var draftRequest = 0, nativeDraftPending = false;
-  var rightDrafts = Object.create(null);
+  var rightDrafts = Object.create(null), rightExperiences = Object.create(null);
+  var rightExperience = $("#rights-experience");
+  rightExperience.placeholder = L("例：周二交接会上发生了什么，我保留了哪些材料，想咨询哪个流程。",
+    "Example: what happened during Tuesday’s handover, what records I have and what I’d like to ask.");
   var rightGenerated = $("#rights-generated"), rightGeneratedText = $("#rights-generated-text");
   Object.keys(rightTopics).forEach(function(key){
     rightTopicSelect.add(new Option(rightTopics[key].name, key));
@@ -731,12 +755,14 @@ html:lang(en) .brand-sub{margin-left:6px}
     rightJson.href = URL.createObjectURL(new Blob([catalogueText], {type:"application/json"}));
     rightJson.download = "workplace-rights.json";
   }
-  if(device){
-    $(".rights-footer a:last-child").removeAttribute("target");
-    $("#rights-draft-note").textContent = L("可直接编辑。导入 Spark GGUF 后也能在手机上起草。关闭应用前请复制草稿。", "Edit the draft below, or import Spark GGUF to draft on your phone. Copy it before closing the app.");
-  }else if(!API_BASE){
-    $("#rights-draft-note").textContent = L("可直接编辑本地草稿。关闭页面前请复制。", "Edit the offline draft below. Copy it before closing the page.");
-  }
+  if(device) $(".rights-footer a:last-child").removeAttribute("target");
+  $("#rights-privacy").textContent = device
+    ? L("经历留在手机上。导入 Spark GGUF 后，可在本机根据经历起草。",
+        "Your experience stays on the phone. Import Spark GGUF to use it in on-device drafting.")
+    : API_BASE
+      ? L("经历留在当前页面。网页 Spark 仅根据议题和语言补充通用问题，经历在本地加入草稿。",
+          "Your experience stays on this page. Web Spark uses only the topic and language for general questions. Your account is added locally.")
+      : L("经历留在当前页面，可用本地模板整理。", "Your experience stays on this page. Use the local template to put it into a draft.");
 
   function renderSources(list, region, topic) {
     var types = {
@@ -804,26 +830,38 @@ html:lang(en) .brand-sub{margin-left:6px}
     if(existing && existing.edited){
       rightGeneratedText.textContent = text;
       rightGenerated.hidden = false;
-      rightStatus.textContent = L("已生成新稿，保留当前编辑。", "New draft ready. Your edits are still in place.");
+      rightStatus.textContent = label + L(" · 当前编辑已保留", " · Your edits are still in place");
       return;
     }
     clearGeneratedDraft();
     setRightDraft(text, label, false);
   }
 
+  function buildRightDraft(topic, experience, questions) {
+    var info = rightTopics[topic];
+    return [
+      L("您好，我想咨询" + info.name + "相关的求助流程。", "Hello, I’m looking for help with a " + info.name.toLowerCase() + " concern."),
+      L("情况简述：", "Brief summary: ") + (experience || L("[在此补充]", "[add details here]")),
+      questions || info.ask,
+      L("谢谢。", "Thank you.")
+    ].join("\n\n");
+  }
+
   function resetRightDraft() {
     draftRequest += 1;
     rightSpark.disabled = nativeDraftPending;
     clearGeneratedDraft();
-    var topic = rightTopicSelect.value, info = rightTopics[topic];
+    var topic = rightTopicSelect.value;
+    rightExperience.value = rightExperiences[topic] || "";
+    $("#rights-draft-topic").textContent = rightTopics[topic].name;
+    refreshRightExperience();
     var previous = rightDrafts[topic];
     if(previous){
       rightDraft.value = previous.text;
       rightStatus.textContent = previous.label;
       return;
     }
-    rightDraft.value = L("您好，我想咨询" + info.name + "相关的求助流程。\n\n", "Hello, I’m looking for help with a " + info.name.toLowerCase() + " concern.\n\n")
-      + info.ask + L("\n\n情况简述：[在此补充]\n谢谢。", "\n\nBrief summary: [add details here]\nThank you.");
+    rightDraft.value = buildRightDraft(topic, rightExperience.value.trim());
     rightStatus.textContent = L("本地草稿", "Offline draft");
   }
 
@@ -842,9 +880,38 @@ html:lang(en) .brand-sub{margin-left:6px}
   rightTopicSelect.addEventListener("change", function(){renderRights(); renderPractice(); resetRightDraft();});
   rightRegionSelect.addEventListener("change", renderRights);
   function refreshRightsSpark(){
-    rightSpark.textContent = device.ready()
-      ? L("用端侧 Spark 起草", "Draft with on-device Spark")
-      : L("导入 Spark GGUF", "Import Spark GGUF");
+    if(device){
+      rightSpark.textContent = device.ready()
+        ? L("用端侧 Spark 起草", "Draft with on-device Spark")
+        : L("导入 Spark GGUF", "Import Spark GGUF");
+      return;
+    }
+    rightSpark.textContent = rightExperience.value.trim()
+      ? L("用 Spark 补充求助问题", "Add questions with Spark")
+      : L("用 Spark 起草", "Draft with Spark");
+  }
+  function refreshRightExperience(){
+    $("#rights-experience-count").textContent = rightExperience.value.length + " / " + rightExperience.maxLength;
+    refreshRightsSpark();
+  }
+  rightExperience.addEventListener("input", function(){
+    rightExperiences[rightTopicSelect.value] = rightExperience.value;
+    refreshRightExperience();
+  });
+  $("#rights-local").addEventListener("click", function(){
+    draftRequest += 1;
+    rightSpark.disabled = nativeDraftPending;
+    showGeneratedDraft(buildRightDraft(rightTopicSelect.value, rightExperience.value.trim()), L("本地草稿", "Local draft"));
+  });
+  function currentRightRequest(request, experience){
+    if(request !== draftRequest) return false;
+    if(rightExperience.value.trim() === experience) return true;
+    rightStatus.textContent = L("经历有更新，可以按最新内容重新起草。", "Your account changed. You can draft again using the latest text.");
+    return false;
+  }
+  function fallbackRightDraft(topic, experience){
+    showGeneratedDraft(buildRightDraft(topic, experience),
+      L("Spark 暂时不可用 · 已整理本地草稿", "Spark unavailable · Local draft ready"));
   }
   rightSpark.hidden = !device && !API_BASE;
   if(device) window.refreshModel();
@@ -855,6 +922,7 @@ html:lang(en) .brand-sub{margin-left:6px}
     }
     var request = ++draftRequest;
     var topic = rightTopicSelect.value;
+    var experience = rightExperience.value.trim();
     clearGeneratedDraft();
     rightSpark.disabled = true;
     rightStatus.textContent = L("Spark 正在起草…", "Spark is drafting…");
@@ -864,41 +932,50 @@ html:lang(en) .brand-sub{margin-left:6px}
         delete window.finishRightsReply;
         nativeDraftPending = false;
         rightSpark.disabled = false;
-        if(request !== draftRequest) return;
-        if(text){
-          showGeneratedDraft(text + L("\n\n情况简述：[在此补充]", "\n\nBrief summary: [add details here]"),
-            L("端侧 Spark-X2.6-4B", "On-device Spark-X2.6-4B"));
-        }else{
-          rightStatus.textContent = L("端侧模型暂时不可用，仍可复制当前草稿。", "On-device Spark is unavailable. You can still copy the current draft.");
-        }
+        if(!currentRightRequest(request, experience)) return;
+        if(text) showGeneratedDraft(text, L("端侧 Spark-X2.6-4B", "On-device Spark-X2.6-4B"));
+        else fallbackRightDraft(topic, experience);
       };
-      device.generate("rights", topic);
+      device.generateRights(topic, experience);
       return;
     }
+    var payload = {mode: "rights", topic: topic, lang: L("zh","en")};
+    if(experience) payload.format = "questions";
     try {
       var response = await fetch(API_BASE + "/api/mouthpiece", {
         method: "POST",
         headers: {"Content-Type": "application/json"},
-        body: JSON.stringify({mode: "rights", topic: topic, lang: L("zh","en")})
+        body: JSON.stringify(payload)
       });
       if (!response.ok) throw new Error("draft");
       var result = await response.json();
       if (result.source !== "ai" || result.mode !== "rights" || typeof result.text !== "string" || !result.text.trim()) throw new Error("draft");
-      if (request !== draftRequest) return;
-      showGeneratedDraft(result.text, result.label);
+      if (!currentRightRequest(request, experience)) return;
+      if(experience){
+        showGeneratedDraft(buildRightDraft(topic, experience, result.text),
+          L("本地经历 + Spark 求助问题", "Local account + Spark questions"));
+      }else showGeneratedDraft(result.text, result.label);
     } catch (error) {
-      if (request === draftRequest) rightStatus.textContent = L("Spark 暂时不可用，仍可复制当前草稿。", "Spark is unavailable. You can still copy the current draft.");
+      if(currentRightRequest(request, experience)) fallbackRightDraft(topic, experience);
     } finally {
       if (request === draftRequest) rightSpark.disabled = false;
     }
   });
   async function copyRightsText(field, status, copied) {
-    if(device){device.copy(field.value);}
+    var content = typeof field.value === "string" ? field.value : field.textContent;
+    if(device){device.copy(content);}
     else {
-      try { await navigator.clipboard.writeText(field.value); }
+      try { await navigator.clipboard.writeText(content); }
       catch (error) {
-        field.focus();
-        field.select();
+        if(typeof field.select === "function"){
+          field.focus();
+          field.select();
+        }else{
+          var range = document.createRange(), selection = window.getSelection();
+          range.selectNodeContents(field);
+          selection.removeAllRanges();
+          selection.addRange(range);
+        }
         status.textContent = L("已选中文本，可手动复制。", "Text selected. You can copy it manually.");
         return;
       }
@@ -907,6 +984,9 @@ html:lang(en) .brand-sub{margin-left:6px}
   }
   $("#rights-copy").addEventListener("click", function(){
     copyRightsText(rightDraft, rightStatus, L("草稿已复制", "Draft copied"));
+  });
+  $("#rights-new-copy").addEventListener("click", function(){
+    copyRightsText(rightGeneratedText, rightStatus, L("新草稿已复制", "New draft copied"));
   });
   $("#rights-timeline-copy").addEventListener("click", function(){
     copyRightsText($("#rights-timeline-text"), $("#rights-timeline-status"), L("模板已复制", "Template copied"));

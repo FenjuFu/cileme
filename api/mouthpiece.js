@@ -11,6 +11,11 @@ const rightsSystem = [
   'Write a short first-person request for help in English. Output only the draft, phrased as procedural questions, with a placeholder for personal details. Do not invent events, organisations, links, laws, diagnoses, compensation or exact deadlines. Do not advise resignation, confrontation or a public post.'
 ];
 
+const rightsQuestionSystem = [
+  '按给定议题写 1 到 2 句可以直接放进求助信的流程问题。用纯文本，只输出问题。不要写称呼、标题、个人经历、结论或具体法条、机构和时限。',
+  'Write one or two plain-text procedural questions for a worker to include in a help request about the topic. Output only the questions. Omit greetings, headings, personal facts, conclusions, specific laws, organisations and deadlines.'
+];
+
 // Per warm instance. Provider quotas remain the hard budget across regions.
 const hits = new Map();
 function limited(ip) {
@@ -34,12 +39,12 @@ export default async function handler(req, res) {
       !(process.env.VERCEL_ENV !== 'production' && req.headers.origin === 'http://' + req.headers.host))
     return fail(403, 'origin');
   if (!/^application\/json\b/i.test(req.headers['content-type'] || '')) return fail(415, 'format');
-  const { quote = '', mode, topic, lang } = req.body || {};
+  const { quote = '', mode, topic, lang, format = 'draft' } = req.body || {};
   const rights = mode === 'rights';
   if (rights) {
     if (typeof topic !== 'string' || !Object.hasOwn(rightsTopics, topic) ||
-        (lang !== 'zh' && lang !== 'en') ||
-        Object.keys(req.body).some(field => !['mode', 'topic', 'lang'].includes(field)))
+        (lang !== 'zh' && lang !== 'en') || (format !== 'draft' && format !== 'questions') ||
+        Object.keys(req.body).some(field => !['mode', 'topic', 'lang', 'format'].includes(field)))
       return fail(400, 'input');
   } else if (typeof mode !== 'string' || !Object.hasOwn(MODES, mode) ||
              typeof quote !== 'string' || quote.length > 500 || (!quote.trim() && mode !== 'letter')) {
@@ -53,7 +58,9 @@ export default async function handler(req, res) {
   const spec = rights
     ? { label: en ? 'Help request draft' : '求助草稿', maxTokens: 512 }
     : (en ? EN_MODES : MODES)[mode];
-  const system = rights ? rightsSystem[Number(en)] : (en ? EN_SYSTEM : SYSTEM) + '\n' + spec.style;
+  const system = rights
+    ? (format === 'questions' ? rightsQuestionSystem : rightsSystem)[Number(en)]
+    : (en ? EN_SYSTEM : SYSTEM) + '\n' + spec.style;
   const user = rights
     ? rightsTopics[topic][Number(en)]
     : en ? (quote.trim() ? 'Manager: ' + quote.trim() : 'Draft my resignation.')
