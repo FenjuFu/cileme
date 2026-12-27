@@ -215,6 +215,8 @@ html:lang(en) .brand-sub{margin-left:6px}
 .rights-actions button:disabled{opacity:.65;cursor:wait}
 .rights [hidden]{display:none}
 #rights-practice .opt{font-size:13px}
+#rights-timeline[open]>summary{margin-bottom:8px}
+#rights-timeline-status:not(:empty){margin-top:8px}
 .rights-footer a{display:inline-block;margin-right:10px}
 .rights-footer a[hidden]{display:none}
 #rights-feedback:not(:empty){margin:10px 0 0;border-left:2px solid var(--moyu);padding-left:8px}
@@ -347,6 +349,15 @@ html:lang(en) .brand-sub{margin-left:6px}
         <h3 data-rights-en="What you can prepare">先准备什么</h3>
         <p id="rights-first"></p>
         <p id="rights-fields"></p>
+        <details id="rights-timeline">
+          <summary data-rights-en="Private incident log template">个人事件记录模板</summary>
+          <p data-rights-en="Copy this blank template and fill it in on your own device. Use one entry per event.">复制空白模板，在自己的设备上填写，每件事单独记一条。</p>
+          <textarea id="rights-timeline-text" readonly autocomplete="off" aria-label="事件记录模板"></textarea>
+          <div class="rights-actions">
+            <button type="button" id="rights-timeline-copy" data-rights-en="Copy log template">复制记录模板</button>
+          </div>
+          <p id="rights-timeline-status" role="status"></p>
+        </details>
       </div>
       <div class="card">
         <h3 id="rights-sources-title" data-rights-en="Official resources">官方资源</h3>
@@ -670,6 +681,7 @@ html:lang(en) .brand-sub{margin-left:6px}
   if(en){
     $$("[data-rights-en]").forEach(function(element){element.textContent = element.dataset.rightsEn;});
     rightDraft.setAttribute("aria-label", "Request draft");
+    $("#rights-timeline-text").setAttribute("aria-label", "Incident log template");
     $("#nav").setAttribute("aria-label", "Main navigation");
     $(".rights-footer a:last-child").href = "https://github.com/FenjuFu/cileme/blob/main/README.en.md#workplace-rights";
   }
@@ -716,6 +728,13 @@ html:lang(en) .brand-sub{margin-left:6px}
     var topic = rightTopicSelect.value, region = rightRegionSelect.value, info = rightTopics[topic];
     $("#rights-first").textContent = info.first;
     $("#rights-fields").textContent = info.fields;
+    var fields = info.fields.split(L("｜", " | ")).concat([
+      L("来源（亲历、他人转述或材料名称）", "Source (firsthand, reported by someone else, or document title)"),
+      L("待核实的问题", "Open questions")
+    ]);
+    $("#rights-timeline-text").value = info.name + L(" · 事件记录", " · Incident log") + "\n\n"
+      + fields.map(function(field){return field + L("：", ": ");}).join("\n");
+    $("#rights-timeline-status").textContent = "";
     renderSources($("#rights-sources"), region, topic);
     $("#rights-reference").hidden = region === "global";
     renderSources($("#rights-international"), "global", topic);
@@ -755,18 +774,24 @@ html:lang(en) .brand-sub{margin-left:6px}
       if (request === draftRequest) rightSpark.disabled = false;
     }
   });
-  $("#rights-copy").addEventListener("click", async function(){
-    if(device){device.copy(rightDraft.value);}
+  async function copyRightsText(field, status, copied) {
+    if(device){device.copy(field.value);}
     else {
-      try { await navigator.clipboard.writeText(rightDraft.value); }
+      try { await navigator.clipboard.writeText(field.value); }
       catch (error) {
-        rightDraft.focus();
-        rightDraft.select();
-        rightStatus.textContent = L("已选中草稿，可手动复制。", "Draft selected. You can copy it manually.");
+        field.focus();
+        field.select();
+        status.textContent = L("已选中文本，可手动复制。", "Text selected. You can copy it manually.");
         return;
       }
     }
-    rightStatus.textContent = L("草稿已复制", "Draft copied");
+    status.textContent = copied;
+  }
+  $("#rights-copy").addEventListener("click", function(){
+    copyRightsText(rightDraft, rightStatus, L("草稿已复制", "Draft copied"));
+  });
+  $("#rights-timeline-copy").addEventListener("click", function(){
+    copyRightsText($("#rights-timeline-text"), $("#rights-timeline-status"), L("模板已复制", "Template copied"));
   });
   renderRights();
   renderPractice();
