@@ -35,6 +35,16 @@
 
 签到写入当前浏览器或应用的本地存储。工资、存款和剧情选择留在当前页面。模型不可用时，回复标签会标明本地语料。清除应用或站点数据会重置记录。
 
+## 职场权益指南
+
+[打开权益指南](https://cileme.awesome-astron-workflow.dev/?lang=zh#rights) · [下载公开资料索引（JSON）](https://cileme.awesome-astron-workflow.dev/workplace-rights.json)
+
+按工作地查职场霸凌、职场性骚扰、工伤、职业病的官方指南与求助入口。首批收录 11 个国家的资料以及国际组织和欧盟机构的参考资料。其他国家可从 ILO NATLEX 按国家和议题继续查询。
+
+网站提供情境练习、事实整理提示和本地求助模板。点击 Spark-X2.6-4B 起草只发送议题编号和语言。用自己的副本填写详情，提交前向所在地机构确认流程和时限。
+
+资料索引随项目以 MIT 许可开源，链接指向各发布机构的原文。补录时修改 [index.html](index.html) 中的 `rights-catalogue` 和地区列表，按地区、议题、发布机构、中英文标题、官方链接与资源类型登记，核对适用范围和链接后提交 PR。
+
 ## 在手机上运行 Spark
 
 1. 在 Android 10 及以上的 64 位 ARM 手机上安装 [测试版 APK](https://github.com/FenjuFu/cileme/releases/download/v0.2.0/cileme-0.2.0-arm64.apk)。安装后即可使用四个模块。
