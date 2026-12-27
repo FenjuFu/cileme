@@ -1,22 +1,26 @@
 # 辞了么 Android 测试版
 
-Android 10+，arm64-v8a。原生 Activity 和 WebView 加载 APK 内的 index.html。系统文件选择器只授予所选文件的读取权限。应用不申请 INTERNET，不包含云端密钥。导入时校验完整权重，推理通过 JNI 调用 llama.cpp CPU 后端，每次请求结束释放模型。导出的海报写入系统相册。
+[下载 v0.3.0 APK](https://github.com/FenjuFu/cileme/releases/download/v0.3.0/cileme-0.3.0-arm64.apk) · [发布说明](https://github.com/FenjuFu/cileme/releases/tag/v0.3.0)
+
+支持 Android 10 及以上的 ARM64 手机。五个板块、中英文资料索引、应对练习、可复制的事件记录模板和内置求助草稿随 APK 提供。点开官方资料时使用系统浏览器。
+
+应用通过 WebView 加载随包的页面，不申请联网权限。导入模型时校验完整权重，将副本留在应用私有目录。应用通过 JNI 调用 llama.cpp CPU 后端，每次请求结束释放模型。海报可保存到系统相册。
 
 ## Windows 构建
 
-安装 JDK 17、Git、Android SDK Platform 35、Build Tools 36.0.0、NDK 27.3.13750724、CMake 3.22.1，设置 ANDROID_HOME，确保 java、javac、jar、keytool 在 PATH 中。在仓库根目录执行：
+安装 JDK 17、Git、Android SDK Platform 35、Build Tools 36.0.0、NDK 27.3.13750724、CMake 3.22.1，设置 `ANDROID_HOME`，确保 `java`、`javac`、`jar`、`keytool` 在 PATH 中。在仓库根目录执行以下命令。
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File android/build.ps1
 ```
 
-脚本拉取 [固定版本的 llama.cpp](https://github.com/ggml-org/llama.cpp/tree/e68935ee8bf472222daf5508688dc2f6d059138f)，编译 ARM64 共享库并生成 dist/cileme-0.2.0-arm64.apk。首次构建会生成本机签名文件 .local/cileme.jks 和 .local/signing-password，请妥善备份和保护。更新已安装版本需要同一签名。
+脚本使用[固定版本的 llama.cpp](https://github.com/ggml-org/llama.cpp/tree/e68935ee8bf472222daf5508688dc2f6d059138f)，生成 `dist/cileme-0.3.0-arm64.apk`。首次自行构建会生成本机签名文件 `.local/cileme.jks` 和 `.local/signing-password`。发布升级包时使用现有发布证书。
 
-## 测试步骤
+## 验证步骤
 
-1. 安装 APK，开启飞行模式。完成签到，重启应用检查记录，玩一局并保存一张海报。
-2. 打开嘴替，确认默认使用语料。尝试导入错误文件，确认被拒绝。
-3. 导入 [官方 Q4_K_M](https://huggingface.co/XHToken/Spark-X2.6-4B-GGUF/blob/fae6a00409d2eca299624e8690f8f15617c4552e/Spark-X2.6-4B-Q4_K_M.gguf)，共 3,543,441,312 字节。SHA-256 为 `91cb2811aebb47ac916aa619d27d4cdd7f4143106b7917accb8ead4cd7f5cbd9`。
-4. 试用四种风格，确认标签显示端侧 Spark，检查复制、换一句和移除模型后的语料回退。
+1. 在已装 v0.2.0 的 ARM64 手机覆盖安装，检查语言、签到记录和已导入模型。打开飞行模式，检查签到、剧情、结算单及海报存图。
+2. 打开「权益」，切换中英文、地区和议题，查看练习并复制事件记录模板。开启网络后点击一条官方来源，确认在系统浏览器打开。
+3. 未导入模型时检查内置求助草稿。导入 [官方 Spark-X2.6-4B-Q4_K_M.gguf](https://huggingface.co/XHToken/Spark-X2.6-4B-GGUF/blob/fae6a00409d2eca299624e8690f8f15617c4552e/Spark-X2.6-4B-Q4_K_M.gguf)。权重共 3,543,441,312 字节，SHA-256 为 `91cb2811aebb47ac916aa619d27d4cdd7f4143106b7917accb8ead4cd7f5cbd9`。
+4. 分别在「嘴替」和「权益」生成草稿。权益输出应显示「端侧 Spark-X2.6-4B」标记；移除模型后仍可复制内置草稿。
 
-已在 Windows 使用 llama.cpp b12839 和同一 GGUF 完成 CPU 生成。以上手机测试待在 ARM64 真机执行。
+v0.3.0 的 ARM64 APK 已构建并核验签名。v0.2.0 与 v0.3.0 使用同一发布证书。四类权益提示词已使用同一 GGUF 在 Windows 的 llama.cpp CPU 后端验证。手机真机的覆盖安装和端侧推理待测。

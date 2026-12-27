@@ -40,7 +40,20 @@ public class Main extends Activity {
         s.setAllowContentAccess(false);
         s.setBlockNetworkLoads(true);
         web.setWebViewClient(new WebViewClient(){
-            @Override public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r){ return true; }
+            @Override public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
+                Uri url = request.getUrl();
+                if (request.isForMainFrame() && request.hasGesture()
+                        && "https".equalsIgnoreCase(url.getScheme()) && url.getHost() != null
+                        && url.getUserInfo() == null) {
+                    Intent intent = new Intent(Intent.ACTION_VIEW, url).addCategory(Intent.CATEGORY_BROWSABLE);
+                    try {
+                        startActivity(intent);
+                    } catch (ActivityNotFoundException error) {
+                        toast(local("请安装浏览器以打开官方资料", "Install a browser to open the official resource"));
+                    }
+                }
+                return true;
+            }
         });
         web.addJavascriptInterface(new Bridge(), "Cileme");
         web.loadUrl("file:///android_asset/index.html");
@@ -48,6 +61,41 @@ public class Main extends Activity {
 
     private void js(String script) {
         runOnUiThread(()->{ if (!isDestroyed()) web.evaluateJavascript(script, null); });
+    }
+
+    private String rightsPrompt(String topic) {
+        String request;
+        switch (topic) {
+            case "bullying":
+                request = local("职场霸凌。询问保密咨询、受理时限和防止报复的安排。",
+                    "Workplace bullying. Ask about confidential support, deadlines and protection from retaliation.");
+                break;
+            case "harassment":
+                request = local("职场性骚扰。询问独立求助、安全提交材料和信息共享范围。",
+                    "Workplace sexual harassment. Ask about independent support, secure submission and who can see the information.");
+                break;
+            case "injury":
+                request = local("工伤。询问谁负责报告和申请、所需材料、受理时限及如何取得回执。",
+                    "Work injury. Ask who reports and files a claim, what documents and deadlines apply and how to get confirmation.");
+                break;
+            case "disease":
+                request = local("职业病。询问评估机构、所需岗位和暴露记录，以及报告和申请流程。",
+                    "Occupational disease. Ask who can assess it, what work and exposure records to prepare and how reporting and claims work.");
+                break;
+            default:
+                return null;
+        }
+        String system = local(
+            "用简体中文起草简短的求助询问。只写礼貌的流程问题，不编造个人经历、机构、法规、诊断、赔偿或具体时限。不建议辞职、对质或公开发布。用纯文本。",
+            "Draft a short request for help in English. Only ask polite procedural questions. Never invent a personal experience, organisation, law, diagnosis, compensation or exact deadline. Do not advise resignation, confrontation or public posting. Use plain text.");
+        return "<｜start▁of▁sentence｜><|System|>\n" + system
+            + "<｜end▁of▁sentence｜><｜start▁of▁sentence｜><|User|>" + request
+            + "<｜end▁of▁sentence｜><｜start▁of▁sentence｜><|Bot|></think>";
+    }
+
+    private void completeDraft(String callback, String text) {
+        js("if(typeof window." + callback + "==='function')window." + callback + "("
+            + JSONObject.quote(text) + ");refreshModel()");
     }
 
     public final class Bridge {
@@ -70,26 +118,40 @@ public class Main extends Activity {
                 }).show());
         }
         @JavascriptInterface public void generate(String mode,String quote){
-            if(!busy.compareAndSet(false,true)){js("finishReply('')");return;}
+            boolean rights = "rights".equals(mode);
+            String callback = rights ? "finishRightsReply" : "finishReply";
+            if (!busy.compareAndSet(false, true)) {
+                completeDraft(callback, "");
+                return;
+            }
             jobs.execute(()->{
                 String answer="";
                 try {
-                    String style;
-                    switch(mode){
+                    String prompt;
+                    if (rights) {
+                        prompt = rightsPrompt(quote);
+                        if (prompt == null) return;
+                    } else {
+                        String style;
+                        switch(mode){
                         case "yy": style=local("用两句轻松的反讽回应，表面赞同，点出矛盾。","Respond with one dry, witty line of workplace sarcasm."); break;
                         case "mad": style=local("用夸张的排比句吐槽，荒诞好笑，限五句。","Write a comically exaggerated private rant in three lines. No threats."); break;
                         case "letter": style=local("写一封简短的辞职信，称呼用尊敬的领导，勿编造姓名，含称呼、离职意愿、交接和匿名落款。","Draft a short resignation email offering a handover. Sign off as [Your name]."); break;
                         default: style=local("先问清哪个任务最优先，再协商范围和时间。不要直接答应加班或承诺全部交付。限三句。","Ask which task comes first and negotiate scope or timing. Do not agree to overtime. Two short sentences.");
+                        }
+                        prompt="<｜start▁of▁sentence｜><|System|>\n"
+                            +local("你是职场嘴替。直接用简体中文写回复，不解释，不辱骂。","Write in English as an employee replying to a manager. Output only the draft. No invented names or dates. ")
+                            +style+"<｜end▁of▁sentence｜><｜start▁of▁sentence｜><|User|>"
+                            +(quote.isEmpty()?local("写一封通用辞职信","Draft my resignation."):quote.replace("<","＜"))
+                            +"<｜end▁of▁sentence｜><｜start▁of▁sentence｜><|Bot|></think>";
                     }
-                    String prompt="<｜start▁of▁sentence｜><|System|>\n"
-                        +local("你是职场嘴替。直接用简体中文写回复，不解释，不辱骂。","Write in English as an employee replying to a manager. Output only the draft. No invented names or dates. ")
-                        +style+"<｜end▁of▁sentence｜><｜start▁of▁sentence｜><|User|>"
-                        +(quote.isEmpty()?local("写一封通用辞职信","Draft my resignation."):quote.replace("<","＜"))
-                        +"<｜end▁of▁sentence｜><｜start▁of▁sentence｜><|Bot|></think>";
                     System.loadLibrary("cileme");
                     answer=new String(infer(model.getPath(),prompt.getBytes(UTF_8)),UTF_8).trim();
                 } catch(Exception | LinkageError error){ toast(local("模型加载失败","Couldn\u2019t load the model")); }
-                finally { busy.set(false); js("finishReply("+JSONObject.quote(answer)+");refreshModel()"); }
+                finally {
+                    busy.set(false);
+                    completeDraft(callback, answer);
+                }
             });
         }
         @JavascriptInterface public void copy(String text){

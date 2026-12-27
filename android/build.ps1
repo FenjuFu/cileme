@@ -27,7 +27,9 @@ if (!(Test-Path $key)) {
     }
     Invoke-BuildTool keytool -genkeypair -alias cileme -keystore $key "-storepass:file" $pass "-keypass:file" $pass -keyalg RSA -keysize 3072 -validity 10000 -dname CN=Cileme
 }
-$apk = "dist/cileme-0.2.0-arm64.apk"
+[xml]$manifest = Get-Content -Raw -Encoding UTF8 android/AndroidManifest.xml
+$version = $manifest.DocumentElement.GetAttribute("versionName","http://schemas.android.com/apk/res/android")
+$apk = "dist/cileme-$version-arm64.apk"
 Invoke-BuildTool "$bt/apksigner.bat" sign --ks $key --ks-pass "file:$pass" --out $apk "$dir/aligned.apk"
 Invoke-BuildTool "$bt/apksigner.bat" verify --verbose $apk
 Invoke-BuildTool "$bt/aapt.exe" dump permissions $apk
