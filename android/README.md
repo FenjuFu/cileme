@@ -1,6 +1,6 @@
 # 辞了么 Android 测试版
 
-[下载 v0.3.1 APK](https://github.com/FenjuFu/cileme/releases/download/v0.3.1/cileme-0.3.1-arm64.apk) · [发布说明](https://github.com/FenjuFu/cileme/releases/tag/v0.3.1)
+[下载 v0.3.2 APK](https://github.com/FenjuFu/cileme/releases/download/v0.3.2/cileme-0.3.2-arm64.apk) · [发布说明](https://github.com/FenjuFu/cileme/releases/tag/v0.3.2)
 
 支持 Android 10 及以上的 ARM64 手机。五个板块、中英文资料索引、应对练习、可复制的事件记录模板和内置求助草稿随 APK 提供。点开官方资料时使用系统浏览器。
 
@@ -14,13 +14,13 @@
 powershell -ExecutionPolicy Bypass -File android/build.ps1
 ```
 
-脚本使用[固定版本的 llama.cpp](https://github.com/ggml-org/llama.cpp/tree/e68935ee8bf472222daf5508688dc2f6d059138f)，生成 `dist/cileme-0.3.1-arm64.apk`。首次自行构建会生成本机签名文件 `.local/cileme.jks` 和 `.local/signing-password`。发布升级包时使用现有发布证书。
+脚本使用[固定版本的 llama.cpp](https://github.com/ggml-org/llama.cpp/tree/e68935ee8bf472222daf5508688dc2f6d059138f)，生成 `dist/cileme-0.3.2-arm64.apk`。首次自行构建会生成本机签名文件 `.local/cileme.jks` 和 `.local/signing-password`。发布升级包时使用现有发布证书。
 
 ## 验证步骤
 
 1. 在已装 v0.2.0 的 ARM64 手机覆盖安装，检查语言、签到记录和已导入模型。打开飞行模式，检查签到、剧情、结算单及海报存图。
 2. 打开「权益」，切换中英文、地区和议题，查看练习并复制事件记录模板。开启网络后点击一条官方来源，确认在系统浏览器打开。
-3. 在「我的经历」输入示例事件，用本地模板整理、修改、复制。切换议题后返回，确认输入和修改保留。导入 [官方 Spark-X2.6-4B-Q4_K_M.gguf](https://huggingface.co/XHToken/Spark-X2.6-4B-GGUF/blob/fae6a00409d2eca299624e8690f8f15617c4552e/Spark-X2.6-4B-Q4_K_M.gguf)。权重共 3,543,441,312 字节，SHA-256 为 `91cb2811aebb47ac916aa619d27d4cdd7f4143106b7917accb8ead4cd7f5cbd9`。
+3. 在「我的经历」输入示例事件，用本地模板整理，确认页面定位到可编辑草稿或保留手写内容的新草稿，再复制。留空时也可生成通用模板。切换议题后返回，确认输入和修改保留。导入 [官方 Spark-X2.6-4B-Q4_K_M.gguf](https://huggingface.co/XHToken/Spark-X2.6-4B-GGUF/blob/fae6a00409d2eca299624e8690f8f15617c4552e/Spark-X2.6-4B-Q4_K_M.gguf)。权重共 3,543,441,312 字节，SHA-256 为 `91cb2811aebb47ac916aa619d27d4cdd7f4143106b7917accb8ead4cd7f5cbd9`。
 4. 分别在「嘴替」和「权益」生成草稿。权益输出应显示「端侧 Spark-X2.6-4B」标记；移除模型后仍可复制内置草稿。
 
-v0.3.1 的 ARM64 APK 已构建并核验签名。v0.2.0 与 v0.3.1 使用同一发布证书。四类权益提示词已使用同一 GGUF 在 Windows 的 llama.cpp CPU 后端验证。手机真机的覆盖安装和端侧推理待测。
+v0.3.2 的 ARM64 APK 已构建并核验签名。v0.2.0 与 v0.3.2 使用同一发布证书。四类权益提示词已使用同一 GGUF 在 Windows 的 llama.cpp CPU 后端验证。手机真机的覆盖安装和端侧推理待测。

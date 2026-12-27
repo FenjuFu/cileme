@@ -222,6 +222,8 @@ html:lang(en) .brand-sub{margin-left:6px}
 #rights-privacy{font-size:12px;margin:8px 0 0}
 #rights-draft-topic{color:var(--stamp);font-size:13px;font-weight:700}
 .rights-draft-output{margin-top:16px;padding-top:3px;border-top:1px solid var(--line)}
+.rights-draft-output,.rights-generated{scroll-margin-top:12px}
+.rights-draft-output:focus,.rights-generated:focus{outline:2px solid var(--stamp);outline-offset:4px;border-radius:10px}
 .rights-editor-label{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:12px 0 5px}
 .rights-editor-label small{font-size:11px;color:var(--ink);opacity:.74;text-align:right}
 #rights-spark{background:var(--ink);border-color:var(--ink);color:var(--paper)}
@@ -259,8 +261,8 @@ html:lang(en) .brand-sub{margin-left:6px}
     <button class="theme-btn" id="theme" title="切换昼夜（加班模式）">◐</button>
   </header>
   <div class="android-download" id="android-download" hidden>
-    <a href="https://github.com/FenjuFu/cileme/releases/download/v0.3.1/cileme-0.3.1-arm64.apk" id="android-apk">
-      <b id="android-download-label">下载 Android 测试版 ↓</b><small>v0.3.1 · ARM64</small>
+    <a href="https://github.com/FenjuFu/cileme/releases/download/v0.3.2/cileme-0.3.2-arm64.apk" id="android-apk">
+      <b id="android-download-label">下载 Android 测试版 ↓</b><small>v0.3.2 · ARM64</small>
     </a>
   </div>
 
@@ -422,12 +424,12 @@ html:lang(en) .brand-sub{margin-left:6px}
         <p id="rights-privacy"></p>
         <div class="rights-actions">
           <button type="button" id="rights-spark" hidden>用 Spark 起草</button>
-          <button type="button" id="rights-local" data-rights-en="Build a local draft">用本地模板整理</button>
+          <button type="button" id="rights-local" aria-controls="rights-draft-output rights-generated" data-rights-en="Build a local draft">用本地模板整理</button>
         </div>
         <p id="rights-status" role="status"></p>
-        <div class="rights-draft-output">
+        <div class="rights-draft-output" id="rights-draft-output" tabindex="-1" role="region" aria-labelledby="rights-draft-label">
           <div class="rights-editor-label">
-            <label for="rights-draft" data-rights-en="Help request draft">求助草稿</label>
+            <label id="rights-draft-label" for="rights-draft" data-rights-en="Help request draft">求助草稿</label>
             <small id="rights-draft-note" data-rights-en="Editable · copy before closing">可编辑 · 离开前请复制</small>
           </div>
           <textarea id="rights-draft" rows="7" autocomplete="off" spellcheck="false" aria-describedby="rights-draft-note"></textarea>
@@ -435,8 +437,8 @@ html:lang(en) .brand-sub{margin-left:6px}
             <button type="button" id="rights-copy" data-rights-en="Copy draft">复制草稿</button>
           </div>
         </div>
-        <div class="rights-generated" id="rights-generated" hidden>
-          <h4 data-rights-en="New draft">新草稿</h4>
+        <div class="rights-generated" id="rights-generated" tabindex="-1" role="region" aria-labelledby="rights-generated-title" hidden>
+          <h4 id="rights-generated-title" data-rights-en="New draft">新草稿</h4>
           <p class="rights-generated-text" id="rights-generated-text"></p>
           <div class="rights-actions">
             <button type="button" id="rights-new-copy" data-rights-en="Copy the new draft">复制新草稿</button>
@@ -734,6 +736,7 @@ html:lang(en) .brand-sub{margin-left:6px}
   var rightExperience = $("#rights-experience");
   rightExperience.placeholder = L("例：周二交接会上发生了什么，我保留了哪些材料，想咨询哪个流程。",
     "Example: what happened during Tuesday’s handover, what records I have and what I’d like to ask.");
+  var rightDraftOutput = $("#rights-draft-output");
   var rightGenerated = $("#rights-generated"), rightGeneratedText = $("#rights-generated-text");
   Object.keys(rightTopics).forEach(function(key){
     rightTopicSelect.add(new Option(rightTopics[key].name, key));
@@ -831,10 +834,11 @@ html:lang(en) .brand-sub{margin-left:6px}
       rightGeneratedText.textContent = text;
       rightGenerated.hidden = false;
       rightStatus.textContent = label + L(" · 当前编辑已保留", " · Your edits are still in place");
-      return;
+      return rightGenerated;
     }
     clearGeneratedDraft();
     setRightDraft(text, label, false);
+    return rightDraftOutput;
   }
 
   function buildRightDraft(topic, experience, questions) {
@@ -901,7 +905,13 @@ html:lang(en) .brand-sub{margin-left:6px}
   $("#rights-local").addEventListener("click", function(){
     draftRequest += 1;
     rightSpark.disabled = nativeDraftPending;
-    showGeneratedDraft(buildRightDraft(rightTopicSelect.value, rightExperience.value.trim()), L("本地草稿", "Local draft"));
+    var experience = rightExperience.value.trim();
+    var label = experience
+      ? L("已整理本地草稿", "Local draft ready")
+      : L("通用草稿已整理，可直接编辑", "Template ready. You can edit it now.");
+    var result = showGeneratedDraft(buildRightDraft(rightTopicSelect.value, experience), label);
+    result.focus({preventScroll:true});
+    result.scrollIntoView({block:"start"});
   });
   function currentRightRequest(request, experience){
     if(request !== draftRequest) return false;
