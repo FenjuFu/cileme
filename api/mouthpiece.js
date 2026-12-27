@@ -1,6 +1,8 @@
 import { MODES, SYSTEM, EN_MODES, EN_SYSTEM } from '../worker/src/prompts.mjs';
 
 const rightsTopics = {
+  exit: ['离职谈话或被要求签署辞职文件。询问书面说明、需要留存的材料和独立咨询渠道。', 'A resignation discussion or request to sign a resignation form. Ask what written explanation and records to request and where to seek independent advice.'],
+  unsafe: ['危险作业与安全报告。询问报告渠道、防护安排和如何取得书面回复。', 'Hazardous work and safety reporting. Ask about reporting routes, protective measures and how to obtain a written reply.'],
   bullying: ['职场霸凌。询问保密咨询、受理时限和防止报复的安排。', 'Workplace bullying. Ask about confidential support, deadlines and protection from retaliation.'],
   harassment: ['职场性骚扰。询问独立求助、安全提交材料和信息共享范围。', 'Workplace sexual harassment. Ask about independent support, secure submission and who can see the information.'],
   injury: ['工伤。询问报告和申请分别由谁办理、需要的材料、时限和回执。', 'Work injury. Ask who reports and who files a claim, what documents and deadlines apply and how to get confirmation.'],

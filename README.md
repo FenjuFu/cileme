@@ -2,7 +2,7 @@
 
 **「明早九点要，今晚能不能再出三版？」** 把已经打好的「好」删掉，先让 Spark 帮你问清优先级。如果在工作中遇到霸凌、骚扰或伤病，也可以按工作地查资料、整理事实，起草一封正式的求助询问。
 
-[在线体验](https://cileme.awesome-astron-workflow.dev/?lang=zh) · [下载 Android 测试版 APK](https://github.com/FenjuFu/cileme/releases/download/v0.3.2/cileme-0.3.2-arm64.apk) · [v0.3.2 发布说明](https://github.com/FenjuFu/cileme/releases/tag/v0.3.2) · [English README](README.en.md)
+[在线体验](https://cileme.awesome-astron-workflow.dev/?lang=zh) · [下载 Android 测试版 APK](https://github.com/FenjuFu/cileme/releases/download/v0.4.0/cileme-0.4.0-arm64.apk) · [v0.4.0 发布说明](https://github.com/FenjuFu/cileme/releases/tag/v0.4.0) · [English README](README.en.md)
 
 | 今日存活 | 上班模拟器 | 离职算账 | AI 职场嘴替 |
 | :---: | :---: | :---: | :---: |
@@ -24,17 +24,17 @@
 
 [打开权益指南](https://cileme.awesome-astron-workflow.dev/?lang=zh#rights) · [下载开源资料索引（JSON）](https://cileme.awesome-astron-workflow.dev/workplace-rights.json)
 
-首批 44 条官方资料覆盖 11 个国家，以及 ILO、WHO 等国际组织和欧盟机构。按职场霸凌、职场性骚扰、工伤或职业病筛选。列表以外的地区可通过 ILO NATLEX 按工作地查询。
+从六种处境选最接近的一项。涵盖被要求签自愿离职、当众羞辱、性骚扰、受伤后无人处理、危险作业和可能的职业暴露。按工作地查看 68 条官方资料，覆盖 11 个国家、欧盟和国际组织。
 
-![网页版职场权益指南和 Android 下载入口](docs/rights.png)
+可以试不同回应，看看对方可能怎么答、哪些问题值得问清。事实按日期整理到时间线，材料进度提示可以补哪些记录。默认只留在当前页面，用户可选择把时间线保存在自己的设备或复制。
 
-中英文网页和 Android 都提供情境练习、事件记录模板及内置求助草稿。事件模板参考 [chronology 技能](https://github.com/anthropics/claude-for-legal/blob/main/litigation-legal/skills/chronology/SKILL.md)，逐条记录事实、信息来源和待核实的问题。在「我的经历」输入事实后，可以立即用本地模板整理，也能让网页 Spark 补充求助问题。网页只发送议题、语言及问题格式，经历留在当前页面并在本地加入草稿。Android 导入模型后可在手机上根据经历起草，官方链接在系统浏览器打开。新稿保留手写修改。
+求助草稿根据工作地、处境、对方和希望获得的帮助起草，可从时间线加入事实。网页 Spark 按议题补充通用问题，个人经历和选择在本地进稿。Android 导入模型后可在手机上整理经历。网页和 App 都可用本地模板。
 
-资料索引采用 MIT 许可，链接指向各发布机构的原文。补录请修改 [index.html](index.html) 中的 `rights-catalogue` 和地区列表，登记地区、议题、发布机构、中英文标题、官方链接和类型，并核对适用范围。
+资料索引采用 MIT 许可，链接指向发布机构原文。补录请修改 [index.html](index.html) 的 `rights-catalogue`，登记地区、议题、发布机构、中英文标题、官方链接和类型，并核对适用范围。
 
-## Android 测试版 v0.3.2
+## Android 测试版 v0.4.0
 
-1. 在 Android 10 或更高版本的 ARM64 手机上安装 [v0.3.2 APK](https://github.com/FenjuFu/cileme/releases/download/v0.3.2/cileme-0.3.2-arm64.apk)。新版沿用 v0.2.0 的发布签名，支持覆盖安装。五个板块和内置草稿可离线使用。
+1. 在 Android 10 或更高版本的 ARM64 手机上安装 [v0.4.0 APK](https://github.com/FenjuFu/cileme/releases/download/v0.4.0/cileme-0.4.0-arm64.apk)。新版沿用 v0.2.0 的发布签名，支持覆盖安装。五个板块和内置草稿可离线使用。
 2. 需要端侧生成时，另行下载 [Spark-X2.6-4B-Q4_K_M.gguf](https://huggingface.co/XHToken/Spark-X2.6-4B-GGUF/resolve/fae6a00409d2eca299624e8690f8f15617c4552e/Spark-X2.6-4B-Q4_K_M.gguf)，文件约 3.54 GB。导入前另留约 4 GB 空间。
 3. 在「嘴替」或「权益」点「导入 Spark GGUF」。应用校验 SHA-256，然后用 llama.cpp 在手机上生成。已有模型可继续使用，移除模型只删除应用内副本。
 
