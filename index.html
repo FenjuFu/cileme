@@ -685,7 +685,13 @@ html:lang(en) .brand-sub{margin-left:6px}
     $("#nav").setAttribute("aria-label", "Main navigation");
     $(".rights-footer a:last-child").href = "https://github.com/FenjuFu/cileme/blob/main/README.en.md#workplace-rights";
   }
-  $("#rights-json").hidden = !/^https?:$/.test(location.protocol);
+  var rightJson = $("#rights-json");
+  rightJson.hidden = !/^https?:$/.test(location.protocol);
+  if (location.hostname === "fenjufu.github.io") {
+    var catalogueText = $("#rights-catalogue").textContent.trim() + "\n";
+    rightJson.href = URL.createObjectURL(new Blob([catalogueText], {type:"application/json"}));
+    rightJson.download = "workplace-rights.json";
+  }
   if(!API_BASE){
     $("#rights-draft-note").textContent = L("复制本地草稿后，在自己的副本里补充具体经历。", "Copy the offline draft and add details in your own copy.");
   }
