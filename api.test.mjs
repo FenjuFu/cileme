@@ -28,7 +28,7 @@ test('rejects invalid requests before upstream and limits requests', async t => 
   assert.equal(fetch.mock.callCount(),6);
 });
 
-test('rights drafts accept topic IDs and language only', async t => {
+test('rights drafts accept only topic, language and a fixed output format', async t => {
   process.env.ASTRON_MAAS_API_KEY = 'test';
   const upstream = t.mock.method(globalThis, 'fetch', async () =>
     Response.json({choices: [{message: {content: 'Draft text'}, finish_reason: 'stop'}]}));
@@ -43,7 +43,9 @@ test('rights drafts accept topic IDs and language only', async t => {
     {topic: 'toString', lang: 'en'},
     {topic: 'injury', lang: 'en', quote: 'personal information'},
     {topic: 'disease', lang: 'es'},
-    {topic: 'harassment'}
+    {topic: 'harassment'},
+    {topic: 'injury', lang: 'en', experience: 'private details'},
+    {topic: 'injury', lang: 'en', format: 'private details'}
   ]) {
     assert.equal((await send({mode: 'rights', ...body})).code, 400);
   }
@@ -62,4 +64,8 @@ test('rights drafts accept topic IDs and language only', async t => {
     assert.ok(request.messages[1].content.startsWith(expected));
     assert.equal(request.messages[0].content.startsWith('Write a short'), lang === 'en');
   }
+  assert.equal((await send({mode: 'rights', topic: 'injury', lang: 'en', format: 'questions'})).code, 200);
+  const request = JSON.parse(upstream.mock.calls.at(-1).arguments[1].body);
+  assert.match(request.messages[0].content, /Output only the questions/);
+  assert.match(request.messages[1].content, /^Work injury/);
 });
