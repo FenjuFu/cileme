@@ -28,7 +28,7 @@
 
 ![网页版职场权益指南和 Android 下载入口](docs/rights.png)
 
-中英文网页和 Android 都提供情境练习、事件记录模板及内置求助草稿。事件模板参考 [chronology 技能](https://github.com/anthropics/claude-for-legal/blob/main/litigation-legal/skills/chronology/SKILL.md)，逐条记录事实、信息来源和待核实的问题。网页用 Spark 起草只发送议题编号和语言。Android 导入模型后在本机起草，官方链接在系统浏览器打开。
+中英文网页和 Android 都提供情境练习、事件记录模板及内置求助草稿。事件模板参考 [chronology 技能](https://github.com/anthropics/claude-for-legal/blob/main/litigation-legal/skills/chronology/SKILL.md)，逐条记录事实、信息来源和待核实的问题。求助草稿可直接编辑，切换议题会保留当前页面的修改。Spark 生成的新稿会保留已编辑内容。网页起草只发送议题编号和语言。Android 导入模型后在本机起草，官方链接在系统浏览器打开。
 
 资料索引采用 MIT 许可，链接指向各发布机构的原文。补录请修改 [index.html](index.html) 中的 `rights-catalogue` 和地区列表，登记地区、议题、发布机构、中英文标题、官方链接和类型，并核对适用范围。
 

@@ -4,7 +4,7 @@
 
 支持 Android 10 及以上的 ARM64 手机。五个板块、中英文资料索引、应对练习、可复制的事件记录模板和内置求助草稿随 APK 提供。点开官方资料时使用系统浏览器。
 
-应用通过 WebView 加载随包的页面，不申请联网权限。导入模型时校验完整权重，将副本留在应用私有目录。应用通过 JNI 调用 llama.cpp CPU 后端，每次请求结束释放模型。海报可保存到系统相册。
+网页与 Android 共用 `index.html`。更新界面和交互时，两端一起验证。应用通过 WebView 加载随包的页面，不申请联网权限。导入模型时校验完整权重，将副本留在应用私有目录。应用通过 JNI 调用 llama.cpp CPU 后端，每次请求结束释放模型。海报可保存到系统相册。
 
 ## Windows 构建
 
@@ -20,7 +20,7 @@ powershell -ExecutionPolicy Bypass -File android/build.ps1
 
 1. 在已装 v0.2.0 的 ARM64 手机覆盖安装，检查语言、签到记录和已导入模型。打开飞行模式，检查签到、剧情、结算单及海报存图。
 2. 打开「权益」，切换中英文、地区和议题，查看练习并复制事件记录模板。开启网络后点击一条官方来源，确认在系统浏览器打开。
-3. 未导入模型时检查内置求助草稿。导入 [官方 Spark-X2.6-4B-Q4_K_M.gguf](https://huggingface.co/XHToken/Spark-X2.6-4B-GGUF/blob/fae6a00409d2eca299624e8690f8f15617c4552e/Spark-X2.6-4B-Q4_K_M.gguf)。权重共 3,543,441,312 字节，SHA-256 为 `91cb2811aebb47ac916aa619d27d4cdd7f4143106b7917accb8ead4cd7f5cbd9`。
+3. 未导入模型时直接编辑内置求助草稿。切换议题后返回，确认修改保留。导入 [官方 Spark-X2.6-4B-Q4_K_M.gguf](https://huggingface.co/XHToken/Spark-X2.6-4B-GGUF/blob/fae6a00409d2eca299624e8690f8f15617c4552e/Spark-X2.6-4B-Q4_K_M.gguf)。权重共 3,543,441,312 字节，SHA-256 为 `91cb2811aebb47ac916aa619d27d4cdd7f4143106b7917accb8ead4cd7f5cbd9`。
 4. 分别在「嘴替」和「权益」生成草稿。权益输出应显示「端侧 Spark-X2.6-4B」标记；移除模型后仍可复制内置草稿。
 
 v0.3.0 的 ARM64 APK 已构建并核验签名。v0.2.0 与 v0.3.0 使用同一发布证书。四类权益提示词已使用同一 GGUF 在 Windows 的 llama.cpp CPU 后端验证。手机真机的覆盖安装和端侧推理待测。

@@ -43,15 +43,15 @@ html,body{margin:0}
 body{
   background:var(--paper); color:var(--ink);
   font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
-  -webkit-font-smoothing:antialiased; line-height:1.6; min-height:100dvh;
+  -webkit-font-smoothing:antialiased; line-height:1.6; min-height:100vh; min-height:100dvh;
 }
 
 .app{
-  max-width:460px; margin:0 auto; min-height:100dvh; background:var(--card-2);
+  max-width:520px; margin:0 auto; min-height:100vh; min-height:100dvh; background:var(--card-2);
   border-left:1px solid var(--line); border-right:1px solid var(--line);
   display:flex; flex-direction:column; position:relative;
 }
-@media(min-width:520px){ .app{min-height:calc(100dvh - 48px); margin:24px auto; border:1px solid var(--line); border-radius:22px; overflow:hidden; box-shadow:var(--shadow)} }
+@media(min-width:520px){ .app{min-height:calc(100vh - 48px); min-height:calc(100dvh - 48px); margin:24px auto; border:1px solid var(--line); border-radius:22px; overflow:hidden; box-shadow:var(--shadow)} }
 
 header{
   padding:22px 20px 16px; border-bottom:1px dashed var(--line-strong);
@@ -175,10 +175,11 @@ textarea:focus{border-color:var(--stamp)}
 .reset{width:100%;margin-top:10px;background:none;border:1px solid var(--line-strong);color:var(--muted);border-radius:12px;padding:11px;font-size:13px;cursor:pointer}
 .reset:hover{color:var(--ink)}
 
-nav{position:fixed;bottom:0;left:0;right:0;max-width:460px;margin:0 auto;background:var(--card);border-top:1px solid var(--line-strong);display:flex;padding:8px 6px calc(8px + env(safe-area-inset-bottom))}
+nav{position:fixed;z-index:3;bottom:0;left:0;right:0;max-width:520px;margin:0 auto;background:var(--card);border-top:1px solid var(--line);box-shadow:0 -10px 24px -22px var(--ink);display:flex;gap:3px;padding:7px 9px calc(7px + env(safe-area-inset-bottom))}
 .tab{flex:1;background:none;border:none;color:var(--muted);cursor:pointer;padding:8px 2px;border-radius:12px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;letter-spacing:.5px}
 .tab .ic{font-size:20px;line-height:1}
-.tab.on{color:var(--stamp)}
+.tab.on{background:var(--card-2);color:var(--stamp);font-weight:800}
+.tab:focus-visible{outline:2px solid var(--stamp);outline-offset:1px}
 .foot{text-align:center;color:var(--muted);font-size:10.5px;padding:16px 20px 4px;letter-spacing:.3px;line-height:1.7}
 .hidden-canvas{position:fixed;left:-9999px;top:0}
 #theme{margin-left:0}
@@ -186,7 +187,7 @@ nav{position:fixed;bottom:0;left:0;right:0;max-width:460px;margin:0 auto;backgro
 .android-download a{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;padding:7px 10px;border:1px solid var(--line-strong);border-radius:10px;background:var(--card);color:var(--ink);text-decoration:none}
 .android-download a:hover,.android-download a:focus-visible{border-color:var(--stamp)}
 .android-download a b{font-size:13px}
-.android-download a small{font-size:11px;text-align:right}
+.android-download a small{font-size:11px;text-align:right;white-space:nowrap}
 
 #lang{width:42px;padding:0;white-space:nowrap;font-size:13px}
 html:lang(en) .punch{letter-spacing:0;font-size:16px}
@@ -204,14 +205,27 @@ html:lang(en) .brand-sub{margin-left:6px}
 .rights-entry button:hover,.rights-actions button:hover{border-color:var(--stamp)}
 .rights-entry button:focus-visible,.rights :focus-visible{outline:2px solid var(--stamp);outline-offset:3px}
 .rights .card{margin-bottom:14px}
+.rights .title{font-size:clamp(24px,6vw,31px);line-height:1.2;letter-spacing:-.02em}
 .rights h3{margin:0 0 8px;font-size:17px;line-height:1.35}
 .rights p{margin:0 0 10px;font-size:14px}
-.rights .lede{margin-bottom:16px}
-.rights .rights-alert{border-left:3px solid var(--stamp);padding-left:10px;font-size:13px;margin-bottom:16px}
+.rights .lede{margin-bottom:14px;color:var(--ink);opacity:.76}
+.rights .rights-alert{border-left:3px solid var(--stamp);border-radius:0 9px 9px 0;background:var(--card);padding:8px 11px;font-size:13px;margin-bottom:16px}
 .rights-fields{display:grid;gap:10px;margin-bottom:14px}
+@media(min-width:460px){.rights-fields{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .rights label{display:grid;gap:4px;font-weight:700;font-size:13px}
 .rights select,.rights textarea{width:100%;padding:10px;border:1px solid var(--line-strong);border-radius:9px;background:var(--card-2);color:var(--ink);font:inherit}
-.rights textarea{height:12em;resize:vertical;font-size:14px;line-height:1.5}
+.rights textarea{display:block;min-height:10em;resize:vertical;font-size:14px;line-height:1.65}
+#rights-drafting{border-top:3px solid var(--stamp)}
+#rights-draft{height:13em;background:var(--card);padding:12px 13px}
+#rights-draft:focus-visible{outline-offset:1px}
+.rights-editor-label{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:12px 0 5px}
+.rights-editor-label small{font-size:11px;color:var(--ink);opacity:.74;text-align:right}
+#rights-spark{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+#rights-spark:hover,#rights-spark:focus-visible{border-color:var(--stamp)}
+#rights-status{min-height:1.55em;margin:6px 0 0;color:var(--ink);opacity:.77}
+.rights-generated{margin-top:14px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--card-2)}
+.rights-generated h4{margin:0 0 8px;font-size:14px}
+.rights-generated-text{white-space:pre-wrap;overflow-wrap:anywhere}
 .rights-list{list-style:none;padding:0;margin:0 0 10px}
 .rights-list li{padding:9px 0;border-top:1px solid var(--line)}
 .rights-list a,.rights-footer a{color:var(--ink);text-underline-offset:3px;overflow-wrap:anywhere}
@@ -389,14 +403,25 @@ html:lang(en) .brand-sub{margin-left:6px}
         <p id="rights-feedback" role="status"></p>
       </div>
       <div class="card" id="rights-drafting">
-        <h3 data-rights-en="Draft a request for help">起草一份求助询问</h3>
-        <p id="rights-draft-note" data-rights-en="Spark-X2.6-4B sends your selected topic and language to iFLYTEK MaaS. Keep incident details in your own copy and check it before sending.">点击 Spark-X2.6-4B 起草会把所选议题和语言发送给讯飞 MaaS。请把具体经历留在自己的副本里，发出前自行核对。</p>
-        <textarea id="rights-draft" readonly autocomplete="off" aria-label="求助草稿" aria-describedby="rights-draft-note"></textarea>
+        <h3 id="rights-drafting-title" tabindex="-1" data-rights-en="Draft a request for help">起草一份求助询问</h3>
+        <p id="rights-draft-note" data-rights-en="Edit the draft below. Spark-X2.6-4B sends only the selected topic and language to iFLYTEK MaaS. Copy your draft before closing the page.">可以直接编辑下方草稿。Spark-X2.6-4B 起草只向讯飞 MaaS 发送所选议题和语言。关闭页面前请复制草稿。</p>
+        <div class="rights-editor-label">
+          <label for="rights-draft" data-rights-en="Help request draft">求助草稿</label>
+          <small data-rights-en="Stays on this page">文字留在此页</small>
+        </div>
+        <textarea id="rights-draft" rows="7" autocomplete="off" spellcheck="false" aria-describedby="rights-draft-note"></textarea>
         <div class="rights-actions">
           <button type="button" id="rights-spark" hidden data-rights-en="Draft with Spark-X2.6-4B">用 Spark-X2.6-4B 起草</button>
           <button type="button" id="rights-copy" data-rights-en="Copy draft">复制草稿</button>
         </div>
         <p id="rights-status" role="status"></p>
+        <div class="rights-generated" id="rights-generated" hidden>
+          <h4 data-rights-en="New Spark draft">Spark 生成稿</h4>
+          <p class="rights-generated-text" id="rights-generated-text"></p>
+          <div class="rights-actions">
+            <button type="button" id="rights-insert" data-rights-en="Add below my draft">插入到草稿末尾</button>
+          </div>
+        </div>
       </div>
       <p class="rights-footer"><a id="rights-json" href="workplace-rights.json" download hidden data-rights-en="Download the public catalogue (JSON)">下载公开资料索引（JSON）</a> <a href="https://github.com/FenjuFu/cileme#职场权益指南" target="_blank" rel="noopener noreferrer" data-rights-en="Open-source catalogue & how to contribute">开源资料目录与补录方式</a></p>
     </section>
@@ -684,6 +709,8 @@ html:lang(en) .brand-sub{margin-left:6px}
   var rightTopicSelect = $("#rights-topic"), rightRegionSelect = $("#rights-region");
   var rightDraft = $("#rights-draft"), rightStatus = $("#rights-status"), rightSpark = $("#rights-spark");
   var draftRequest = 0, nativeDraftPending = false;
+  var rightDrafts = Object.create(null);
+  var rightGenerated = $("#rights-generated"), rightGeneratedText = $("#rights-generated-text");
   Object.keys(rightTopics).forEach(function(key){
     rightTopicSelect.add(new Option(rightTopics[key].name, key));
   });
@@ -693,7 +720,6 @@ html:lang(en) .brand-sub{margin-left:6px}
   rightRegionSelect.value = "global";
   if(en){
     $$("[data-rights-en]").forEach(function(element){element.textContent = element.dataset.rightsEn;});
-    rightDraft.setAttribute("aria-label", "Request draft");
     $("#rights-timeline-text").setAttribute("aria-label", "Incident log template");
     $("#nav").setAttribute("aria-label", "Main navigation");
     $(".rights-footer a:last-child").href = "https://github.com/FenjuFu/cileme/blob/main/README.en.md#workplace-rights";
@@ -707,9 +733,9 @@ html:lang(en) .brand-sub{margin-left:6px}
   }
   if(device){
     $(".rights-footer a:last-child").removeAttribute("target");
-    $("#rights-draft-note").textContent = L("使用内置草稿，或导入 Spark GGUF 后在手机上起草。具体经历请在自己的副本里填写。", "Use the built-in draft, or import Spark GGUF to draft on your phone. Add personal details in your own copy.");
+    $("#rights-draft-note").textContent = L("可直接编辑。导入 Spark GGUF 后也能在手机上起草。关闭应用前请复制草稿。", "Edit the draft below, or import Spark GGUF to draft on your phone. Copy it before closing the app.");
   }else if(!API_BASE){
-    $("#rights-draft-note").textContent = L("复制本地草稿后，在自己的副本里补充具体经历。", "Copy the offline draft and add details in your own copy.");
+    $("#rights-draft-note").textContent = L("可直接编辑本地草稿。关闭页面前请复制。", "Edit the offline draft below. Copy it before closing the page.");
   }
 
   function renderSources(list, region, topic) {
@@ -762,14 +788,56 @@ html:lang(en) .brand-sub{margin-left:6px}
     renderSources($("#rights-international"), "global", topic);
   }
 
+  function clearGeneratedDraft() {
+    rightGeneratedText.textContent = "";
+    rightGenerated.hidden = true;
+  }
+
+  function setRightDraft(text, label, edited) {
+    if(rightDraft.value !== text) rightDraft.value = text;
+    rightDrafts[rightTopicSelect.value] = {text: text, label: label, edited: edited};
+    rightStatus.textContent = label;
+  }
+
+  function showGeneratedDraft(text, label) {
+    var existing = rightDrafts[rightTopicSelect.value];
+    if(existing && existing.edited){
+      rightGeneratedText.textContent = text;
+      rightGenerated.hidden = false;
+      rightStatus.textContent = L("已生成新稿，保留当前编辑。", "New draft ready. Your edits are still in place.");
+      return;
+    }
+    clearGeneratedDraft();
+    setRightDraft(text, label, false);
+  }
+
   function resetRightDraft() {
     draftRequest += 1;
     rightSpark.disabled = nativeDraftPending;
-    var info = rightTopics[rightTopicSelect.value];
+    clearGeneratedDraft();
+    var topic = rightTopicSelect.value, info = rightTopics[topic];
+    var previous = rightDrafts[topic];
+    if(previous){
+      rightDraft.value = previous.text;
+      rightStatus.textContent = previous.label;
+      return;
+    }
     rightDraft.value = L("您好，我想咨询" + info.name + "相关的求助流程。\n\n", "Hello, I’m looking for help with a " + info.name.toLowerCase() + " concern.\n\n")
-      + info.ask + L("\n\n情况简述：[事后自行补充]\n谢谢。", "\n\nBrief summary: [add privately]\nThank you.");
+      + info.ask + L("\n\n情况简述：[在此补充]\n谢谢。", "\n\nBrief summary: [add details here]\nThank you.");
     rightStatus.textContent = L("本地草稿", "Offline draft");
   }
+
+  var editedLabel = L("已编辑 · 保留在当前页面", "Edited · kept on this page");
+  rightDraft.addEventListener("input", function(){
+    setRightDraft(rightDraft.value, editedLabel, true);
+  });
+  $("#rights-insert").addEventListener("click", function(){
+    var current = rightDraft.value.trimEnd();
+    setRightDraft(current + (current ? "\n\n" : "") + rightGeneratedText.textContent,
+      L("已插入到草稿末尾", "Added below your draft"), true);
+    clearGeneratedDraft();
+    rightDraft.focus();
+  });
 
   rightTopicSelect.addEventListener("change", function(){renderRights(); renderPractice(); resetRightDraft();});
   rightRegionSelect.addEventListener("change", renderRights);
@@ -787,6 +855,7 @@ html:lang(en) .brand-sub{margin-left:6px}
     }
     var request = ++draftRequest;
     var topic = rightTopicSelect.value;
+    clearGeneratedDraft();
     rightSpark.disabled = true;
     rightStatus.textContent = L("Spark 正在起草…", "Spark is drafting…");
     if(device){
@@ -797,8 +866,8 @@ html:lang(en) .brand-sub{margin-left:6px}
         rightSpark.disabled = false;
         if(request !== draftRequest) return;
         if(text){
-          rightDraft.value = text + L("\n\n情况简述：[自行补充]", "\n\nBrief summary: [add privately]");
-          rightStatus.textContent = L("端侧 Spark-X2.6-4B", "On-device Spark-X2.6-4B");
+          showGeneratedDraft(text + L("\n\n情况简述：[在此补充]", "\n\nBrief summary: [add details here]"),
+            L("端侧 Spark-X2.6-4B", "On-device Spark-X2.6-4B"));
         }else{
           rightStatus.textContent = L("端侧模型暂时不可用，仍可复制当前草稿。", "On-device Spark is unavailable. You can still copy the current draft.");
         }
@@ -816,8 +885,7 @@ html:lang(en) .brand-sub{margin-left:6px}
       var result = await response.json();
       if (result.source !== "ai" || result.mode !== "rights" || typeof result.text !== "string" || !result.text.trim()) throw new Error("draft");
       if (request !== draftRequest) return;
-      rightDraft.value = result.text;
-      rightStatus.textContent = result.label;
+      showGeneratedDraft(result.text, result.label);
     } catch (error) {
       if (request === draftRequest) rightStatus.textContent = L("Spark 暂时不可用，仍可复制当前草稿。", "Spark is unavailable. You can still copy the current draft.");
     } finally {
@@ -858,7 +926,7 @@ html:lang(en) .brand-sub{margin-left:6px}
       }
       var target = {
         practice: $("#rights-practice h3"),
-        draft: rightDraft,
+        draft: $("#rights-drafting-title"),
         guide: $("#rights-title")
       }[button.dataset.openRights];
       target.focus({preventScroll:true});

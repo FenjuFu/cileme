@@ -28,7 +28,7 @@ Browse 44 official resources on workplace bullying, sexual harassment, work inju
 
 ![Workplace rights and the Android download link on the web](docs/en-rights.png)
 
-Both the web and Android versions include practice scenarios, a private incident log template and built-in help drafts. The log takes its cue from the [chronology skill](https://github.com/anthropics/claude-for-legal/blob/main/litigation-legal/skills/chronology/SKILL.md) by keeping a record of each event, its source and open questions. Web drafting with Spark sends only the topic ID and language. On Android, an imported model runs on the phone, and official links open in the system browser.
+Both the web and Android versions include practice scenarios, a private incident log template and built-in help drafts. The log takes its cue from the [chronology skill](https://github.com/anthropics/claude-for-legal/blob/main/litigation-legal/skills/chronology/SKILL.md) by keeping a record of each event, its source and open questions. Edit a request directly in the guide. Topic changes keep your edits on the page, and a new Spark draft leaves edited text in place. Web drafting sends only the topic ID and language. On Android, an imported model runs on the phone, and official links open in the system browser.
 
 The MIT-licensed catalogue links to each publisher’s original material. To contribute, edit `rights-catalogue` and the region list in [index.html](index.html), including the jurisdiction, topics, publisher, bilingual titles, official URL and type.
 
