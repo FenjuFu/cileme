@@ -2,7 +2,7 @@
 
 It’s 5:01 p.m. Your boss types “Quick sync?” You type “Sure!” Then you delete it. Ask Spark to help you clarify what’s needed. If something more serious happens at work, look up official resources, organise what happened, and draft a request for help.
 
-[Try it online](https://cileme.awesome-astron-workflow.dev/?lang=en) · [Download the Android beta APK](https://github.com/FenjuFu/cileme/releases/download/v0.3.2/cileme-0.3.2-arm64.apk) · [v0.3.2 release notes](https://github.com/FenjuFu/cileme/releases/tag/v0.3.2) · [中文](README.md)
+[Try it online](https://cileme.awesome-astron-workflow.dev/?lang=en) · [Download the Android beta APK](https://github.com/FenjuFu/cileme/releases/download/v0.4.0/cileme-0.4.0-arm64.apk) · [v0.4.0 release notes](https://github.com/FenjuFu/cileme/releases/tag/v0.4.0) · [中文](README.md)
 
 | Check in | Play | Quit math | Replies |
 | --- | --- | --- | --- |
@@ -24,17 +24,17 @@ Mood cards, story endings and quit receipts can be saved as 1080 × 1440 PNGs. E
 
 [Open the guide](https://cileme.awesome-astron-workflow.dev/?lang=en#rights) · [Download the open catalogue (JSON)](https://cileme.awesome-astron-workflow.dev/workplace-rights.json)
 
-Browse 44 official resources on workplace bullying, sexual harassment, work injuries and occupational diseases, covering 11 countries, the EU and international organisations including the ILO and WHO. For other locations, look up the country in ILO NATLEX.
+Choose one of six situations. They cover pressure to resign, public humiliation, sexual harassment, injuries at work, hazardous assignments and possible occupational exposure. Find 68 official resources across 11 countries, the EU and international organisations.
 
-![Workplace rights and the Android download link on the web](docs/en-rights.png)
+Try different replies in a practice conversation. Record events on a timeline and see which details you can still gather. Records stay on the current page by default. You can choose to save the timeline on this device or copy it.
 
-Both the web and Android versions include practice scenarios, a private incident log template and built-in help drafts. The log takes its cue from the [chronology skill](https://github.com/anthropics/claude-for-legal/blob/main/litigation-legal/skills/chronology/SKILL.md) by keeping a record of each event, its source and open questions. Enter what happened under My experience. Build a local draft right away or use web Spark for general questions. The web sends only the topic, language and output format. Your account is added on the page. An imported Spark model on Android drafts from your account on the phone, and official links open in the system browser. New drafts preserve your edits.
+Build a request from your work location, situation, the other party and the help you want. You can bring timeline entries into the draft. Web Spark supplies general questions from the topic, and the page adds your details locally. On Android, an imported model can draft from your account on the phone. Both versions offer a local template.
 
-The MIT-licensed catalogue links to each publisher’s original material. To contribute, edit `rights-catalogue` and the region list in [index.html](index.html), including the jurisdiction, topics, publisher, bilingual titles, official URL and type.
+The MIT-licensed catalogue links to each publisher. To contribute, edit `rights-catalogue` in [index.html](index.html) with the jurisdiction, topics, publisher, bilingual titles, official URL and type.
 
-## Android beta v0.3.2
+## Android beta v0.4.0
 
-1. Install the [ARM64 APK](https://github.com/FenjuFu/cileme/releases/download/v0.3.2/cileme-0.3.2-arm64.apk) on Android 10 or later. It uses the same signing certificate as v0.2.0 for in-place updates. All five sections and built-in drafts are available offline.
+1. Install the [ARM64 APK](https://github.com/FenjuFu/cileme/releases/download/v0.4.0/cileme-0.4.0-arm64.apk) on Android 10 or later. It uses the same signing certificate as v0.2.0 for in-place updates. All five sections and built-in drafts are available offline.
 2. For on-device drafting, download [Spark-X2.6-4B-Q4_K_M.gguf](https://huggingface.co/XHToken/Spark-X2.6-4B-GGUF/resolve/fae6a00409d2eca299624e8690f8f15617c4552e/Spark-X2.6-4B-Q4_K_M.gguf) separately. The GGUF is about 3.54 GB. Allow 4 GB of extra space for the app’s copy.
 3. Select **Import Spark GGUF** in **Replies** or **Rights**. The app checks the SHA-256 and runs the model with llama.cpp. An existing model stays available. **Remove model** deletes only the app’s copy.
 

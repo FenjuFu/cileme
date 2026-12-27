@@ -246,6 +246,41 @@ html:lang(en) .brand-sub{margin-left:6px}
 .rights-footer a{display:inline-block;margin-right:10px}
 .rights-footer a[hidden]{display:none}
 #rights-feedback:not(:empty){margin:10px 0 0;border-left:2px solid var(--moyu);padding-left:8px}
+.rights-scenes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:10px 0 14px}
+.rights-scene{appearance:none;min-width:0;border:1px solid var(--line-strong);border-radius:12px;background:var(--card);color:var(--ink);padding:11px 12px;text-align:left;cursor:pointer;font:inherit}
+.rights-scene b,.rights-scene small{display:block}
+.rights-scene b{font-size:14px;line-height:1.35}
+.rights-scene small{margin-top:5px;font-size:12px;line-height:1.45}
+.rights-scene[aria-pressed="true"]{border-color:var(--stamp);box-shadow:0 0 0 1px var(--stamp)}
+.rights-scene:hover{background:var(--card-2)}
+.rights-selector{margin-top:12px}
+.rights-selector details{margin-top:8px}
+.rights-selector summary,.rights details summary{cursor:pointer}
+.rights-tip{border-left:2px solid var(--moyu);background:var(--card-2);padding:8px 10px;border-radius:0 8px 8px 0}
+.rights-next,.rights-log,.rights-sources-card,#rights-practice{scroll-margin-top:12px}
+.rights-next strong{font-size:13px}
+.rights-dialogue{display:grid;gap:8px;margin:9px 0}
+.rights-turn{background:var(--card-2);border:1px solid var(--line);border-radius:10px;padding:8px 11px}
+.rights-turn[data-voice="you"]{margin-left:18px;border-left:2px solid var(--moyu)}
+.rights-turn b{display:block;font-size:11px;margin-bottom:2px}
+.rights-say{padding:9px 11px;border-left:2px solid var(--moyu);background:var(--card-2)}
+.rights .rights-turn p{margin:0;overflow-wrap:anywhere}
+.rights-log label{margin-bottom:6px}
+.rights-log textarea{min-height:5em}
+.rights-log input[type="date"]{padding:9px;border:1px solid var(--line-strong);border-radius:9px;background:var(--card-2);color:var(--ink);font:inherit;min-width:0;width:100%}
+.rights-log label.rights-storage{display:flex;align-items:center;gap:7px;margin-top:13px;min-height:36px}
+.rights-storage input[type="checkbox"]{width:auto;margin:0}
+.rights-records{list-style:none;padding:0;margin:12px 0}
+.rights-records li{border-top:1px solid var(--line);padding:8px 0 9px}
+.rights-records li p{margin:4px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.rights-records small{font-size:12px}
+.rights-records .rights-actions{margin-top:5px}
+.rights-records .rights-actions button{font-size:12px;padding:4px 9px;min-height:36px}
+.rights-prep{margin:12px 0;border-radius:10px;background:var(--card-2);padding:10px}
+.rights-prep progress{width:100%;height:10px;accent-color:var(--moyu);display:block;margin:6px 0}
+.rights .rights-meta{font-size:12px}
+.rights-actions .rights-primary{border-color:var(--ink);background:var(--ink);color:var(--paper)}
+@media(max-width:360px){.rights-scene{padding:9px}.rights-scene small{font-size:11px}}
 </style>
 </head>
 <body>
@@ -261,8 +296,8 @@ html:lang(en) .brand-sub{margin-left:6px}
     <button class="theme-btn" id="theme" title="切换昼夜（加班模式）">◐</button>
   </header>
   <div class="android-download" id="android-download" hidden>
-    <a href="https://github.com/FenjuFu/cileme/releases/download/v0.3.2/cileme-0.3.2-arm64.apk" id="android-apk">
-      <b id="android-download-label">下载 Android 测试版 ↓</b><small>v0.3.2 · ARM64</small>
+    <a href="https://github.com/FenjuFu/cileme/releases/download/v0.4.0/cileme-0.4.0-arm64.apk" id="android-apk">
+      <b id="android-download-label">下载 Android 测试版 ↓</b><small>v0.4.0 · ARM64</small>
     </a>
   </div>
 
@@ -316,7 +351,7 @@ html:lang(en) .brand-sub{margin-left:6px}
     <section class="view" data-view="calc">
       <h2 class="title"><span class="no">03</span> 离职资产计算器</h2>
       <p class="lede">你的青春到底值多少钱？裸辞后能当几天咸鱼？</p>
-      <div class="rights-entry"><button type="button" data-open-rights="guide" data-rights-topic="injury" data-rights-en="Injured at work or thinking of leaving? Check local reporting options">因工受伤或考虑离职？先查当地申报渠道</button></div>
+      <div class="rights-entry"><button type="button" data-open-rights="guide" data-rights-en="Dealing with an injury or a resignation request?">因工受伤或被要求离职？看看可以怎么处理</button></div>
       <div class="card">
         <div class="field"><label>税后月薪（元）</label><div class="inp"><span class="u">¥</span><input type="number" id="salary" placeholder="12000" inputmode="numeric"></div></div>
         <div class="field"><label>在司工龄（年）</label><div class="inp"><input type="number" id="years" placeholder="3" step="0.5" inputmode="decimal"><span class="u">年</span></div></div>
@@ -370,32 +405,35 @@ html:lang(en) .brand-sub{margin-left:6px}
 
     <section class="view rights" data-view="rights">
       <h2 class="title" id="rights-title" tabindex="-1" data-rights-en="Workplace rights">职场权益指南</h2>
-      <p class="lede" data-rights-en="Find official resources for your work location and prepare what to ask.">按工作地查官方资料，整理要问的问题。</p>
-      <p class="rights-alert" data-rights-en="If you face immediate danger or a serious injury, get to safety and contact local emergency services.">如有即时危险或严重伤害，请先到安全地点并联系当地紧急服务。</p>
+      <p class="lede" data-rights-en="Start with what happened. You can take it one step at a time.">从你遇到的事开始，一次理清一步。说不清属于哪类，也可以先选最接近的处境。</p>
+      <p class="rights-alert" data-rights-en="If there is immediate danger or a serious injury, get to safety and contact local emergency services.">如有即时危险或严重伤害，请先到安全地点并联系当地紧急服务。</p>
       <div class="card">
-        <div class="rights-fields">
-          <label for="rights-topic"><span data-rights-en="What happened?">遇到了什么？</span><select id="rights-topic"></select></label>
-          <label for="rights-region"><span data-rights-en="Where do you work?">工作地或资料范围</span><select id="rights-region"></select></label>
+        <h3 data-rights-en="What are you dealing with right now?">你现在遇到了什么？</h3>
+        <div id="rights-scenes" class="rights-scenes" role="group" aria-label="常见职场处境"></div>
+        <div class="rights-selector">
+          <label for="rights-region"><span data-rights-en="Work location">工作地</span><select id="rights-region"></select></label>
+          <p class="rights-tip" id="rights-region-tip"></p>
+          <details>
+            <summary data-rights-en="Browse by topic">按议题查看</summary>
+            <label for="rights-topic"><span data-rights-en="Topic">议题</span><select id="rights-topic"></select></label>
+          </details>
         </div>
-        <h3 data-rights-en="What you can prepare">先准备什么</h3>
+      </div>
+      <div class="card rights-next">
+        <h3 id="rights-next-title" tabindex="-1"></h3>
         <p id="rights-first"></p>
-        <p id="rights-fields"></p>
-        <div class="rights-actions rights-entry">
+        <p class="rights-meta" id="rights-fields"></p>
+        <div class="rights-actions">
+          <button type="button" class="rights-primary" data-rights-jump="rights-sources-title" data-rights-en="Find official help">查官方求助入口</button>
+          <button type="button" data-rights-jump="rights-practice-title" data-rights-en="Practise a conversation">练一段对话</button>
+          <button type="button" data-rights-jump="rights-log-title" data-rights-en="Record what happened">记一件事</button>
           <button type="button" data-open-rights="draft" data-rights-en="Write a request for help">写求助草稿</button>
         </div>
-        <details id="rights-timeline">
-          <summary data-rights-en="Private incident log template">个人事件记录模板</summary>
-          <p data-rights-en="Copy this blank template and fill it in on your own device. Use one entry per event.">复制空白模板，在自己的设备上填写，每件事单独记一条。</p>
-          <textarea id="rights-timeline-text" readonly autocomplete="off" aria-label="事件记录模板"></textarea>
-          <div class="rights-actions">
-            <button type="button" id="rights-timeline-copy" data-rights-en="Copy log template">复制记录模板</button>
-          </div>
-          <p id="rights-timeline-status" role="status"></p>
-        </details>
       </div>
-      <div class="card">
-        <h3 id="rights-sources-title" data-rights-en="Official resources">官方资源</h3>
-        <p data-rights-en="Check eligibility, deadlines and the correct office at the source. For a location outside this list, use the ILO NATLEX directory under International organisations.">请向当地机构确认适用范围、受理时限和办理地点。列表之外的工作地可通过「国际组织」下的 ILO NATLEX 查询。</p>
+      <div class="card rights-sources-card">
+        <h3 id="rights-sources-title" tabindex="-1" data-rights-en="Official resources">官方资源</h3>
+        <p data-rights-en="Ask the local authority about eligibility, deadlines and where to file. For a place outside the list, use ILO NATLEX under International organisations.">请向当地机构确认适用范围、受理时限和办理地点。列表之外的工作地可在「国际组织」下用 ILO NATLEX 查询。</p>
+        <p class="rights-meta" id="rights-source-fallback" hidden></p>
         <ul class="rights-list" id="rights-sources" aria-labelledby="rights-sources-title"></ul>
         <details id="rights-reference">
           <summary data-rights-en="International resources for this topic">查看该议题的国际资料</summary>
@@ -403,24 +441,77 @@ html:lang(en) .brand-sub{margin-left:6px}
         </details>
       </div>
       <div class="card" id="rights-practice">
-        <h3 tabindex="-1" data-rights-en="Practise the next step">练习下一步怎么做</h3>
-        <p id="rights-scenario"></p>
-        <div class="opts" id="rights-choices" role="group" aria-labelledby="rights-scenario">
-          <button type="button" class="opt"></button>
-          <button type="button" class="opt"></button>
+        <h3 id="rights-practice-title" tabindex="-1" data-rights-en="Try a conversation">试着把话说一遍</h3>
+        <p data-rights-en="This is a practice conversation. Choose a reply to see a possible next step. You can skip it or try another reply.">这是一段模拟对话。试着选一句回应，看看可以怎样继续。你可以跳过，也可以换一句试试。</p>
+        <div class="rights-dialogue" id="rights-dialogue" aria-live="polite"></div>
+        <p class="rights-tip" id="rights-feedback" tabindex="-1" role="status" hidden></p>
+        <p class="rights-say" id="rights-suggested" hidden></p>
+        <div class="opts" id="rights-choices" role="group" aria-labelledby="rights-practice-title"></div>
+        <p id="rights-dialogue-status" role="status"></p>
+        <div class="rights-actions">
+          <button type="button" id="rights-dialogue-copy" data-rights-en="Copy the suggested wording" hidden>复制参考话术</button>
+          <button type="button" id="rights-dialogue-reset" data-rights-en="Try another reply" hidden>换一句再试</button>
         </div>
-        <p id="rights-feedback" role="status"></p>
+      </div>
+      <div class="card rights-log" id="rights-log">
+        <h3 tabindex="-1" id="rights-log-title" data-rights-en="Your incident timeline">一件一件记下来</h3>
+        <p data-rights-en="A short note is enough to start. You can leave the date blank if you are unsure. Record the type of evidence you have and keep the original separately.">先记一句就可以。日期不确定时可留空。这里只记已有材料的类型，原件由你自己保管。</p>
+        <label for="rights-event-text"><span data-rights-en="What happened?">发生了什么？</span><textarea id="rights-event-text" rows="2" maxlength="240" autocomplete="off" spellcheck="false"></textarea></label>
+        <div class="rights-fields">
+          <label for="rights-event-date"><span data-rights-en="Date (optional)">日期（可留空）</span><input type="date" id="rights-event-date" autocomplete="off"></label>
+          <label for="rights-event-evidence"><span data-rights-en="What record do you have?">已有材料</span><select id="rights-event-evidence"></select></label>
+        </div>
+        <div class="rights-actions">
+          <button type="button" id="rights-event-save" class="rights-primary" data-rights-en="Add to timeline">加入时间线</button>
+          <button type="button" id="rights-event-cancel" hidden data-rights-en="Cancel editing">取消编辑</button>
+          <button type="button" id="rights-event-undo" hidden data-rights-en="Undo removal">撤销移除</button>
+          <button type="button" id="rights-event-copy" disabled data-rights-en="Copy timeline">复制时间线</button>
+        </div>
+        <label class="rights-storage" for="rights-event-storage">
+          <input type="checkbox" id="rights-event-storage" autocomplete="off">
+          <span data-rights-en="Save the timeline on this device">把时间线保存在此设备</span>
+        </label>
+        <p class="rights-meta" id="rights-storage-note" data-rights-en="Records stay on this page by default. Saving makes them available when you return on this device. Turn it off to clear the saved copy.">默认只留在当前页面。开启保存可在此设备下次打开时继续。关闭会清除已保存的副本。</p>
+        <p id="rights-event-status" role="status"></p>
+        <ol class="rights-records" id="rights-event-list" aria-label="已记录的事件"></ol>
+        <div id="rights-log-export" hidden>
+          <label for="rights-log-text" data-rights-en="Timeline text">时间线文本</label>
+          <textarea id="rights-log-text" readonly autocomplete="off"></textarea>
+        </div>
+        <div class="rights-prep">
+          <label for="rights-prep-progress" data-rights-en="Preparation checklist">材料整理进度</label>
+          <progress id="rights-prep-progress" max="4" value="0"></progress>
+          <p class="rights-meta" id="rights-prep-note" role="status"></p>
+          <p class="rights-meta" id="rights-prep-next"></p>
+        </div>
+        <p class="rights-tip" id="rights-date-note" hidden></p>
+        <details id="rights-timeline">
+          <summary data-rights-en="Copy a blank incident template">复制空白事件模板</summary>
+          <textarea id="rights-timeline-text" readonly autocomplete="off" aria-label="事件记录模板"></textarea>
+          <div class="rights-actions">
+            <button type="button" id="rights-timeline-copy" data-rights-en="Copy log template">复制记录模板</button>
+          </div>
+          <p id="rights-timeline-status" role="status"></p>
+        </details>
       </div>
       <div class="card" id="rights-drafting">
         <h3 id="rights-drafting-title" tabindex="-1" data-rights-en="Draft a request for help">起草一份求助询问</h3>
         <p id="rights-draft-topic"></p>
-        <p id="rights-experience-help" data-rights-en="Note what happened, when, what records you have and what help you want.">写下发生时间、经过、已有记录和你想得到的帮助。</p>
+        <p id="rights-draft-workplace" class="rights-meta"></p>
+        <div class="rights-fields">
+          <label for="rights-draft-party"><span data-rights-en="Who is involved?">对方是谁？</span><select id="rights-draft-party"></select></label>
+          <label for="rights-draft-goal"><span data-rights-en="What would you like help with?">你希望得到什么帮助？</span><select id="rights-draft-goal"></select></label>
+        </div>
+        <p id="rights-experience-help" data-rights-en="You can draft from these choices first and add details when you feel ready.">可以先按选择起草，准备好后再补细节。</p>
         <div class="rights-editor-label">
           <label for="rights-experience" data-rights-en="My experience (optional)">我的经历（可选）</label>
           <small id="rights-experience-count">0 / 1000</small>
         </div>
         <textarea id="rights-experience" rows="4" maxlength="1000" autocomplete="off" spellcheck="false"
           aria-describedby="rights-experience-help rights-privacy"></textarea>
+        <div class="rights-actions">
+          <button type="button" id="rights-add-timeline" disabled data-rights-en="Add my timeline to the account">把时间线加入经历</button>
+        </div>
         <p id="rights-privacy"></p>
         <div class="rights-actions">
           <button type="button" id="rights-spark" hidden>用 Spark 起草</button>
@@ -462,6 +553,472 @@ html:lang(en) .brand-sub{margin-left:6px}
 </div>
 <canvas id="poster" class="hidden-canvas" width="1080" height="1440"></canvas>
 
+<script type="application/json" id="rights-guided-content">
+{
+  "scenes": {
+    "exit": {
+      "title": [
+        "老板让我签自愿离职",
+        "I’m being asked to resign"
+      ],
+      "brief": [
+        "先弄清要签的文件和是谁提出解除。",
+        "Find out what the document says and who proposed ending the job."
+      ],
+      "speaker": [
+        "HR",
+        "HR"
+      ],
+      "opening": [
+        "公司觉得这个岗位不适合你。你自己写个离职申请吧，今天能交吗？",
+        "The company thinks this role is no longer a fit. Could you write a resignation letter today?"
+      ],
+      "paths": [
+        [
+          [
+            "好，我回去写。",
+            "OK. I’ll write it."
+          ],
+          [
+            "我发你一份模板，你填完发给我。",
+            "I’ll send you a template. Please fill it in and send it back."
+          ],
+          [
+            "口头答应后，你仍可以先读文件。记录是谁提出离职、对方给了什么文件，你当时怎么答复。已经签过也可以带上文件去咨询。",
+            "You can still read the document after agreeing aloud. Note who proposed leaving, what was handed to you and how you responded. You can seek advice with a copy if you already signed."
+          ],
+          [
+            "请先把需要我签的文件发给我，我想看清楚内容。",
+            "Could you send me the document you want me to sign? I’d like to read it first."
+          ],
+          [
+            "接下来可以把文件和沟通原文留好，再向当地机构核对该如何回应。",
+            "Keep the document and the exchange, then check how to respond with a local adviser."
+          ]
+        ],
+        [
+          [
+            "我想先了解解除理由和补偿方案。",
+            "I’d like to understand the reason and any proposed payment."
+          ],
+          [
+            "理由可以谈，公司暂时没有书面方案。",
+            "We can discuss the reason. There’s no written proposal yet."
+          ],
+          [
+            "把解除由谁提出、理由和拟定安排分开问。当地规则和实际文件会影响后续选择。",
+            "Ask separately who proposed ending the job, why, and what is being offered. Local rules and the actual documents affect your options."
+          ],
+          [
+            "请把提出方、解除理由和拟定安排发我一份书面说明。",
+            "Please send me the initiator, reason and proposed terms in writing."
+          ],
+          [
+            "可以把自己的理解写成简短的会后确认，保留对方回复或未回复的情况。",
+            "You can write a short follow-up confirming what you understood and keep any response."
+          ]
+        ],
+        [
+          [
+            "我想带回去看一下，晚点答复。",
+            "I’d like time to read this and respond later."
+          ],
+          [
+            "今天就要有结果，你能给个答复时间吗？",
+            "We want an answer today. When can you reply?"
+          ],
+          [
+            "延后答复给你留出读文件和咨询的时间。记下对方说的时间要求，以及是否愿意提供副本。",
+            "Time to respond gives you a chance to read the document and get advice. Note the stated deadline and whether a copy was offered."
+          ],
+          [
+            "请给我一份副本，书面说明需要我何时答复。",
+            "Please give me a copy and tell me in writing when you need a response."
+          ],
+          [
+            "把对方说的时间和自己需要核对的问题记下来，尽早找当地渠道咨询。",
+            "Note the requested timing and the questions you need answered, and contact a local advice channel promptly."
+          ]
+        ]
+      ]
+    },
+    "bullying": {
+      "title": [
+        "被当众羞辱或反复针对",
+        "I’m being humiliated or singled out"
+      ],
+      "brief": [
+        "你可以先记下那句话和发生的场景。",
+        "Start with what was said and where it happened."
+      ],
+      "speaker": [
+        "主管",
+        "Supervisor"
+      ],
+      "opening": [
+        "你怎么连这个都做不好？大家都在等你。",
+        "How can you fail at something this simple? Everyone is waiting for you."
+      ],
+      "paths": [
+        [
+          [
+            "我想了解具体需要改的地方。",
+            "Which parts of the work need to change?"
+          ],
+          [
+            "先把交付改好，其他的以后说。",
+            "Fix the delivery first. We can discuss the rest later."
+          ],
+          [
+            "你可以把对方的原话和真实工作反馈分开记录。现场有谁、是在会上还是私下，能帮助咨询者了解经过。",
+            "You can record the words used separately from the actual feedback. Who was there and where it happened help an adviser understand the context."
+          ],
+          [
+            "请把需要修改的内容和验收要求发给我。",
+            "Could you send me the specific changes and acceptance criteria?"
+          ],
+          [
+            "保留已有的工作消息，也记下这次谈话对工作造成的具体影响。",
+            "Keep messages you already have and note any concrete impact on your work."
+          ]
+        ],
+        [
+          [
+            "我先结束这次讨论，找人咨询。",
+            "I’ll step away and ask someone for advice."
+          ],
+          [
+            "你可以晚一点再来找我。",
+            "You can speak to me again later."
+          ],
+          [
+            "觉得继续谈不舒服时，可以选一个相对安全的咨询入口。你可以先问清保密和信息共享范围。",
+            "If continuing feels uncomfortable, choose a safer route to advice. You can first ask how confidentiality and information sharing work."
+          ],
+          [
+            "我想了解独立咨询渠道，以及谁能看到我提供的材料。",
+            "I’d like to know the independent advice routes and who can see the material I provide."
+          ],
+          [
+            "可以从一件具体事件开始记录，包括时间、原话和在场者。",
+            "Start with one concrete event, including the time, words and who was there."
+          ]
+        ]
+      ]
+    },
+    "harassment": {
+      "title": [
+        "收到带性暗示的言语或消息",
+        "I received unwanted sexual comments or messages"
+      ],
+      "brief": [
+        "先选一个让你感到安全的求助方式。",
+        "Choose a way to seek help that feels safe."
+      ],
+      "speaker": [
+        "发消息的同事",
+        "Colleague who sent the message"
+      ],
+      "opening": [
+        "我只是开玩笑。你不用跟别人提这件事。",
+        "It was just a joke. You don’t need to tell anyone."
+      ],
+      "paths": [
+        [
+          [
+            "我希望停止这类消息。",
+            "I want these messages to stop."
+          ],
+          [
+            "你真的要把这件事说得这么严重吗？",
+            "Do you really need to make this such a big deal?"
+          ],
+          [
+            "你可以表达边界，也可以结束对话。保留手中已有的记录，把后续求助放到相对安全的渠道。",
+            "You can state a boundary or end the conversation. Keep records you already have and seek help through a safer channel."
+          ],
+          [
+            "请停止发送这类内容。工作沟通请走正常渠道。",
+            "Please stop sending messages like this. Use regular channels for work matters."
+          ],
+          [
+            "目前可以先想清你希望获得什么支持，以及是否想由可信的人陪同。",
+            "Consider what support you want and whether you would like someone you trust to accompany you."
+          ]
+        ],
+        [
+          [
+            "我先不回复，咨询独立渠道。",
+            "I’ll pause and ask an independent service for help."
+          ],
+          [
+            "模拟中的咨询人员说：你可以先问提交方式，再决定提供哪些信息。",
+            "The adviser in this example says you can ask how to submit documents before choosing what to share."
+          ],
+          [
+            "你可以先了解保密、可用的支持和信息共享范围，再决定怎么描述。",
+            "You can ask about confidentiality, available support and who sees information before deciding what to share."
+          ],
+          [
+            "我想先了解保密咨询、材料提交方式和信息共享范围。",
+            "Could you explain confidential support, how records can be submitted and who sees them?"
+          ],
+          [
+            "先保存已有消息，确认接收材料的渠道后再发送。",
+            "Keep any messages you have and verify where to send material before sharing it."
+          ]
+        ]
+      ]
+    },
+    "injury": {
+      "title": [
+        "上班受伤，公司还没处理",
+        "I was hurt at work and haven’t had a response"
+      ],
+      "brief": [
+        "先处理伤情，再问谁负责报告和申请。",
+        "Take care of the injury, then check who reports it and who files a claim."
+      ],
+      "speaker": [
+        "值班负责人",
+        "Shift lead"
+      ],
+      "opening": [
+        "你先休息两天吧，报告以后再说。",
+        "Take a couple of days off. We’ll talk about the report later."
+      ],
+      "paths": [
+        [
+          [
+            "我要先就医，再确认报告方式。",
+            "I need medical care first. Then I’ll check how to report it."
+          ],
+          [
+            "你回来后再把情况告诉我。",
+            "Tell me what happened when you get back."
+          ],
+          [
+            "安全和就医优先。能记录时，可以记下当时的工作、地点、在场者和就医资料。",
+            "Safety and medical care come first. When able, note the task, location, witnesses and medical records."
+          ],
+          [
+            "请告诉我事故交给谁登记，怎样能拿到报告回执。",
+            "Who records the accident, and how do I get a copy or receipt?"
+          ],
+          [
+            "向工作地官方渠道分别核对报告与申请的责任和时限。",
+            "Check local reporting and claim responsibilities and deadlines separately."
+          ]
+        ],
+        [
+          [
+            "我想确认现在有没有事故记录。",
+            "Could you confirm whether there is an accident record?"
+          ],
+          [
+            "我这边还没有看到登记。",
+            "I haven’t seen a report yet."
+          ],
+          [
+            "口头回应可以记入时间线。继续查谁负责报告、当事人有什么咨询或申请入口。",
+            "Log the verbal response. Find out who is responsible for reporting and what options the worker can use to ask for advice or file."
+          ],
+          [
+            "请用文字回复是否已报、报告日期，以及我能否取得回执。",
+            "Please confirm in writing whether and when it was reported, and how I can get a receipt."
+          ],
+          [
+            "如果报告状态不明，已有就医记录和沟通记录也可以带去咨询。",
+            "If the report status is unclear, take the medical and communication records you have to an adviser."
+          ]
+        ]
+      ]
+    },
+    "unsafe": {
+      "title": [
+        "被安排去一个有危险的岗位",
+        "I’m being asked to do hazardous work"
+      ],
+      "brief": [
+        "有即时危险时，先到安全地点。",
+        "Get to safety first if there is immediate danger."
+      ],
+      "speaker": [
+        "现场负责人",
+        "Site lead"
+      ],
+      "opening": [
+        "这项作业先做，防护和培训稍后再补。",
+        "Do the job now. We’ll sort out protection and training later."
+      ],
+      "paths": [
+        [
+          [
+            "我先到安全处联系安全负责人。",
+            "I’m moving somewhere safe and contacting the safety lead."
+          ],
+          [
+            "安全负责人说，他需要知道哪项作业和怎样的风险。",
+            "The safety lead asks which task and what risk you are concerned about."
+          ],
+          [
+            "情况紧急时先保障人身安全。到安全地点后，再记录作业安排、看到的风险和已联系的人。",
+            "Prioritise your safety in an immediate danger. Once safe, note the task, the risk you saw and who you contacted."
+          ],
+          [
+            "请确认这项作业的风险评估、防护和应急安排。",
+            "Please confirm the risk assessment, protective measures and emergency arrangements for this task."
+          ],
+          [
+            "可用所在地安全监管资料核对报告入口、暂停危险工作的程序。",
+            "Check your local safety regulator’s guidance on reporting and stopping hazardous work."
+          ]
+        ],
+        [
+          [
+            "在安全的位置，我想先问清防护安排。",
+            "From a safe place, I’d like to confirm the protective measures first."
+          ],
+          [
+            "负责人说会再核对，但暂时给不出安排。",
+            "The lead says they will check but can’t confirm the measures yet."
+          ],
+          [
+            "你可以记下已问过的内容、对方答复，以及你现在能联系到的安全人员。",
+            "Record what you asked, the response and which safety contact is available now."
+          ],
+          [
+            "请给我安全负责人和正式报告渠道，我想确认后续安排。",
+            "Who is the safety lead and what is the formal channel for reporting this?"
+          ],
+          [
+            "若风险仍在，可以把已知工作条件带到所在地区的安全渠道咨询。",
+            "If the risk remains, take the facts you have to the safety authority for your area."
+          ]
+        ]
+      ]
+    },
+    "disease": {
+      "title": [
+        "接触某些东西后反复不舒服",
+        "Symptoms keep returning after an exposure at work"
+      ],
+      "brief": [
+        "向医生说明接触物、岗位和时间。",
+        "Tell a clinician what you were exposed to, in which job and when."
+      ],
+      "speaker": [
+        "医生",
+        "Clinician"
+      ],
+      "opening": [
+        "这些不适什么时候出现？在岗位上可能接触了什么？",
+        "When do the symptoms appear? What might you come into contact with at work?"
+      ],
+      "paths": [
+        [
+          [
+            "我记得岗位和症状大概出现的时间。",
+            "I remember the job and roughly when the symptoms started."
+          ],
+          [
+            "可以把岗位变化、接触频率、休息时是否缓解也记下来。",
+            "Try to record any change in duties, frequency of exposure, and whether symptoms improve on days off."
+          ],
+          [
+            "把可能接触的物质和已确认的事实分开写。专业评估需要结合工作与就医记录。",
+            "Separate possible exposures from confirmed facts. A professional assessment draws on work and medical records."
+          ],
+          [
+            "我该准备哪些岗位、产品或检查资料？",
+            "What records about my work, products or medical examinations should I bring?"
+          ],
+          [
+            "可分别核对所在地的健康评估、报告和工伤申请入口。",
+            "Check local assessment, reporting and claim routes separately."
+          ]
+        ],
+        [
+          [
+            "我还不知道接触物，只有几个工作日期。",
+            "I don’t know what I was exposed to yet. I have a few work dates."
+          ],
+          [
+            "可以先带现在已有的资料，并把缺少的项目列成一张清单。",
+            "Bring what you already have and list anything you still need to check."
+          ],
+          [
+            "不确定的信息可以留空或标记为待核实。岗位信息、检查结果和已有接触资料都可以分别补充。",
+            "Mark uncertain information as such. Add job details, examination results and any exposure records you obtain."
+          ],
+          [
+            "我目前只有这些日期和症状记录，可以先做哪一步评估？",
+            "With these dates and symptom notes, what assessment can I start with?"
+          ],
+          [
+            "咨询时可以一并询问能否获取岗位或暴露资料，以及由谁提供。",
+            "Ask how to get job or exposure records and who can provide them."
+          ]
+        ]
+      ]
+    }
+  },
+  "notes": {
+    "cn": [
+      "先核对用工地对应的人社、卫健或安全管理入口。工伤报告、认定与职业病诊断各有流程。",
+      "Check the local labour, health or safety authority. Work injury reporting, recognition and occupational disease assessment follow distinct procedures."
+    ],
+    "us": [
+      "工伤赔偿通常要看州的办理入口。对工作场所危险的举报可另查 OSHA。",
+      "Check your state’s compensation route and OSHA’s separate route for safety concerns."
+    ],
+    "gb": [
+      "Acas 有职场问题咨询指引。工伤事故报告可另查 HSE，并核对谁负责报告。",
+      "Acas gives employment guidance. For accident reporting, check HSE and who is responsible for filing."
+    ],
+    "ca": [
+      "先核对工作场所由联邦还是省或地区管辖。查看适用的劳动或工伤机构。",
+      "Check whether your workplace is federally or provincially regulated, then find the relevant labour or compensation body."
+    ],
+    "au": [
+      "工伤赔偿制度按州或领地查询。职场霸凌或性骚扰可从公平工作委员会指引查起。",
+      "Look up compensation by state or territory. Start with Fair Work Commission guidance on bullying or sexual harassment."
+    ],
+    "jp": [
+      "日本厚生劳动省常用「パワハラ」指职场权力骚扰。遇到类似情况，可以用这个词找劳工咨询。",
+      "Japan’s labour ministry uses パワハラ for workplace power harassment. It is a useful search term for labour advice."
+    ],
+    "sg": [
+      "骚扰求助可查 TAFEP。工伤赔偿和事故报告分别查新加坡人力部（MOM）。",
+      "TAFEP lists harassment support. MOM explains work injury compensation and incident reporting separately."
+    ],
+    "fr": [
+      "Service Public 将工作事故和职业病分开说明。先选与你情况对应的流程。",
+      "Service Public explains work accidents and occupational diseases separately. Start with the relevant procedure."
+    ],
+    "br": [
+      "在巴西，CAT 是工作事故或职业病的登记入口之一。先确认谁负责提交。",
+      "In Brazil, CAT is a way to register a work accident or occupational disease. Check who can file it."
+    ],
+    "mx": [
+      "在墨西哥可向 PROFEDET 咨询职场骚扰，工作事故或疾病评估可查 IMSS。",
+      "In Mexico, PROFEDET provides labour advice on harassment and IMSS explains assessment of workplace injury or illness."
+    ],
+    "za": [
+      "南非的源头资料把职场骚扰指引与工伤赔偿基金分开。可以并行核对相关入口。",
+      "South Africa provides separate harassment guidance and a compensation fund for work-related injury or disease."
+    ],
+    "eu": [
+      "EU-OSHA 提供各国联络点。具体举报和赔偿办理仍按工作地核对。",
+      "EU-OSHA lists national focal points. Check the reporting and compensation procedures where you work."
+    ],
+    "global": [
+      "还不确定工作地时，可先整理事实。ILO NATLEX 支持按国家和议题查法规。",
+      "If you are unsure which location applies, start with the facts. ILO NATLEX lets you search laws by country and topic."
+    ]
+  }
+}
+</script>
 <script type="application/json" id="rights-catalogue">
 {
   "license": "MIT",
@@ -476,7 +1033,7 @@ html:lang(en) .brand-sub{margin-left:6px}
     {"region": "cn", "topics": ["disease"], "publisher": "国家卫生健康委等 · National Health Commission and others", "title": {"zh": "职业病分类和目录（2025 年 8 月施行）", "en": "Classification and list of occupational diseases (effective 2025)"}, "url": "https://www.nhc.gov.cn/wjw/c100197/202503/679c4006bb5f4e498085dc660cbeb2b7/files/1743415150108_17651.pdf#page=26", "type": "standard"},
     {"region": "us", "topics": ["bullying"], "publisher": "EEOC", "title": {"zh": "联邦反歧视法下的职场骚扰", "en": "Harassment under federal anti-discrimination law"}, "url": "https://www.eeoc.gov/small-business-fact-sheet-harassment-workplace", "type": "guide"},
     {"region": "us", "topics": ["harassment"], "publisher": "EEOC", "title": {"zh": "性骚扰与歧视投诉", "en": "Sexual harassment and filing a discrimination charge"}, "url": "https://www.eeoc.gov/sexual-harassment", "type": "help"},
-    {"region": "us", "topics": ["injury"], "publisher": "OSHA", "title": {"zh": "工作场所安全申诉", "en": "File a workplace safety complaint"}, "url": "https://www.osha.gov/workers/file-complaint", "type": "help"},
+    {"region": "us", "topics": ["injury", "unsafe"], "publisher": "OSHA", "title": {"zh": "工作场所安全申诉", "en": "File a workplace safety complaint"}, "url": "https://www.osha.gov/workers/file-complaint", "type": "help"},
     {"region": "us", "topics": ["injury", "disease"], "publisher": "U.S. Department of Labor", "title": {"zh": "各州工伤赔偿机构目录", "en": "State workers’ compensation offices"}, "url": "https://www.dol.gov/agencies/owcp/wc", "type": "help"},
     {"region": "gb", "topics": ["bullying"], "publisher": "Acas", "title": {"zh": "职场霸凌指南", "en": "Bullying at work"}, "url": "https://www.acas.org.uk/bullying-at-work", "type": "guide"},
     {"region": "gb", "topics": ["harassment"], "publisher": "Acas", "title": {"zh": "遭遇职场性骚扰后的求助选择", "en": "Support after sexual harassment at work"}, "url": "https://www.acas.org.uk/sexual-harassment/if-youve-been-sexually-harassed-at-work", "type": "help"},
@@ -503,14 +1060,38 @@ html:lang(en) .brand-sub{margin-left:6px}
     {"region": "za", "topics": ["bullying", "harassment"], "publisher": "Government of South Africa", "title": {"zh": "工作场所骚扰防治实务守则", "en": "Code of Good Practice on workplace harassment"}, "url": "https://www.labour.gov.za/DocumentCenter/Code%20of%20Good%20Practice/Employment%20Equity/Code%20of%20Good%20Practice%20on%20the%20Prevention%20and%20Elimination%20of%20Harassment%20in%20the%20Workplace.pdf", "type": "standard"},
     {"region": "za", "topics": ["injury", "disease"], "publisher": "Department of Employment and Labour", "title": {"zh": "职业伤害与疾病赔偿基金", "en": "Compensation Fund for occupational injuries and diseases"}, "url": "https://www.labour.gov.za/About-Us/Pages/Compensation_Fund.aspx", "type": "help"},
     {"region": "eu", "topics": ["disease"], "publisher": "EU-OSHA", "title": {"zh": "工作相关疾病的预防与认定概览", "en": "Work-related diseases: prevention and recognition"}, "url": "https://osha.europa.eu/en/themes/work-related-diseases", "type": "guide"},
-    {"region": "eu", "topics": ["bullying", "harassment", "injury", "disease"], "publisher": "EU-OSHA", "title": {"zh": "欧盟各国职业安全与健康联络点", "en": "National occupational safety and health focal points"}, "url": "https://osha.europa.eu/en/about-eu-osha/national-focal-points", "type": "directory"},
+    {"region": "eu", "topics": ["bullying", "harassment", "injury", "disease", "unsafe"], "publisher": "EU-OSHA", "title": {"zh": "欧盟各国职业安全与健康联络点", "en": "National occupational safety and health focal points"}, "url": "https://osha.europa.eu/en/about-eu-osha/national-focal-points", "type": "directory"},
     {"region": "global", "topics": ["bullying", "harassment"], "publisher": "ILO", "title": {"zh": "第 190 号《暴力和骚扰公约》", "en": "C190 Violence and Harassment Convention"}, "url": "https://www.ilo.org/resource/other/c190-violence-and-harassment-convention-2019-no-190", "type": "standard"},
     {"region": "global", "topics": ["bullying", "harassment"], "publisher": "ILO", "title": {"zh": "第 206 号《暴力和骚扰建议书》", "en": "R206 Violence and Harassment Recommendation"}, "url": "https://www.ilo.org/resource/ilc/ilc108/violence-and-harassment-recommendation-2019-no-206", "type": "standard"},
     {"region": "global", "topics": ["injury"], "publisher": "ILO", "title": {"zh": "第 121 号《工伤津贴公约》", "en": "C121 Employment Injury Benefits Convention"}, "url": "https://www.ilo.org/dyn/normlex/en/f?p=1000%3A12100%3A0%3A%3ANO%3A%3AP12100_ILO_CODE%3AC121", "type": "standard"},
     {"region": "global", "topics": ["disease"], "publisher": "ILO", "title": {"zh": "第 194 号《职业病目录建议书》", "en": "R194 List of Occupational Diseases Recommendation"}, "url": "https://www.ilo.org/resource/r194-list-occupational-diseases-recommendation-2002", "type": "standard"},
     {"region": "global", "topics": ["injury", "disease"], "publisher": "WHO", "title": {"zh": "职业健康主题资源", "en": "Occupational health resources"}, "url": "https://www.who.int/health-topics/occupational-health", "type": "guide"},
     {"region": "global", "topics": ["bullying", "harassment"], "publisher": "ISO", "title": {"zh": "ISO 45003：心理社会风险管理", "en": "ISO 45003: Managing psychosocial risks"}, "url": "https://www.iso.org/standard/64283.html", "type": "standard"},
-    {"region": "global", "topics": ["bullying", "harassment", "injury", "disease"], "publisher": "ILO NATLEX", "title": {"zh": "按国家和议题检索劳动与社会保障法规", "en": "Search labour and social security laws by country and topic"}, "url": "https://natlex.ilo.org/dyn/natlex2/r/natlex/fe/home", "type": "directory"}
+    {"region": "global", "topics": ["bullying", "harassment", "injury", "disease", "exit", "unsafe"], "publisher": "ILO NATLEX", "title": {"zh": "按国家和议题检索劳动与社会保障法规", "en": "Search labour and social security laws by country and topic"}, "url": "https://natlex.ilo.org/dyn/natlex2/r/natlex/fe/home", "type": "directory"},
+    {"region": "cn", "topics": ["exit"], "publisher": "人力资源和社会保障部中国就业网", "title": {"zh": "劳动合同解除与经济补偿", "en": "Termination and compensation guidance"}, "url": "https://chinajob.mohrss.gov.cn/h5/c/2024-07-23/413224.shtml", "type": "guide"},
+    {"region": "cn", "topics": ["unsafe"], "publisher": "国家铁路局法规库", "title": {"zh": "《安全生产法》第 53 至 55 条", "en": "Work Safety Law, Articles 53–55"}, "url": "https://source.nra.gov.cn/jglz/apjc/zcfg/202605/t20260530_351349.shtml", "type": "standard"},
+    {"region": "cn", "topics": ["injury"], "publisher": "上海市人力资源和社会保障局", "title": {"zh": "《工伤保险条例》第 17 条", "en": "Work Injury Insurance Regulations, Article 17"}, "url": "https://rsj.sh.gov.cn/tgwyxzfgwj_17255/20200617/t0035_1388264.html", "type": "standard"},
+    {"region": "us", "topics": ["exit"], "publisher": "USAGov", "title": {"zh": "解雇疑问和负责机构", "en": "Dismissal concerns and where to get help"}, "url": "https://www.usa.gov/wrongful-termination", "type": "guide"},
+    {"region": "gb", "topics": ["exit"], "publisher": "Acas", "title": {"zh": "辞职前要考虑的问题", "en": "What to consider before resigning"}, "url": "https://www.acas.org.uk/resignation", "type": "guide"},
+    {"region": "gb", "topics": ["unsafe"], "publisher": "HSE", "title": {"zh": "报告工作场所健康与安全问题", "en": "Report a health and safety issue"}, "url": "https://www.hse.gov.uk/contact/tell-us-about-a-health-and-safety-issue.htm", "type": "help"},
+    {"region": "ca", "topics": ["exit"], "publisher": "Government of Canada", "title": {"zh": "联邦管辖行业的解除和裁员指引", "en": "Termination and layoff in federally regulated workplaces"}, "url": "https://www.canada.ca/en/services/jobs/workplace/federal-labour-standards/termination.html", "type": "guide"},
+    {"region": "ca", "topics": ["unsafe"], "publisher": "Government of Canada", "title": {"zh": "联邦管辖行业危险作业处理", "en": "Dangerous work in federally regulated workplaces"}, "url": "https://www.canada.ca/en/employment-social-development/services/health-safety/reports/right-refuse.html", "type": "guide"},
+    {"region": "au", "topics": ["exit"], "publisher": "Fair Work Ombudsman", "title": {"zh": "劳动关系结束指引", "en": "Ending employment"}, "url": "https://www.fairwork.gov.au/ending-employment", "type": "guide"},
+    {"region": "au", "topics": ["unsafe"], "publisher": "Safe Work Australia", "title": {"zh": "各州和领地的安全监管机构", "en": "Work health and safety regulators"}, "url": "https://www.safeworkaustralia.gov.au/law-and-regulation/whs-regulators-and-workers-compensation-authorities-contact-information", "type": "directory"},
+    {"region": "jp", "topics": ["exit"], "publisher": "厚生劳动省 MHLW", "title": {"zh": "综合劳动咨询窗口", "en": "Comprehensive labour consultation desks"}, "url": "https://www.mhlw.go.jp/general/seido/chihou/kaiketu/soudan.html", "type": "help"},
+    {"region": "jp", "topics": ["unsafe"], "publisher": "厚生劳动省 MHLW", "title": {"zh": "劳动条件与安全卫生咨询窗口", "en": "Working conditions and safety contacts"}, "url": "https://www.mhlw.go.jp/content/001762303.pdf#page=81", "type": "directory"},
+    {"region": "jp", "topics": ["bullying"], "publisher": "厚生劳动省 MHLW", "title": {"zh": "パワハラ 指引与咨询入口", "en": "Power harassment guidance and help"}, "url": "https://www.no-harassment.mhlw.go.jp/worry/", "type": "help"},
+    {"region": "sg", "topics": ["exit"], "publisher": "Ministry of Manpower", "title": {"zh": "劳动关系结束指引", "en": "Termination of employment"}, "url": "https://www.mom.gov.sg/employment-practices/termination-of-employment", "type": "guide"},
+    {"region": "sg", "topics": ["unsafe"], "publisher": "Ministry of Manpower", "title": {"zh": "SnapSAFE 工作安全报告入口", "en": "Report unsafe work through SnapSAFE"}, "url": "https://www.mom.gov.sg/workplace-safety-and-health/snapsafe---reporting-saves-lives", "type": "help"},
+    {"region": "fr", "topics": ["exit"], "publisher": "Service Public", "title": {"zh": "雇员辞职流程", "en": "Employee resignation guidance"}, "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F2883", "type": "guide"},
+    {"region": "fr", "topics": ["unsafe"], "publisher": "Ministère du Travail", "title": {"zh": "危险作业与撤离规则", "en": "Dangerous work and withdrawal guidance"}, "url": "https://code.travail.gouv.fr/fiche-service-public/un-salarie-peut-il-refuser-de-travailler-dans-une-situation-dangereuse", "type": "guide"},
+    {"region": "br", "topics": ["exit"], "publisher": "Ministério do Trabalho e Emprego", "title": {"zh": "劳动合同解除常见问题", "en": "Employment termination questions"}, "url": "https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/acoes-e-programas/programas-projetos-acoes-obras-e-atividades/proteja/duvidas-frequentes/perguntas-frequentes", "type": "guide"},
+    {"region": "br", "topics": ["unsafe"], "publisher": "Inspeção do Trabalho", "title": {"zh": "劳动监察举报入口", "en": "Labour inspection reporting channel"}, "url": "https://denuncia.sit.trabalho.gov.br/", "type": "help"},
+    {"region": "mx", "topics": ["exit"], "publisher": "PROFEDET", "title": {"zh": "辞职、解雇和劳动咨询", "en": "Resignation, dismissal and labour advice"}, "url": "https://www.gob.mx/profedet/articulos/sabes-cuales-son-tus-derechos-en-caso-de-renuncia-o-despido-injustificado?idiom=es", "type": "help"},
+    {"region": "mx", "topics": ["unsafe"], "publisher": "STPS", "title": {"zh": "SIQAL 工作条件和事故报告", "en": "SIQAL workplace conditions and incident reporting"}, "url": "https://siqal.stps.gob.mx/index.php", "type": "help"},
+    {"region": "za", "topics": ["exit"], "publisher": "CCMA", "title": {"zh": "不当解雇争议及咨询", "en": "Unfair dismissal disputes information"}, "url": "https://www.ccma.org.za/wp-content/uploads/2025/08/Unfair-Dismissal-Disputes-info-sheet-2025-01.pdf", "type": "guide"},
+    {"region": "za", "topics": ["unsafe"], "publisher": "Department of Employment and Labour", "title": {"zh": "工作安全与危险条件报告", "en": "Workplace safety and reporting unsafe conditions"}, "url": "https://www.labour.gov.za/DocumentCenter/Publications/Occupational%20Health%20and%20Safety/What%20every%20worker%20should%20know%20about%20health%20and%20safety%20at%20work_.pdf", "type": "guide"},
+    {"region": "global", "topics": ["unsafe"], "publisher": "ILO NORMLEX", "title": {"zh": "《职业安全与卫生公约》第 155 号", "en": "Occupational Safety and Health Convention No. 155"}, "url": "https://www.ilo.org/dyn/normlex/en/f?p=NORMLEXPUB%3A12100%3A0%3A%3ANO%3A%3AP12100_ILO_CODE%3AC155", "type": "standard"}
   ]
 }
 </script>
@@ -694,6 +1275,24 @@ html:lang(en) .brand-sub{margin-left:6px}
       first: L("如有健康疑虑，可就医并说明岗位、接触因素和时间。整理岗位变化、暴露和检查记录，向所在地机构核对诊断、报告与申请各自的流程。", "If you have health concerns, speak with a clinician about your jobs, possible exposures and dates. Gather job, exposure and examination records, then check local assessment, reporting and claim procedures."),
       fields: L("岗位和工作期间｜可能的接触因素及频次｜症状和检查时间｜可取得的暴露记录", "Jobs and dates | Possible exposures and frequency | Symptoms and examination dates | Available exposure records"),
       ask: L("请告知职业健康评估或指定诊断机构、需要的岗位和暴露资料，以及后续报告和申请流程。", "Could you point me to the appropriate occupational health assessment, tell me what work and exposure records to prepare, and explain any reporting or claim steps?")
+    },
+    exit: {
+      name: L("离职谈话与解除安排", "Resignation and termination"),
+      first: L("可以先问是谁提出解除、文件写了什么、什么时候答复。已有文件和消息可带去当地劳动渠道咨询。",
+        "Ask who proposed ending the job, what the paperwork says and when a response is required. Take any paperwork or messages to a local labour adviser."),
+      fields: L("谈话时间｜谁提出解除｜文件标题和内容｜对方要求的答复时间｜已有往来",
+        "Date | Who proposed ending the job | Paperwork title and terms | Requested response date | Existing correspondence"),
+      ask: L("请帮我核对这份文件的性质、需要留存的材料和可用的咨询或办理流程。",
+        "Could you help me understand the paperwork, what records to keep and where I can ask about the applicable process?")
+    },
+    unsafe: {
+      name: L("危险作业与安全报告", "Unsafe work and safety reporting"),
+      first: L("有即时危险时先确保人身安全。到安全处后，可以记录作业要求、风险和已联系的安全负责人。",
+        "If there is immediate danger, prioritise your safety. Once safe, note the assignment, the risk and any safety contact you reached."),
+      fields: L("作业地点和时间｜看到的风险｜已有防护或培训｜已联系的人",
+        "Place and time | Observed risk | Protection or training in place | People already contacted"),
+      ask: L("请告知如何报告这个安全问题，以及由谁确认防护、应急安排和后续步骤。",
+        "Could you tell me how to report the safety issue and who can confirm protective measures, emergency arrangements and next steps?")
     }
   };
   var rightRegions = {
@@ -703,32 +1302,9 @@ html:lang(en) .brand-sub{margin-left:6px}
     eu:["欧盟机构","European Union"], global:["国际组织","International organisations"]
   };
   var rightSources = JSON.parse($("#rights-catalogue").textContent).sources;
-  var rightPractice = {
-    bullying: [
-      L("例：你连续几周在团队会上被公开羞辱。你想先弄清能找谁帮忙。", "Example: You’ve been repeatedly humiliated in team meetings. You want to find out who can help."),
-      L("记下每次事件，找独立渠道咨询", "Log the incidents and seek independent advice"),
-      L("先等下一次再决定", "Wait until it happens again"),
-      L("现在也可以整理已经发生的事，并向独立渠道询问保密措施和时限。", "You can record what has already happened and ask an independent adviser about confidentiality and deadlines now.")
-    ],
-    harassment: [
-      L("例：同事发来你不愿收到的性暗示消息。你担心直接回复会让处境更不安全。", "Example: A colleague sends unwanted sexual messages. Replying directly feels unsafe."),
-      L("先找安全、保密的支持", "Seek confidential support first"),
-      L("先独自约对方谈", "Meet the colleague alone first"),
-      L("你可以先联系可信的人或独立求助渠道，询问安全的材料提交方式。", "You can first contact someone you trust or an independent service and ask how to share records safely.")
-    ],
-    injury: [
-      L("例：你搬运货物时摔伤了，手头的任务还没做完。", "Example: You fall while moving a shipment. The job is still unfinished."),
-      L("先去安全处，按需要就医", "Get to safety and seek care as needed"),
-      L("赶完任务再处理", "Finish the job before dealing with it"),
-      L("先处理伤情。在安全的前提下记录事故，并查清报告和申请的办理方式。", "Take care of the injury first. When it’s safe, record what happened and check the local reporting and claim procedures.")
-    ],
-    disease: [
-      L("例：每次上班接触清洁剂后，你都会出现皮肤不适，休息日有所缓解。", "Example: Your skin flares up after using cleaning products at work and improves on days off."),
-      L("记录接触和症状，向医生说明工作情况", "Log exposure and symptoms and discuss your work with a clinician"),
-      L("自己判断病因，再决定是否咨询", "Decide what caused it before seeking advice"),
-      L("接触记录能帮助医生评估多种可能原因。就医时可带上产品、岗位和时间信息。", "Exposure notes can help a clinician consider possible causes. Bring the product, job and timing details you have.")
-    ]
-  };
+  var guidedRights = JSON.parse($("#rights-guided-content").textContent);
+  var rightScenes = guidedRights.scenes, rightRegionNotes = guidedRights.notes;
+
   var rightTopicSelect = $("#rights-topic"), rightRegionSelect = $("#rights-region");
   var rightDraft = $("#rights-draft"), rightStatus = $("#rights-status"), rightSpark = $("#rights-spark");
   var draftRequest = 0, nativeDraftPending = false;
@@ -748,6 +1324,7 @@ html:lang(en) .brand-sub{margin-left:6px}
   if(en){
     $$("[data-rights-en]").forEach(function(element){element.textContent = element.dataset.rightsEn;});
     $("#rights-timeline-text").setAttribute("aria-label", "Incident log template");
+    $("#rights-event-list").setAttribute("aria-label", "Recorded incidents");
     $("#nav").setAttribute("aria-label", "Main navigation");
     $(".rights-footer a:last-child").href = "https://github.com/FenjuFu/cileme/blob/main/README.en.md#workplace-rights";
   }
@@ -773,8 +1350,8 @@ html:lang(en) .brand-sub{margin-left:6px}
       standard: L("法规或标准", "Law or standard"), directory: L("目录", "Directory")
     };
     list.textContent = "";
-    rightSources.filter(function(source){return source.region === region && source.topics.includes(topic);})
-      .forEach(function(source){
+    var matches = rightSources.filter(function(source){return source.region === region && source.topics.includes(topic);});
+    matches.forEach(function(source){
         var item = document.createElement("li"), link = document.createElement("a"), publisher = document.createElement("small");
         link.href = source.url;
         if(!device) link.target = "_blank";
@@ -783,28 +1360,414 @@ html:lang(en) .brand-sub{margin-left:6px}
         publisher.textContent = source.publisher + " · " + types[source.type];
         item.append(link, publisher);
         list.append(item);
-      });
+    });
+    return matches.length;
   }
 
-  var practiceChoices = $$("#rights-choices button");
-  var practiceFeedback = $("#rights-feedback");
-  function renderPractice() {
-    var practice = rightPractice[rightTopicSelect.value];
-    $("#rights-scenario").textContent = practice[0];
-    practiceChoices.forEach(function(choice, index){choice.textContent = practice[index + 1];});
-    practiceFeedback.textContent = "";
+  var rightParties = {
+    "": ["先不选","Skip for now"], hr:["人事或 HR","HR"], manager:["直属负责人","A manager"],
+    colleague:["同事","A colleague"], safety:["用人单位或安全负责人","Employer or safety lead"],
+    other:["其他人员","Someone else"]
+  };
+  var rightGoals = {
+    "": ["先不选","Skip for now"], confidential:["先保密咨询","Seek confidential advice"],
+    written:["确认书面说明或回执","Ask for a written explanation or receipt"],
+    report:["了解报告、受理或申请流程","Check how to report, file or apply"],
+    medical:["核对职业健康评估","Ask about occupational health assessment"],
+    safety:["确认保护或安全措施","Ask about protection or safety arrangements"]
+  };
+  var partySelect = $("#rights-draft-party"), goalSelect = $("#rights-draft-goal"), rightIntents = Object.create(null);
+  Object.keys(rightParties).forEach(function(key){partySelect.add(new Option(rightsText(rightParties[key]),key));});
+  Object.keys(rightGoals).forEach(function(key){goalSelect.add(new Option(rightsText(rightGoals[key]),key));});
+
+  function refreshDraftContext() {
+    var topic = rightTopicSelect.value, place = rightRegionSelect.value, saved = rightIntents[topic];
+    partySelect.value = saved ? saved.party : "";
+    goalSelect.value = saved ? saved.goal : "";
+    $("#rights-draft-topic").textContent = rightsText(rightScenes[topic].title);
+    $("#rights-draft-workplace").textContent = place === "global"
+      ? L("工作地可在上方选择。","You can choose the work location above.")
+      : L("工作地 · ","Work location · ") + rightsText(rightRegions[place]);
   }
-  practiceChoices.forEach(function(choice, index){
-    choice.addEventListener("click", function(){
-      var intro = index === 0 ? L("可以从这一步开始。", "That is a reasonable first step. ") : L("还有一个选择。", "Consider another option. ");
-      practiceFeedback.textContent = intro + rightPractice[rightTopicSelect.value][3];
+  function draftContextLines() {
+    var place = rightRegionSelect.value;
+    return [
+      place === "global" ? "" : L("工作地：","Work location: ") + rightsText(rightRegions[place]),
+      partySelect.value ? L("对方是：","Other party: ") + rightsText(rightParties[partySelect.value]) : "",
+      goalSelect.value ? L("我希望：","What I would like help with: ") + rightsText(rightGoals[goalSelect.value]) : ""
+    ].filter(Boolean);
+  }
+  [partySelect,goalSelect].forEach(function(select){
+    select.addEventListener("change",function(){
+      rightIntents[rightTopicSelect.value]={party:partySelect.value,goal:goalSelect.value};
+      draftRequest += 1;
+      rightSpark.disabled = nativeDraftPending;
+      renderPreparation(timelineForTopic());
     });
+  });
+
+  function rightsText(pair) { return L(pair[0], pair[1]); }
+
+  function jumpWithinRights(id) {
+    var target = document.getElementById(id);
+    if (!target) return;
+    target.focus({preventScroll:true});
+    target.scrollIntoView({block:"start"});
+  }
+
+  var rightScenePicked = false;
+  var sceneButtons = Object.create(null);
+  Object.keys(rightScenes).forEach(function(topic){
+    var data = rightScenes[topic], button = document.createElement("button");
+    var title = document.createElement("b"), detail = document.createElement("small");
+    button.type = "button";
+    button.className = "rights-scene";
+    button.setAttribute("aria-pressed", "false");
+    button.setAttribute("aria-controls", "rights-next-title rights-sources-title rights-drafting");
+    title.textContent = rightsText(data.title);
+    detail.textContent = rightsText(data.brief);
+    button.append(title, detail);
+    button.addEventListener("click", function(){
+      var changed = rightTopicSelect.value !== topic;
+      rightTopicSelect.value = topic;
+      rightScenePicked = true;
+      renderRights();
+      if (changed) { renderPractice(); resetRightDraft(); }
+      jumpWithinRights("rights-next-title");
+    });
+    sceneButtons[topic] = button;
+    $("#rights-scenes").append(button);
+  });
+  if (en) $("#rights-scenes").setAttribute("aria-label", "Common workplace situations");
+  $$("[data-rights-jump]").forEach(function(button){
+    button.addEventListener("click", function(){ jumpWithinRights(button.dataset.rightsJump); });
+  });
+
+  var dialogue = $("#rights-dialogue"), practiceChoices = $("#rights-choices");
+  var practiceFeedback = $("#rights-feedback"), suggestedLine = $("#rights-suggested");
+  var practiceCopy = $("#rights-dialogue-copy"), practiceReset = $("#rights-dialogue-reset");
+  var practiceCopySource = suggestedLine;
+  function dialogueTurn(speaker, text, own) {
+    var turn = document.createElement("div"), title = document.createElement("b"), line = document.createElement("p");
+    turn.className = "rights-turn";
+    if (own) turn.dataset.voice = "you";
+    title.textContent = speaker;
+    line.textContent = text;
+    turn.append(title, line);
+    dialogue.append(turn);
+    return line;
+  }
+  function dialogueChoice(text, action) {
+    var button = document.createElement("button");
+    button.type = "button";
+    button.className = "opt";
+    button.textContent = text;
+    button.addEventListener("click", action);
+    practiceChoices.append(button);
+  }
+  function practiceNote(text) {
+    practiceFeedback.hidden = false;
+    practiceFeedback.textContent = text;
+    practiceFeedback.focus({preventScroll:true});
+    practiceFeedback.scrollIntoView({block:"nearest"});
+  }
+  function renderPractice() {
+    var scene = rightScenes[rightTopicSelect.value], speaker = rightsText(scene.speaker);
+    dialogue.textContent = "";
+    practiceChoices.textContent = "";
+    practiceFeedback.hidden = true;
+    practiceFeedback.textContent = "";
+    suggestedLine.textContent = "";
+    suggestedLine.hidden = true;
+    practiceCopySource = suggestedLine;
+    practiceCopy.hidden = true;
+    practiceReset.hidden = true;
+    $("#rights-dialogue-status").textContent = "";
+    dialogueTurn(speaker, rightsText(scene.opening), false);
+    scene.paths.forEach(function(path) {
+      dialogueChoice(rightsText(path[0]), function(){
+        practiceChoices.textContent = "";
+        dialogueTurn(L("你", "You"), rightsText(path[0]), true);
+        dialogueTurn(speaker, rightsText(path[1]), false);
+        suggestedLine.textContent = rightsText(path[3]);
+        suggestedLine.hidden = false;
+        practiceCopy.hidden = false;
+        practiceReset.hidden = false;
+        dialogueChoice(L("试试这句话", "Try saying this"), function(){
+          suggestedLine.hidden = true;
+          practiceChoices.textContent = "";
+          practiceCopySource = dialogueTurn(L("你", "You"), rightsText(path[3]), true);
+          practiceNote(rightsText(path[4]));
+        });
+        dialogueChoice(L("先停一下，把这件事记下来", "Pause here and record what happened"), function(){
+          practiceChoices.textContent = "";
+          jumpWithinRights("rights-log-title");
+        });
+        practiceNote(rightsText(path[2]));
+      });
+    });
+  }
+  practiceReset.addEventListener("click", function(){
+    renderPractice();
+    jumpWithinRights("rights-practice-title");
+  });
+  practiceCopy.addEventListener("click", function(){
+    copyRightsText(practiceCopySource, $("#rights-dialogue-status"), L("话术已复制", "Suggested wording copied"));
+  });
+
+  var rightEvidence = {
+    none:["暂未记录","No record yet"], written:["书面通知或邮件","Written notice or email"], screenshot:["截图或聊天记录","Screenshot or messages"],
+    clinical:["就医或检查资料","Medical or examination record"], witness:["在场者或口头说明","Witness or verbal account"],
+    audio:["已有录音","Existing audio"], other:["其他材料","Other record"]
+  };
+  var rightTimelineKey = "cileme_rights_timeline_v1";
+  var events = [], timelineSequence = 0, removedEvent = null;
+  var timelineText = $("#rights-event-text"), timelineDate = $("#rights-event-date"), timelineEvidence = $("#rights-event-evidence");
+  var timelineSave = $("#rights-event-save"), timelineCancel = $("#rights-event-cancel"), timelineUndo = $("#rights-event-undo");
+  var timelineStorage = $("#rights-event-storage"), timelineStatus = $("#rights-event-status");
+  var timelineTopic = rightTopicSelect.value, timelineForms = Object.create(null), editingEvent = null;
+  Object.keys(rightEvidence).forEach(function(code){
+    timelineEvidence.add(new Option(rightsText(rightEvidence[code]), code));
+  });
+  timelineText.placeholder = L("例：交接会上，主管要求我当场回复。", "Example: During handover, my supervisor asked me to respond on the spot.");
+
+  function validTimelineEvent(entry) {
+    return entry && Number.isSafeInteger(entry.id) && entry.id > 0
+      && Object.prototype.hasOwnProperty.call(rightTopics, entry.topic)
+      && Object.prototype.hasOwnProperty.call(rightEvidence, entry.evidence)
+      && typeof entry.text === "string" && entry.text.trim() && entry.text.length <= timelineText.maxLength
+      && typeof entry.date === "string" && (!entry.date || /^\d{4}-\d{2}-\d{2}$/.test(entry.date));
+  }
+  try {
+    var saved = JSON.parse(localStorage.getItem(rightTimelineKey) || "null");
+    if (Array.isArray(saved)) {
+      events = saved.filter(validTimelineEvent);
+      events.forEach(function(entry){ timelineSequence = Math.max(timelineSequence, entry.id); });
+      timelineStorage.checked = true;
+    }
+  } catch (error) {}
+
+  function persistTimeline() {
+    if (!timelineStorage.checked) return true;
+    try { localStorage.setItem(rightTimelineKey, JSON.stringify(events)); return true; }
+    catch (error) { return false; }
+  }
+  function timelineFeedback(message) {
+    timelineStatus.textContent = persistTimeline()
+      ? message
+      : message + L("。本机保存失败，可以先复制时间线。"," Local storage failed. You can copy the timeline.");
+  }
+  timelineStorage.addEventListener("change", function(){
+    if (timelineStorage.checked) {
+      if (persistTimeline()) timelineStatus.textContent = L("时间线已保存在此设备。","Timeline saved on this device.");
+      else {
+        timelineStorage.checked = false;
+        timelineStatus.textContent = L("此设备的浏览器暂时无法保存。可复制时间线。","This browser could not save the timeline. You can copy it.");
+      }
+    } else {
+      try {
+        localStorage.removeItem(rightTimelineKey);
+        timelineStatus.textContent = L("设备上的副本已清除，本页记录仍可编辑。","The saved copy was cleared. You can still edit this page’s records.");
+      } catch (error) {
+        timelineStorage.checked = true;
+        timelineStatus.textContent = L("清除设备副本失败，请检查浏览器存储设置。","The saved copy could not be cleared. Check your browser storage settings.");
+      }
+    }
+  });
+
+  window.addEventListener("storage", function(event){
+    if (event.key !== rightTimelineKey || !timelineStorage.checked) return;
+    if (event.newValue === null) {
+      timelineStorage.checked = false;
+      timelineStatus.textContent = L("另一个页面清除了设备副本，本页记录仍可编辑。","Another page cleared the saved copy. You can still edit this page’s records.");
+      return;
+    }
+    try {
+      var incoming = JSON.parse(event.newValue);
+      if (!Array.isArray(incoming)) return;
+      events = incoming.filter(validTimelineEvent);
+      events.forEach(function(entry){timelineSequence = Math.max(timelineSequence, entry.id);});
+      removedEvent = null;
+      renderTimeline();
+    } catch (error) {}
+  });
+
+  function timelineForTopic() {
+    return events.filter(function(entry){return entry.topic === rightTopicSelect.value;})
+      .sort(function(a,b){
+        if (a.date === b.date) return a.id - b.id;
+        if (!a.date) return 1;
+        if (!b.date) return -1;
+        return a.date.localeCompare(b.date);
+      });
+  }
+  function eventFormMode() {
+    timelineSave.textContent = editingEvent === null ? L("加入时间线", "Add to timeline") : L("保存修改", "Save edit");
+    timelineCancel.hidden = editingEvent === null;
+  }
+  function clearEventForm() {
+    editingEvent = null;
+    timelineText.value = "";
+    timelineDate.value = "";
+    timelineEvidence.value = "none";
+    eventFormMode();
+  }
+  function switchTimelineForm() {
+    var topic = rightTopicSelect.value;
+    if (timelineTopic === topic) return;
+    timelineForms[timelineTopic] = {text:timelineText.value,date:timelineDate.value,evidence:timelineEvidence.value,edit:editingEvent};
+    timelineTopic = topic;
+    var draft = timelineForms[topic];
+    if (draft) {
+      timelineText.value = draft.text;
+      timelineDate.value = draft.date;
+      timelineEvidence.value = draft.evidence;
+      editingEvent = draft.edit;
+      eventFormMode();
+    } else clearEventForm();
+    timelineStatus.textContent = "";
+    $("#rights-log-export").hidden = true;
+  }
+
+  function formatTimeline(rows) {
+    return rows.map(function(entry){
+      return (entry.date || L("日期待补","Date unknown")) + " · " + rightsText(rightEvidence[entry.evidence]) + "\n" + entry.text;
+    }).join("\n\n");
+  }
+  function renderPreparation(rows) {
+    var checks = [
+      [rows.length > 0, L("先记一件你记得的事。","Start with one event you remember.")],
+      [rows.some(function(entry){return Boolean(entry.date);}), L("如果记得时间，可以补上一条事件日期。","Add a date if you remember one.")],
+      [rows.some(function(entry){return entry.evidence !== "none";}), L("可以标记你已有的截图、书面材料或在场者。","Note any screenshots, documents or people who were present.")],
+      [Boolean($("#rights-draft-goal").value), L("可以在求助草稿里选出你最想问的问题。","Choose what you most want help with in the draft section.")]
+    ];
+    var count = checks.filter(function(check){return check[0];}).length;
+    $("#rights-prep-progress").value = count;
+    $("#rights-prep-note").textContent = L("已整理 " + count + " / 4 项", count + " / 4 details prepared");
+    var next = checks.find(function(check){return !check[0];});
+    var tip = next ? next[1] : L("你可以带着这些记录咨询当地机构。","You can take these notes to a local adviser.");
+    if (rows.length && rightTopicSelect.value === "exit" && !rows.some(function(row){return row.evidence==="written" || row.evidence==="screenshot";})) {
+      tip = L("只有口头沟通时，可以补记是谁提出离职、对方要求何时答复，并在安全的情况下询问能否提供文件副本。",
+        "If you only have a verbal exchange, note who proposed leaving and when they wanted an answer. Ask for a copy of the paperwork if it is safe to do so.");
+    }
+    $("#rights-prep-next").textContent = tip;
+  }
+
+  function renderTimeline() {
+    switchTimelineForm();
+    var rows = timelineForTopic(), list = $("#rights-event-list");
+    list.textContent = "";
+    rows.forEach(function(entry){
+      var item = document.createElement("li"), meta = document.createElement("small"), text = document.createElement("p"), actions = document.createElement("div");
+      meta.textContent = (entry.date || L("日期待补","Date unknown")) + " · " + rightsText(rightEvidence[entry.evidence]);
+      text.textContent = entry.text;
+      actions.className = "rights-actions";
+      var edit = document.createElement("button"), remove = document.createElement("button");
+      edit.type = remove.type = "button";
+      edit.textContent = L("编辑","Edit");
+      remove.textContent = L("移除","Remove");
+      edit.addEventListener("click", function(){
+        editingEvent = entry.id;
+        timelineText.value = entry.text;
+        timelineDate.value = entry.date;
+        timelineEvidence.value = entry.evidence;
+        eventFormMode();
+        timelineText.focus();
+      });
+      remove.addEventListener("click", function(){
+        removedEvent = entry;
+        events = events.filter(function(item){return item.id !== entry.id;});
+        if (editingEvent === entry.id) clearEventForm();
+        timelineFeedback(L("已移除这条记录，可撤销","Entry removed. You can undo it."));
+        renderTimeline();
+      });
+      actions.append(edit,remove);
+      item.append(meta,text,actions);
+      list.append(item);
+    });
+    if (!rows.length) {
+      var noRows = document.createElement("li");
+      noRows.textContent = L("这个处境暂时没有记录。","There are no entries for this situation yet.");
+      list.append(noRows);
+    }
+    $("#rights-event-copy").disabled = $("#rights-add-timeline").disabled = !rows.length;
+    if (!$("#rights-log-export").hidden) $("#rights-log-text").value = formatTimeline(rows);
+    timelineUndo.hidden = !removedEvent || removedEvent.topic !== timelineTopic;
+    renderPreparation(rows);
+    var timeNote = $("#rights-date-note");
+    var hasInjuryDate = timelineTopic === "injury" && rightRegionSelect.value === "cn" && rows.some(function(entry){return Boolean(entry.date);});
+    timeNote.hidden = !hasInjuryDate;
+    if (hasInjuryDate) {
+      timeNote.textContent = L(
+        "中国大陆的工伤认定请尽早核对起算日。《工伤保险条例》第 17 条规定，单位通常在事故发生后 30 日内申请。单位未按期申请时，职工、近亲属或工会可按该条在 1 年内申请。特殊情况、职业病和具体起算日请向属地人社核对。",
+        "For work injury recognition in mainland China, check when time starts running. Article 17 generally gives the employer 30 days after an accident. If the employer misses its deadline, the worker, close relatives or union can apply within one year under the article. Ask the local authority about exceptions, occupational disease and the correct start date.");
+      var link=document.createElement("a");
+      link.href="https://rsj.sh.gov.cn/tgwyxzfgwj_17255/20200617/t0035_1388264.html";
+      link.textContent = L("查看原条文","Read Article 17");
+      if(!device) link.target="_blank";
+      link.rel="noopener noreferrer";
+      timeNote.append(" ",link);
+    }
+  }
+  timelineSave.addEventListener("click", function(){
+    var text = timelineText.value.trim();
+    if (!text) { timelineText.focus(); timelineStatus.textContent = L("先写一句发生了什么。","Write one sentence about what happened."); return; }
+    var entry = {id: editingEvent === null ? ++timelineSequence : editingEvent, topic:timelineTopic, text:text,
+      date:timelineDate.value, evidence:timelineEvidence.value};
+    if (!validTimelineEvent(entry)) return;
+    if (editingEvent !== null && !events.some(function(item){return item.id === editingEvent;})) {
+      timelineStatus.textContent = L("这条记录已移除。可以把当前内容加入为一条新记录。","This entry was removed. You can add the current text as a new entry.");
+      editingEvent = null;
+      eventFormMode();
+      return;
+    }
+    if(editingEvent === null) events.push(entry);
+    else events = events.map(function(item){return item.id===entry.id?entry:item;});
+    clearEventForm();
+    timelineFeedback(L("已保存本条记录","Entry ready"));
+    renderTimeline();
+  });
+  timelineCancel.addEventListener("click", clearEventForm);
+  timelineUndo.addEventListener("click", function(){
+    if (!removedEvent) return;
+    events.push(removedEvent);
+    removedEvent = null;
+    timelineFeedback(L("已恢复记录","Entry restored"));
+    renderTimeline();
+  });
+  $("#rights-event-copy").addEventListener("click", function(){
+    var rows=timelineForTopic(), target=$("#rights-log-text");
+    if(!rows.length) return;
+    $("#rights-log-export").hidden=false;
+    target.value=formatTimeline(rows);
+    copyRightsText(target,timelineStatus,L("时间线已复制","Timeline copied"));
+  });
+  $("#rights-add-timeline").addEventListener("click", function(){
+    var rows=timelineForTopic();
+    if(!rows.length) return;
+    var existing=rightExperience.value.trimEnd();
+    var notes=formatTimeline(rows);
+    var candidate=existing+(existing?"\n\n":"")+notes;
+    if(candidate.length>rightExperience.maxLength){
+      rightStatus.textContent=L("加上时间线会超过经历长度。可先复制时间线，再选需要的几条。","That timeline would exceed the account limit. Copy it and choose the entries to include.");
+      return;
+    }
+    rightExperience.value=candidate;
+    rightExperience.dispatchEvent(new Event("input"));
+    rightStatus.textContent=L("已把本处境时间线加入经历","Timeline entries added to your account");
+    rightExperience.focus();
   });
 
   function renderRights() {
     var topic = rightTopicSelect.value, region = rightRegionSelect.value, info = rightTopics[topic];
+    Object.keys(sceneButtons).forEach(function(key){
+      sceneButtons[key].setAttribute("aria-pressed", String(rightScenePicked && key===topic));
+    });
+    $("#rights-next-title").textContent = rightScenePicked ? rightsText(rightScenes[topic].title)
+      : L("先从最接近的处境开始", "Start with the closest situation");
     $("#rights-first").textContent = info.first;
     $("#rights-fields").textContent = info.fields;
+    $("#rights-region-tip").textContent = rightsText(rightRegionNotes[region]);
     var fields = info.fields.split(L("｜", " | ")).concat([
       L("来源（亲历、他人转述或材料名称）", "Source (firsthand, reported by someone else, or document title)"),
       L("待核实的问题", "Open questions")
@@ -812,9 +1775,15 @@ html:lang(en) .brand-sub{margin-left:6px}
     $("#rights-timeline-text").value = info.name + L(" · 事件记录", " · Incident log") + "\n\n"
       + fields.map(function(field){return field + L("：", ": ");}).join("\n");
     $("#rights-timeline-status").textContent = "";
-    renderSources($("#rights-sources"), region, topic);
-    $("#rights-reference").hidden = region === "global";
+    var list=$("#rights-sources"), missing=renderSources(list,region,topic)===0;
+    if(missing) renderSources(list,"global",topic);
+    var fallback=$("#rights-source-fallback");
+    fallback.hidden=!missing;
+    fallback.textContent=L("这个工作地的该议题资料正在补充。以下是国际资料，可从 ILO NATLEX 按工作地查询。","Local references for this topic are still being added. Use the international sources below and look up your work location in ILO NATLEX.");
+    $("#rights-reference").hidden = region === "global" || missing;
     renderSources($("#rights-international"), "global", topic);
+    refreshDraftContext();
+    renderTimeline();
   }
 
   function clearGeneratedDraft() {
@@ -844,11 +1813,12 @@ html:lang(en) .brand-sub{margin-left:6px}
   function buildRightDraft(topic, experience, questions) {
     var info = rightTopics[topic];
     return [
-      L("您好，我想咨询" + info.name + "相关的求助流程。", "Hello, I’m looking for help with a " + info.name.toLowerCase() + " concern."),
+      L("您好，我想请教" + info.name + "的相关流程。", "Hello, I’d like advice about " + info.name.toLowerCase() + "."),
+      draftContextLines().join("\n"),
       L("情况简述：", "Brief summary: ") + (experience || L("[在此补充]", "[add details here]")),
       questions || info.ask,
       L("谢谢。", "Thank you.")
-    ].join("\n\n");
+    ].filter(Boolean).join("\n\n");
   }
 
   function resetRightDraft() {
@@ -857,7 +1827,7 @@ html:lang(en) .brand-sub{margin-left:6px}
     clearGeneratedDraft();
     var topic = rightTopicSelect.value;
     rightExperience.value = rightExperiences[topic] || "";
-    $("#rights-draft-topic").textContent = rightTopics[topic].name;
+    refreshDraftContext();
     refreshRightExperience();
     var previous = rightDrafts[topic];
     if(previous){
@@ -881,8 +1851,17 @@ html:lang(en) .brand-sub{margin-left:6px}
     rightDraft.focus();
   });
 
-  rightTopicSelect.addEventListener("change", function(){renderRights(); renderPractice(); resetRightDraft();});
-  rightRegionSelect.addEventListener("change", renderRights);
+  rightTopicSelect.addEventListener("change", function(){
+    rightScenePicked = true;
+    renderRights();
+    renderPractice();
+    resetRightDraft();
+  });
+  rightRegionSelect.addEventListener("change", function(){
+    draftRequest += 1;
+    rightSpark.disabled = nativeDraftPending;
+    renderRights();
+  });
   function refreshRightsSpark(){
     if(device){
       rightSpark.textContent = device.ready()
@@ -937,16 +1916,26 @@ html:lang(en) .brand-sub{margin-left:6px}
     rightSpark.disabled = true;
     rightStatus.textContent = L("Spark 正在起草…", "Spark is drafting…");
     if(device){
+      var account = draftContextLines().concat(experience).filter(Boolean).join("\n");
       nativeDraftPending = true;
       window.finishRightsReply = function(text){
         delete window.finishRightsReply;
         nativeDraftPending = false;
         rightSpark.disabled = false;
         if(!currentRightRequest(request, experience)) return;
-        if(text) showGeneratedDraft(text, L("端侧 Spark-X2.6-4B", "On-device Spark-X2.6-4B"));
+        var draft = text;
+        if(account && text){
+          var questions = text.match(/[^。！？.!?\n]*[？?]/g);
+          draft = questions && buildRightDraft(topic, experience, questions.slice(0, 2).map(function(question){
+            return question.trim();
+          }).join(" "));
+        }
+        if (draft) showGeneratedDraft(draft, account
+          ? L("经历原文 + 端侧 Spark 求助问题", "Original account + on-device Spark questions")
+          : L("端侧 Spark-X2.6-4B", "On-device Spark-X2.6-4B"));
         else fallbackRightDraft(topic, experience);
       };
-      device.generateRights(topic, experience);
+      device.generateRights(topic, account);
       return;
     }
     var payload = {mode: "rights", topic: topic, lang: L("zh","en")};
@@ -1010,6 +1999,7 @@ html:lang(en) .brand-sub{margin-left:6px}
       showView("rights");
       if (button.dataset.rightsTopic) {
         rightTopicSelect.value = button.dataset.rightsTopic;
+        rightScenePicked = true;
         renderRights();
         renderPractice();
         resetRightDraft();

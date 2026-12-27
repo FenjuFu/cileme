@@ -69,3 +69,22 @@ test('rights drafts accept only topic, language and a fixed output format', asyn
   assert.match(request.messages[0].content, /Output only the questions/);
   assert.match(request.messages[1].content, /^Work injury/);
 });
+
+test('new guided topics request general procedural questions without private fields', async t => {
+  process.env.ASTRON_MAAS_API_KEY = 'test';
+  const upstream = t.mock.method(globalThis, 'fetch', async () =>
+    Response.json({choices: [{message: {content: 'Draft questions'}, finish_reason: 'stop'}]}));
+  async function send(topic, fields = {}) {
+    const res = {setHeader(){}, status(code){this.code = code; return this}, json(data){this.data = data}};
+    await handler({method:'POST',headers:{
+      origin:'https://example.org',host:'example.org','content-type':'application/json','x-real-ip':'guided-test',
+    },body:{mode:'rights',topic,lang:'en',format:'questions',...fields}},res);
+    return res;
+  }
+  assert.equal((await send('exit',{timeline:['private incident']})).code,400);
+  assert.equal(upstream.mock.callCount(),0);
+  assert.equal((await send('exit')).code,200);
+  assert.match(JSON.parse(upstream.mock.calls.at(-1).arguments[1].body).messages[1].content,/resignation/i);
+  assert.equal((await send('unsafe')).code,200);
+  assert.match(JSON.parse(upstream.mock.calls.at(-1).arguments[1].body).messages[1].content,/hazardous/i);
+});
