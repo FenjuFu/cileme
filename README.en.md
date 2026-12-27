@@ -25,6 +25,16 @@ English uses USD, Chinese uses CNY. These are separate examples and calculations
 
 On the web, choosing a tone or tapping **Try again** sends your message, tone and language to the server for generation via iFLYTEK MaaS (Spark-X2.6-4B). Remove confidential details first. For offline drafts, check **Use offline drafts only** or open a downloaded copy of `index.html` directly. Pay and savings stay in the page.
 
+## Workplace rights
+
+[Open the workplace rights guide](https://cileme.awesome-astron-workflow.dev/?lang=en#rights) · [Download the public catalogue (JSON)](https://cileme.awesome-astron-workflow.dev/workplace-rights.json)
+
+Browse official guidance and help for workplace bullying, sexual harassment, work injuries and occupational diseases. The first release covers 11 countries, alongside international and EU resources. For other countries, search ILO NATLEX by country and topic.
+
+Practise a response, copy a private incident log template, or use an offline help request. The log draws on the [chronology skill](https://github.com/anthropics/claude-for-legal/blob/main/litigation-legal/skills/chronology/SKILL.md) to record each event, its source and open questions. Drafting with Spark-X2.6-4B sends only the topic ID and language. Add details in your own copy and verify procedures and deadlines with the local authority.
+
+The catalogue is MIT-licensed and links to each publisher’s original material. To contribute, edit `rights-catalogue` and the region list in [index.html](index.html). Include the jurisdiction, topics, publisher, titles in both languages, official URL and resource type, then verify the link and scope before opening a PR.
+
 ## Run Spark on Android
 
 Install the [ARM64 APK](https://github.com/FenjuFu/cileme/releases/download/v0.2.0/cileme-0.2.0-arm64.apk) on Android 10 or later. The app has no internet permission. Offline drafts work immediately.

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>辞了么 · 打工人续命 App</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="辞了么 · 打工人续命 App：存活签到、上班模拟器、离职资产计算器、职场嘴替。">
+<meta name="description" content="辞了么 · 打工人续命 App：存活签到、上班模拟器、离职资产计算器、Spark 职场嘴替与权益指南。">
 <meta name="theme-color" content="#C9282F">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🫠</text></svg>">
 <style>
@@ -176,7 +176,6 @@ textarea:focus{border-color:var(--stamp)}
 .reset:hover{color:var(--ink)}
 
 nav{position:fixed;bottom:0;left:0;right:0;max-width:460px;margin:0 auto;background:var(--card);border-top:1px solid var(--line-strong);display:flex;padding:8px 6px calc(8px + env(safe-area-inset-bottom))}
-@media(min-width:520px){.app nav{position:absolute;bottom:0}}
 .tab{flex:1;background:none;border:none;color:var(--muted);cursor:pointer;padding:8px 2px;border-radius:12px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;letter-spacing:.5px}
 .tab .ic{font-size:20px;line-height:1}
 .tab.on{color:var(--stamp)}
@@ -192,6 +191,35 @@ html:lang(en) .stat .v{white-space:nowrap}
 html:lang(en) .stat,.receipt .rh{gap:6px}
 html:lang(en) .brand-sub{margin-left:6px}
 @media(max-width:365px){.brand-sub{display:none}}
+
+.rights-entry{margin:2px 0 16px}
+.rights-entry button,.rights-actions button,.rights .opt{width:auto;min-height:42px;white-space:normal}
+.rights-entry button,.rights-actions button{background:var(--card);color:var(--ink);border:1px solid var(--line-strong);border-radius:10px;padding:8px 12px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.rights-entry button:hover,.rights-actions button:hover{border-color:var(--stamp)}
+.rights-entry button:focus-visible,.rights :focus-visible{outline:2px solid var(--stamp);outline-offset:3px}
+.rights .card{margin-bottom:14px}
+.rights h3{margin:0 0 8px;font-size:17px;line-height:1.35}
+.rights p{margin:0 0 10px;font-size:14px}
+.rights .lede{margin-bottom:16px}
+.rights .rights-alert{border-left:3px solid var(--stamp);padding-left:10px;font-size:13px;margin-bottom:16px}
+.rights-fields{display:grid;gap:10px;margin-bottom:14px}
+.rights label{display:grid;gap:4px;font-weight:700;font-size:13px}
+.rights select,.rights textarea{width:100%;padding:10px;border:1px solid var(--line-strong);border-radius:9px;background:var(--card-2);color:var(--ink);font:inherit}
+.rights textarea{height:12em;resize:vertical;font-size:14px;line-height:1.5}
+.rights-list{list-style:none;padding:0;margin:0 0 10px}
+.rights-list li{padding:9px 0;border-top:1px solid var(--line)}
+.rights-list a,.rights-footer a{color:var(--ink);text-underline-offset:3px;overflow-wrap:anywhere}
+.rights-list a{display:block;font-weight:700;line-height:1.4}
+.rights-list small,.rights-footer,.rights #rights-status{font-size:12px}
+.rights-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.rights-actions button:disabled{opacity:.65;cursor:wait}
+.rights [hidden]{display:none}
+#rights-practice .opt{font-size:13px}
+#rights-timeline[open]>summary{margin-bottom:8px}
+#rights-timeline-status:not(:empty){margin-top:8px}
+.rights-footer a{display:inline-block;margin-right:10px}
+.rights-footer a[hidden]{display:none}
+#rights-feedback:not(:empty){margin:10px 0 0;border-left:2px solid var(--moyu);padding-left:8px}
 </style>
 </head>
 <body>
@@ -212,6 +240,7 @@ html:lang(en) .brand-sub{margin-left:6px}
     <section class="view on" data-view="live">
       <h2 class="title"><span class="no">01</span> 今日存活签到</h2>
       <p class="lede">不打卡上班，只打卡「今天还活着，还没辞职」。</p>
+      <div class="rights-entry"><button type="button" data-open-rights="guide" data-rights-en="Dealing with bullying, harassment or a health issue? Find help">遇到霸凌、骚扰或伤病？查职场权益</button></div>
       <div class="card streak">
         <div class="big" id="days">0<small> 天没跑路</small></div>
         <div class="cap" id="streakcap">连续苟住的第一天，恭喜。</div>
@@ -238,6 +267,7 @@ html:lang(en) .brand-sub{margin-left:6px}
     <section class="view" data-view="story">
       <h2 class="title"><span class="no">02</span> 上班模拟器</h2>
       <p class="lede">每天一个荒诞职场事件，你的选择决定结局。班味爆表会出事，钝感力满级能封神。</p>
+      <div class="rights-entry"><button type="button" data-open-rights="practice" data-rights-en="Practise responding to a workplace incident">练习应对真实职场问题</button></div>
       <div class="hud">
         <div class="h"><div class="k">班味 🫠</div><div class="v red" id="hBan">30</div></div>
         <div class="h"><div class="k">钝感力 🧱</div><div class="v grn" id="hDun">30</div></div>
@@ -255,6 +285,7 @@ html:lang(en) .brand-sub{margin-left:6px}
     <section class="view" data-view="calc">
       <h2 class="title"><span class="no">03</span> 离职资产计算器</h2>
       <p class="lede">你的青春到底值多少钱？裸辞后能当几天咸鱼？</p>
+      <div class="rights-entry"><button type="button" data-open-rights="guide" data-rights-topic="injury" data-rights-en="Injured at work or thinking of leaving? Check local reporting options">因工受伤或考虑离职？先查当地申报渠道</button></div>
       <div class="card">
         <div class="field"><label>税后月薪（元）</label><div class="inp"><span class="u">¥</span><input type="number" id="salary" placeholder="12000" inputmode="numeric"></div></div>
         <div class="field"><label>在司工龄（年）</label><div class="inp"><input type="number" id="years" placeholder="3" step="0.5" inputmode="decimal"><span class="u">年</span></div></div>
@@ -281,6 +312,7 @@ html:lang(en) .brand-sub{margin-left:6px}
     <section class="view" data-view="mouth">
       <h2 class="title"><span class="no">04</span> AI 职场嘴替</h2>
       <p class="lede">把老板/HR 的奇葩语录丢进来，替你把话说完。</p>
+      <div class="rights-entry"><button type="button" data-open-rights="draft" data-rights-en="Need formal help? Draft a request">需要正式求助？起草一份询问</button></div>
       <div class="card">
         <textarea id="boss" maxlength="500" placeholder="例：把公司当成家 / 这是个锻炼你的好机会 / 年轻人要能吃苦 / 咱们先上线，需求后面再补……"></textarea>
         <div class="note" id="privacy">本地语料模式 · 文字留在本机</div>
@@ -304,18 +336,125 @@ html:lang(en) .brand-sub{margin-left:6px}
 
     </section>
 
+
+    <section class="view rights" data-view="rights">
+      <h2 class="title" id="rights-title" tabindex="-1" data-rights-en="Workplace rights">职场权益指南</h2>
+      <p class="lede" data-rights-en="Find official resources for your work location and prepare what to ask.">按工作地查官方资料，整理要问的问题。</p>
+      <p class="rights-alert" data-rights-en="If you face immediate danger or a serious injury, get to safety and contact local emergency services.">如有即时危险或严重伤害，请先到安全地点并联系当地紧急服务。</p>
+      <div class="card">
+        <div class="rights-fields">
+          <label for="rights-topic"><span data-rights-en="What happened?">遇到了什么？</span><select id="rights-topic"></select></label>
+          <label for="rights-region"><span data-rights-en="Where do you work?">工作地或资料范围</span><select id="rights-region"></select></label>
+        </div>
+        <h3 data-rights-en="What you can prepare">先准备什么</h3>
+        <p id="rights-first"></p>
+        <p id="rights-fields"></p>
+        <details id="rights-timeline">
+          <summary data-rights-en="Private incident log template">个人事件记录模板</summary>
+          <p data-rights-en="Copy this blank template and fill it in on your own device. Use one entry per event.">复制空白模板，在自己的设备上填写，每件事单独记一条。</p>
+          <textarea id="rights-timeline-text" readonly autocomplete="off" aria-label="事件记录模板"></textarea>
+          <div class="rights-actions">
+            <button type="button" id="rights-timeline-copy" data-rights-en="Copy log template">复制记录模板</button>
+          </div>
+          <p id="rights-timeline-status" role="status"></p>
+        </details>
+      </div>
+      <div class="card">
+        <h3 id="rights-sources-title" data-rights-en="Official resources">官方资源</h3>
+        <p data-rights-en="Check eligibility, deadlines and the correct office at the source. For a location outside this list, use the ILO NATLEX directory under International organisations.">请向当地机构确认适用范围、受理时限和办理地点。列表之外的工作地可通过「国际组织」下的 ILO NATLEX 查询。</p>
+        <ul class="rights-list" id="rights-sources" aria-labelledby="rights-sources-title"></ul>
+        <details id="rights-reference">
+          <summary data-rights-en="International resources for this topic">查看该议题的国际资料</summary>
+          <ul class="rights-list" id="rights-international"></ul>
+        </details>
+      </div>
+      <div class="card" id="rights-practice">
+        <h3 tabindex="-1" data-rights-en="Practise the next step">练习下一步怎么做</h3>
+        <p id="rights-scenario"></p>
+        <div class="opts" id="rights-choices" role="group" aria-labelledby="rights-scenario">
+          <button type="button" class="opt"></button>
+          <button type="button" class="opt"></button>
+        </div>
+        <p id="rights-feedback" role="status"></p>
+      </div>
+      <div class="card" id="rights-drafting">
+        <h3 data-rights-en="Draft a request for help">起草一份求助询问</h3>
+        <p id="rights-draft-note" data-rights-en="Spark-X2.6-4B sends your selected topic and language to iFLYTEK MaaS. Keep incident details in your own copy and check it before sending.">点击 Spark-X2.6-4B 起草会把所选议题和语言发送给讯飞 MaaS。请把具体经历留在自己的副本里，发出前自行核对。</p>
+        <textarea id="rights-draft" readonly autocomplete="off" aria-label="求助草稿" aria-describedby="rights-draft-note"></textarea>
+        <div class="rights-actions">
+          <button type="button" id="rights-spark" hidden data-rights-en="Draft with Spark-X2.6-4B">用 Spark-X2.6-4B 起草</button>
+          <button type="button" id="rights-copy" data-rights-en="Copy draft">复制草稿</button>
+        </div>
+        <p id="rights-status" role="status"></p>
+      </div>
+      <p class="rights-footer"><a id="rights-json" href="workplace-rights.json" download hidden data-rights-en="Download the public catalogue (JSON)">下载公开资料索引（JSON）</a> <a href="https://github.com/FenjuFu/cileme#职场权益指南" target="_blank" rel="noopener noreferrer" data-rights-en="Open-source catalogue & how to contribute">开源资料目录与补录方式</a></p>
+    </section>
+
     <p class="foot">辞了么 · 今天，你还没辞职吗？</p>
   </main>
 
-  <nav id="nav">
-    <button class="tab on" data-go="live"><span class="ic">🩹</span>存活</button>
+  <nav id="nav" aria-label="主导航">
+    <button class="tab on" data-go="live" aria-current="page"><span class="ic">🩹</span>存活</button>
     <button class="tab" data-go="story"><span class="ic">🎭</span>剧情</button>
     <button class="tab" data-go="calc"><span class="ic">🧾</span>算账</button>
     <button class="tab" data-go="mouth"><span class="ic">💬</span>嘴替</button>
+    <button class="tab" data-go="rights"><span class="ic" aria-hidden="true">⚖️</span><span data-rights-en="Rights">权益</span></button>
   </nav>
 </div>
 <canvas id="poster" class="hidden-canvas" width="1080" height="1440"></canvas>
 
+<script type="application/json" id="rights-catalogue">
+{
+  "license": "MIT",
+  "reviewedOn": "2026-12-27",
+  "sources": [
+    {"region": "cn", "topics": ["bullying", "harassment"], "publisher": "司法部 · Ministry of Justice", "title": {"zh": "中国法律服务网", "en": "Public legal services"}, "url": "https://www.12348.gov.cn/", "type": "help"},
+    {"region": "cn", "topics": ["harassment"], "publisher": "最高人民法院 · Supreme People’s Court", "title": {"zh": "民法典第 1010 条相关案例", "en": "Civil Code Article 1010 case summary"}, "url": "https://www.court.gov.cn/zixun/xiangqing/466041.html", "type": "guide"},
+    {"region": "cn", "topics": ["injury", "disease"], "publisher": "国务院 · State Council", "title": {"zh": "工伤保险条例", "en": "Work Injury Insurance Regulations"}, "url": "https://xzfg.moj.gov.cn/front/law/detail?LawID=610", "type": "standard"},
+    {"region": "cn", "topics": ["injury"], "publisher": "湖南省人社厅 · Hunan human resources department", "title": {"zh": "工伤认定的工作时间、场所与原因", "en": "How work context is assessed for injury recognition"}, "url": "https://rst.hunan.gov.cn/rst/xxgk/zcfg/qta/202601/t20260116_33894559.html", "type": "guide"},
+    {"region": "cn", "topics": ["injury", "disease"], "publisher": "人社部 · Ministry of Human Resources and Social Security", "title": {"zh": "工伤保险条例执行意见（三）", "en": "Implementation guidance on work injury insurance (III)"}, "url": "https://www.baiyinqu.gov.cn/XZJDBMDW/bmdw/byqfzhggj/byqrlzyhshbzj/fdzdgknr/sbxx/art/2026/art_dd4d9e9f62f749c4a06621cf1082b6f4.html", "type": "standard"},
+    {"region": "cn", "topics": ["disease"], "publisher": "国家卫生健康委 · National Health Commission", "title": {"zh": "职业病诊断与鉴定管理办法", "en": "Occupational disease diagnosis and appraisal rules"}, "url": "https://www.nhc.gov.cn/wjw/c100221/202201/da5f8725b5294d888692d893c32ec853/files/2e8718533d4740f58b69d0d5c4843881.pdf", "type": "standard"},
+    {"region": "cn", "topics": ["disease"], "publisher": "国家卫生健康委等 · National Health Commission and others", "title": {"zh": "职业病分类和目录（2025 年 8 月施行）", "en": "Classification and list of occupational diseases (effective 2025)"}, "url": "https://www.nhc.gov.cn/wjw/c100197/202503/679c4006bb5f4e498085dc660cbeb2b7/files/1743415150108_17651.pdf#page=26", "type": "standard"},
+    {"region": "us", "topics": ["bullying"], "publisher": "EEOC", "title": {"zh": "联邦反歧视法下的职场骚扰", "en": "Harassment under federal anti-discrimination law"}, "url": "https://www.eeoc.gov/small-business-fact-sheet-harassment-workplace", "type": "guide"},
+    {"region": "us", "topics": ["harassment"], "publisher": "EEOC", "title": {"zh": "性骚扰与歧视投诉", "en": "Sexual harassment and filing a discrimination charge"}, "url": "https://www.eeoc.gov/sexual-harassment", "type": "help"},
+    {"region": "us", "topics": ["injury"], "publisher": "OSHA", "title": {"zh": "工作场所安全申诉", "en": "File a workplace safety complaint"}, "url": "https://www.osha.gov/workers/file-complaint", "type": "help"},
+    {"region": "us", "topics": ["injury", "disease"], "publisher": "U.S. Department of Labor", "title": {"zh": "各州工伤赔偿机构目录", "en": "State workers’ compensation offices"}, "url": "https://www.dol.gov/agencies/owcp/wc", "type": "help"},
+    {"region": "gb", "topics": ["bullying"], "publisher": "Acas", "title": {"zh": "职场霸凌指南", "en": "Bullying at work"}, "url": "https://www.acas.org.uk/bullying-at-work", "type": "guide"},
+    {"region": "gb", "topics": ["harassment"], "publisher": "Acas", "title": {"zh": "遭遇职场性骚扰后的求助选择", "en": "Support after sexual harassment at work"}, "url": "https://www.acas.org.uk/sexual-harassment/if-youve-been-sexually-harassed-at-work", "type": "help"},
+    {"region": "gb", "topics": ["injury", "disease"], "publisher": "HSE", "title": {"zh": "RIDDOR 事故及疾病报告说明", "en": "RIDDOR incident and disease reporting"}, "url": "https://www.hse.gov.uk/RIDDOR/key-definitions.htm", "type": "guide"},
+    {"region": "ca", "topics": ["bullying"], "publisher": "CCOHS", "title": {"zh": "霸凌与省级指引", "en": "Bullying and links to provincial guidance"}, "url": "https://www.ccohs.ca/oshanswers/psychosocial/bullying.html", "type": "guide"},
+    {"region": "ca", "topics": ["bullying", "harassment"], "publisher": "Government of Canada", "title": {"zh": "联邦管辖工作场所的骚扰与暴力", "en": "Harassment and violence in federally regulated workplaces"}, "url": "https://www.canada.ca/en/employment-social-development/programs/workplace-health-safety/harassment-violence-complaint/not-resolved.html", "type": "help"},
+    {"region": "ca", "topics": ["injury", "disease"], "publisher": "CCOHS", "title": {"zh": "省和地区工伤赔偿机构目录", "en": "Provincial and territorial compensation boards"}, "url": "https://www.ccohs.ca/oshanswers/information/wcb_canada.html", "type": "help"},
+    {"region": "au", "topics": ["bullying"], "publisher": "Fair Work Commission", "title": {"zh": "向公平工作委员会申请制止职场霸凌", "en": "Apply to stop workplace bullying"}, "url": "https://www.fwc.gov.au/workplace-disputes/bullying/what-do-if-youre-bullied-work/how-we-help-stop-workplace-bullying", "type": "help"},
+    {"region": "au", "topics": ["harassment"], "publisher": "Fair Work Commission", "title": {"zh": "职场性骚扰投诉渠道", "en": "Workplace sexual harassment complaint options"}, "url": "https://www.fwc.gov.au/workplace-sexual-harassment-what-are-my-complaint-options", "type": "help"},
+    {"region": "au", "topics": ["injury", "disease"], "publisher": "Safe Work Australia", "title": {"zh": "州与领地工伤赔偿制度", "en": "State and territory workers’ compensation schemes"}, "url": "https://www.safeworkaustralia.gov.au/workers-compensation", "type": "help"},
+    {"region": "jp", "topics": ["bullying", "harassment"], "publisher": "厚生労働省 · MHLW", "title": {"zh": "职场权力骚扰与性骚扰指引", "en": "Workplace power and sexual harassment guidance"}, "url": "https://www.check-roudou.mhlw.go.jp/study/roudousya_harassment.html", "type": "guide"},
+    {"region": "jp", "topics": ["injury", "disease"], "publisher": "厚生労働省 · MHLW", "title": {"zh": "劳动条件、职业健康与劳灾保险", "en": "Working conditions, occupational health and accident insurance"}, "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/roudouseisaku/chushoukigyou/joken_kankyou_rule.html", "type": "guide"},
+    {"region": "sg", "topics": ["bullying", "harassment"], "publisher": "TAFEP", "title": {"zh": "职场骚扰求助与申报", "en": "Seek help for workplace harassment"}, "url": "https://www.tal.sg/tafep/employment-practices/workplace-harassment/seek-help-on-workplace-harassment", "type": "help"},
+    {"region": "sg", "topics": ["injury"], "publisher": "Ministry of Manpower", "title": {"zh": "雇员工伤赔偿申请流程", "en": "How employees can claim work injury compensation"}, "url": "https://www.mom.gov.sg/workplace-safety-and-health/work-injury-compensation/employees-how-to-claim", "type": "help"},
+    {"region": "sg", "topics": ["injury", "disease"], "publisher": "Ministry of Manpower", "title": {"zh": "工作事故与职业病的报告责任", "en": "Who reports work accidents and occupational diseases"}, "url": "https://www.mom.gov.sg/workplace-safety-and-health/work-accident-reporting/who-should-report", "type": "guide"},
+    {"region": "fr", "topics": ["bullying"], "publisher": "Service Public", "title": {"zh": "职场精神骚扰与维权途径", "en": "Workplace moral harassment and remedies"}, "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F2354", "type": "help"},
+    {"region": "fr", "topics": ["harassment"], "publisher": "Ministère du Travail", "title": {"zh": "工作场所性骚扰与性别歧视行为", "en": "Sexual harassment and sexist conduct at work"}, "url": "https://travail-emploi.gouv.fr/harcelement-sexuel-et-agissements-sexistes-au-travail-prevenir-agir-sanctionner", "type": "guide"},
+    {"region": "fr", "topics": ["injury"], "publisher": "Service Public", "title": {"zh": "私营部门工伤报告", "en": "Reporting a work accident in the private sector"}, "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F171", "type": "help"},
+    {"region": "fr", "topics": ["disease"], "publisher": "Service Public", "title": {"zh": "职业病认定流程", "en": "Recognition of occupational disease"}, "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F176", "type": "help"},
+    {"region": "br", "topics": ["bullying", "harassment"], "publisher": "Ministério do Trabalho e Emprego", "title": {"zh": "劳动监察：职场歧视与骚扰", "en": "Labour inspectorate guidance on discrimination and harassment"}, "url": "https://www.gov.br/trabalho-e-emprego/pt-br/servicos/mte/prevencao-e-combate-a-discriminacao-e-assedio-no-trabalho", "type": "guide"},
+    {"region": "br", "topics": ["injury", "disease"], "publisher": "INSS", "title": {"zh": "工伤与职业病登记（CAT）", "en": "Register a work accident or occupational disease (CAT)"}, "url": "https://www.gov.br/pt-br/servicos/registrar-comunicacao-de-acidente-de-trabalho-cat", "type": "help"},
+    {"region": "mx", "topics": ["bullying", "harassment"], "publisher": "PROFEDET", "title": {"zh": "职场暴力、骚扰及法律协助", "en": "Workplace violence, harassment and legal assistance"}, "url": "https://www.gob.mx/profedet/articulos/lo-que-debes-saber-en-materia-de-discriminacion-y-violencia-laboral", "type": "help"},
+    {"region": "mx", "topics": ["injury", "disease"], "publisher": "IMSS", "title": {"zh": "工作事故或疾病认定", "en": "Assessment of a work accident or illness"}, "url": "https://www.imss.gob.mx/tramites/imss03008", "type": "help"},
+    {"region": "za", "topics": ["bullying", "harassment"], "publisher": "Government of South Africa", "title": {"zh": "工作场所骚扰防治实务守则", "en": "Code of Good Practice on workplace harassment"}, "url": "https://www.labour.gov.za/DocumentCenter/Code%20of%20Good%20Practice/Employment%20Equity/Code%20of%20Good%20Practice%20on%20the%20Prevention%20and%20Elimination%20of%20Harassment%20in%20the%20Workplace.pdf", "type": "standard"},
+    {"region": "za", "topics": ["injury", "disease"], "publisher": "Department of Employment and Labour", "title": {"zh": "职业伤害与疾病赔偿基金", "en": "Compensation Fund for occupational injuries and diseases"}, "url": "https://www.labour.gov.za/About-Us/Pages/Compensation_Fund.aspx", "type": "help"},
+    {"region": "eu", "topics": ["disease"], "publisher": "EU-OSHA", "title": {"zh": "工作相关疾病的预防与认定概览", "en": "Work-related diseases: prevention and recognition"}, "url": "https://osha.europa.eu/en/themes/work-related-diseases", "type": "guide"},
+    {"region": "eu", "topics": ["bullying", "harassment", "injury", "disease"], "publisher": "EU-OSHA", "title": {"zh": "欧盟各国职业安全与健康联络点", "en": "National occupational safety and health focal points"}, "url": "https://osha.europa.eu/en/about-eu-osha/national-focal-points", "type": "directory"},
+    {"region": "global", "topics": ["bullying", "harassment"], "publisher": "ILO", "title": {"zh": "第 190 号《暴力和骚扰公约》", "en": "C190 Violence and Harassment Convention"}, "url": "https://www.ilo.org/resource/other/c190-violence-and-harassment-convention-2019-no-190", "type": "standard"},
+    {"region": "global", "topics": ["bullying", "harassment"], "publisher": "ILO", "title": {"zh": "第 206 号《暴力和骚扰建议书》", "en": "R206 Violence and Harassment Recommendation"}, "url": "https://www.ilo.org/resource/ilc/ilc108/violence-and-harassment-recommendation-2019-no-206", "type": "standard"},
+    {"region": "global", "topics": ["injury"], "publisher": "ILO", "title": {"zh": "第 121 号《工伤津贴公约》", "en": "C121 Employment Injury Benefits Convention"}, "url": "https://www.ilo.org/dyn/normlex/en/f?p=1000%3A12100%3A0%3A%3ANO%3A%3AP12100_ILO_CODE%3AC121", "type": "standard"},
+    {"region": "global", "topics": ["disease"], "publisher": "ILO", "title": {"zh": "第 194 号《职业病目录建议书》", "en": "R194 List of Occupational Diseases Recommendation"}, "url": "https://www.ilo.org/resource/r194-list-occupational-diseases-recommendation-2002", "type": "standard"},
+    {"region": "global", "topics": ["injury", "disease"], "publisher": "WHO", "title": {"zh": "职业健康主题资源", "en": "Occupational health resources"}, "url": "https://www.who.int/health-topics/occupational-health", "type": "guide"},
+    {"region": "global", "topics": ["bullying", "harassment"], "publisher": "ISO", "title": {"zh": "ISO 45003：心理社会风险管理", "en": "ISO 45003: Managing psychosocial risks"}, "url": "https://www.iso.org/standard/64283.html", "type": "standard"},
+    {"region": "global", "topics": ["bullying", "harassment", "injury", "disease"], "publisher": "ILO NATLEX", "title": {"zh": "按国家和议题检索劳动与社会保障法规", "en": "Search labour and social security laws by country and topic"}, "url": "https://natlex.ilo.org/dyn/natlex2/r/natlex/fe/home", "type": "directory"}
+  ]
+}
+</script>
 <script>
 (function(){
   "use strict";
@@ -338,7 +477,7 @@ html:lang(en) .brand-sub{margin-left:6px}
   var currency=L("¥","$");
   if(en){
     document.title="Quit Yet? · Still here. Barely.";
-    document.querySelector('meta[name="description"]').content="Check in, survive a week at work, run the numbers and draft the reply you wish you could send.";
+    document.querySelector('meta[name="description"]').content="Check in, survive a week at work, run the numbers, draft a reply, or find official workplace rights resources.";
     $("#theme").title="Toggle dark mode";
     $("#boss").placeholder="We need it by nine tomorrow. Can you do three more versions tonight?";
     $("#salary").placeholder="4500";
@@ -450,13 +589,241 @@ html:lang(en) .brand-sub{margin-left:6px}
   $("#theme").addEventListener("click",function(){root.setAttribute("data-theme",isDark()?"light":"dark")});
 
   /* ---------- tabs ---------- */
-  $$(".tab").forEach(function(t){
-    t.addEventListener("click",function(){
-      var go=t.getAttribute("data-go");
-      $$(".tab").forEach(function(x){x.classList.toggle("on",x===t)});
-      $$(".view").forEach(function(v){v.classList.toggle("on",v.getAttribute("data-view")===go)});
-      window.scrollTo({top:0,behavior:"smooth"});
+
+  function showView(go) {
+    $$(".tab").forEach(function(tab){
+      var current = tab.dataset.go === go;
+      tab.classList.toggle("on", current);
+      if(current) tab.setAttribute("aria-current", "page");
+      else tab.removeAttribute("aria-current");
     });
+    $$(".view").forEach(function(view){view.classList.toggle("on", view.dataset.view === go);});
+    if (!device) {
+      if(go === "rights" && location.hash !== "#rights") history.replaceState(null, "", "#rights");
+      else if(go !== "rights" && location.hash === "#rights") history.replaceState(null, "", location.pathname + location.search);
+    }
+    window.scrollTo(0, 0);
+  }
+  $$(".tab").forEach(function(tab){
+    tab.addEventListener("click", function(){showView(tab.dataset.go);});
+  });
+
+  /* ================= 职场权益 ================= */
+  var rightTopics = {
+    bullying: {
+      name: L("职场霸凌", "Workplace bullying"),
+      first: L("按时间记下具体言行、发生场景和在场者，区分亲历与转述。可以先向工会或独立咨询渠道了解保密与反报复措施。", "Record what happened, when, where and who was present. Separate what you saw from what others told you. Ask a union or independent adviser about confidentiality and protection from retaliation."),
+      fields: L("日期和场景｜具体言行｜在场者｜已有记录｜已联系渠道", "Dates and setting | Specific conduct | Witnesses | Existing records | People or organisations already contacted"),
+      ask: L("请告知可用的保密咨询或投诉渠道、受理时限、所需材料和防止报复的安排。", "Could you explain the confidential advice or reporting routes, any deadlines, what to prepare and what protections from retaliation may apply?")
+    },
+    harassment: {
+      name: L("职场性骚扰", "Workplace sexual harassment"),
+      first: L("先照顾自身安全，可以请信任的人陪同。若直接联系当事人或直属上司让你感到不安全，可以先查独立、保密的求助渠道。", "Put your safety first and consider asking someone you trust to accompany you. If contacting the person or your manager feels unsafe, look for a confidential, independent route first."),
+      fields: L("日期和场景｜具体言行或消息｜在场者｜已有记录｜希望获得的支持", "Dates and setting | What happened or was sent | Witnesses | Existing records | Support you want"),
+      ask: L("请告知可用的独立求助渠道、提交材料的安全方式、信息会与谁共享，以及相关时限和保护措施。", "Could you tell me where I can get independent help, how to share records securely, who would receive the information and what deadlines or protections may apply?")
+    },
+    injury: {
+      name: L("工伤", "Work injury"),
+      first: L("先确保安全，并按需要就医。记下事发时正在做的工作，保留就医和事故记录，并向所在地机构查清谁负责报告、谁可申请及相应时限。", "Get to safety and seek medical care as needed. Note what work you were doing, keep medical and incident records, and ask the local authority who reports, who can claim and by when."),
+      fields: L("事故日期和地点｜工作任务｜受伤经过｜就医记录和费用｜报告回执", "Date and location | Work task | What happened | Medical records and expenses | Report receipt"),
+      ask: L("请告知事故报告和工伤申请分别由谁办理、所需材料、办理时限及如何取得回执。", "Could you explain who files the incident report and the claim, what records are needed, the deadlines and how I can get confirmation?")
+    },
+    disease: {
+      name: L("职业病", "Occupational disease"),
+      first: L("如有健康疑虑，可就医并说明岗位、接触因素和时间。整理岗位变化、暴露和检查记录，向所在地机构核对诊断、报告与申请各自的流程。", "If you have health concerns, speak with a clinician about your jobs, possible exposures and dates. Gather job, exposure and examination records, then check local assessment, reporting and claim procedures."),
+      fields: L("岗位和工作期间｜可能的接触因素及频次｜症状和检查时间｜可取得的暴露记录", "Jobs and dates | Possible exposures and frequency | Symptoms and examination dates | Available exposure records"),
+      ask: L("请告知职业健康评估或指定诊断机构、需要的岗位和暴露资料，以及后续报告和申请流程。", "Could you point me to the appropriate occupational health assessment, tell me what work and exposure records to prepare, and explain any reporting or claim steps?")
+    }
+  };
+  var rightRegions = {
+    cn:["中国大陆","Mainland China"], us:["美国","United States"], gb:["英国大不列颠","Great Britain"],
+    ca:["加拿大","Canada"], au:["澳大利亚","Australia"], jp:["日本","Japan"], sg:["新加坡","Singapore"],
+    fr:["法国","France"], br:["巴西","Brazil"], mx:["墨西哥","Mexico"], za:["南非","South Africa"],
+    eu:["欧盟机构","European Union"], global:["国际组织","International organisations"]
+  };
+  var rightSources = JSON.parse($("#rights-catalogue").textContent).sources;
+  var rightPractice = {
+    bullying: [
+      L("例：你连续几周在团队会上被公开羞辱。你想先弄清能找谁帮忙。", "Example: You’ve been repeatedly humiliated in team meetings. You want to find out who can help."),
+      L("记下每次事件，找独立渠道咨询", "Log the incidents and seek independent advice"),
+      L("先等下一次再决定", "Wait until it happens again"),
+      L("现在也可以整理已经发生的事，并向独立渠道询问保密措施和时限。", "You can record what has already happened and ask an independent adviser about confidentiality and deadlines now.")
+    ],
+    harassment: [
+      L("例：同事发来你不愿收到的性暗示消息。你担心直接回复会让处境更不安全。", "Example: A colleague sends unwanted sexual messages. Replying directly feels unsafe."),
+      L("先找安全、保密的支持", "Seek confidential support first"),
+      L("先独自约对方谈", "Meet the colleague alone first"),
+      L("你可以先联系可信的人或独立求助渠道，询问安全的材料提交方式。", "You can first contact someone you trust or an independent service and ask how to share records safely.")
+    ],
+    injury: [
+      L("例：你搬运货物时摔伤了，手头的任务还没做完。", "Example: You fall while moving a shipment. The job is still unfinished."),
+      L("先去安全处，按需要就医", "Get to safety and seek care as needed"),
+      L("赶完任务再处理", "Finish the job before dealing with it"),
+      L("先处理伤情。在安全的前提下记录事故，并查清报告和申请的办理方式。", "Take care of the injury first. When it’s safe, record what happened and check the local reporting and claim procedures.")
+    ],
+    disease: [
+      L("例：每次上班接触清洁剂后，你都会出现皮肤不适，休息日有所缓解。", "Example: Your skin flares up after using cleaning products at work and improves on days off."),
+      L("记录接触和症状，向医生说明工作情况", "Log exposure and symptoms and discuss your work with a clinician"),
+      L("自己判断病因，再决定是否咨询", "Decide what caused it before seeking advice"),
+      L("接触记录能帮助医生评估多种可能原因。就医时可带上产品、岗位和时间信息。", "Exposure notes can help a clinician consider possible causes. Bring the product, job and timing details you have.")
+    ]
+  };
+  var rightTopicSelect = $("#rights-topic"), rightRegionSelect = $("#rights-region");
+  var rightDraft = $("#rights-draft"), rightStatus = $("#rights-status"), rightSpark = $("#rights-spark");
+  var draftRequest = 0;
+  Object.keys(rightTopics).forEach(function(key){
+    rightTopicSelect.add(new Option(rightTopics[key].name, key));
+  });
+  Object.keys(rightRegions).forEach(function(key){
+    rightRegionSelect.add(new Option(L(rightRegions[key][0], rightRegions[key][1]), key));
+  });
+  rightRegionSelect.value = "global";
+  if(en){
+    $$("[data-rights-en]").forEach(function(element){element.textContent = element.dataset.rightsEn;});
+    rightDraft.setAttribute("aria-label", "Request draft");
+    $("#rights-timeline-text").setAttribute("aria-label", "Incident log template");
+    $("#nav").setAttribute("aria-label", "Main navigation");
+    $(".rights-footer a:last-child").href = "https://github.com/FenjuFu/cileme/blob/main/README.en.md#workplace-rights";
+  }
+  var rightJson = $("#rights-json");
+  rightJson.hidden = !/^https?:$/.test(location.protocol);
+  if (location.hostname === "fenjufu.github.io") {
+    var catalogueText = $("#rights-catalogue").textContent.trim() + "\n";
+    rightJson.href = URL.createObjectURL(new Blob([catalogueText], {type:"application/json"}));
+    rightJson.download = "workplace-rights.json";
+  }
+  if(!API_BASE){
+    $("#rights-draft-note").textContent = L("复制本地草稿后，在自己的副本里补充具体经历。", "Copy the offline draft and add details in your own copy.");
+  }
+
+  function renderSources(list, region, topic) {
+    var types = {
+      help: L("求助或办理", "Help or filing"), guide: L("官方指南", "Official guidance"),
+      standard: L("法规或标准", "Law or standard"), directory: L("目录", "Directory")
+    };
+    list.replaceChildren();
+    rightSources.filter(function(source){return source.region === region && source.topics.includes(topic);})
+      .forEach(function(source){
+        var item = document.createElement("li"), link = document.createElement("a"), publisher = document.createElement("small");
+        link.href = source.url;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = L(source.title.zh, source.title.en);
+        publisher.textContent = source.publisher + " · " + types[source.type];
+        item.append(link, publisher);
+        list.append(item);
+      });
+  }
+
+  var practiceChoices = $$("#rights-choices button");
+  var practiceFeedback = $("#rights-feedback");
+  function renderPractice() {
+    var practice = rightPractice[rightTopicSelect.value];
+    $("#rights-scenario").textContent = practice[0];
+    practiceChoices.forEach(function(choice, index){choice.textContent = practice[index + 1];});
+    practiceFeedback.textContent = "";
+  }
+  practiceChoices.forEach(function(choice, index){
+    choice.addEventListener("click", function(){
+      var intro = index === 0 ? L("可以从这一步开始。", "That is a reasonable first step. ") : L("还有一个选择。", "Consider another option. ");
+      practiceFeedback.textContent = intro + rightPractice[rightTopicSelect.value][3];
+    });
+  });
+
+  function renderRights() {
+    var topic = rightTopicSelect.value, region = rightRegionSelect.value, info = rightTopics[topic];
+    $("#rights-first").textContent = info.first;
+    $("#rights-fields").textContent = info.fields;
+    var fields = info.fields.split(L("｜", " | ")).concat([
+      L("来源（亲历、他人转述或材料名称）", "Source (firsthand, reported by someone else, or document title)"),
+      L("待核实的问题", "Open questions")
+    ]);
+    $("#rights-timeline-text").value = info.name + L(" · 事件记录", " · Incident log") + "\n\n"
+      + fields.map(function(field){return field + L("：", ": ");}).join("\n");
+    $("#rights-timeline-status").textContent = "";
+    renderSources($("#rights-sources"), region, topic);
+    $("#rights-reference").hidden = region === "global";
+    renderSources($("#rights-international"), "global", topic);
+  }
+
+  function resetRightDraft() {
+    draftRequest += 1;
+    rightSpark.disabled = false;
+    var info = rightTopics[rightTopicSelect.value];
+    rightDraft.value = L("您好，我想咨询" + info.name + "相关的求助流程。\n\n", "Hello, I’m looking for help with a " + info.name.toLowerCase() + " concern.\n\n")
+      + info.ask + L("\n\n情况简述：[事后自行补充]\n谢谢。", "\n\nBrief summary: [add privately]\nThank you.");
+    rightStatus.textContent = L("本地草稿", "Offline draft");
+  }
+
+  rightTopicSelect.addEventListener("change", function(){renderRights(); renderPractice(); resetRightDraft();});
+  rightRegionSelect.addEventListener("change", renderRights);
+  rightSpark.hidden = !API_BASE;
+  rightSpark.addEventListener("click", async function(){
+    var request = ++draftRequest;
+    rightSpark.disabled = true;
+    rightStatus.textContent = L("Spark 正在起草…", "Spark is drafting…");
+    try {
+      var response = await fetch(API_BASE + "/api/mouthpiece", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({mode: "rights", topic: rightTopicSelect.value, lang: L("zh","en")})
+      });
+      if (!response.ok) throw new Error("draft");
+      var result = await response.json();
+      if (result.source !== "ai" || result.mode !== "rights" || typeof result.text !== "string" || !result.text.trim()) throw new Error("draft");
+      if (request !== draftRequest) return;
+      rightDraft.value = result.text;
+      rightStatus.textContent = result.label;
+    } catch (error) {
+      if (request === draftRequest) rightStatus.textContent = L("Spark 暂时不可用，仍可复制当前草稿。", "Spark is unavailable. You can still copy the current draft.");
+    } finally {
+      if (request === draftRequest) rightSpark.disabled = false;
+    }
+  });
+  async function copyRightsText(field, status, copied) {
+    if(device){device.copy(field.value);}
+    else {
+      try { await navigator.clipboard.writeText(field.value); }
+      catch (error) {
+        field.focus();
+        field.select();
+        status.textContent = L("已选中文本，可手动复制。", "Text selected. You can copy it manually.");
+        return;
+      }
+    }
+    status.textContent = copied;
+  }
+  $("#rights-copy").addEventListener("click", function(){
+    copyRightsText(rightDraft, rightStatus, L("草稿已复制", "Draft copied"));
+  });
+  $("#rights-timeline-copy").addEventListener("click", function(){
+    copyRightsText($("#rights-timeline-text"), $("#rights-timeline-status"), L("模板已复制", "Template copied"));
+  });
+  renderRights();
+  renderPractice();
+  resetRightDraft();
+
+  $$("[data-open-rights]").forEach(function(button){
+    button.addEventListener("click", function(){
+      showView("rights");
+      if (button.dataset.rightsTopic) {
+        rightTopicSelect.value = button.dataset.rightsTopic;
+        renderRights();
+        renderPractice();
+        resetRightDraft();
+      }
+      var target = {
+        practice: $("#rights-practice h3"),
+        draft: rightDraft,
+        guide: $("#rights-title")
+      }[button.dataset.openRights];
+      target.focus({preventScroll:true});
+      if (button.dataset.openRights !== "guide") target.closest(".card").scrollIntoView({block:"start"});
+    });
+  });
+  if(location.hash === "#rights") showView("rights");
+  window.addEventListener("hashchange", function(){
+    if(location.hash === "#rights") showView("rights");
   });
 
   /* ================= 存活签到 ================= */

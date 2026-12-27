@@ -27,3 +27,39 @@ test('rejects invalid requests before upstream and limits requests', async t => 
   assert.equal((await send({mode:'letter'})).code,429);
   assert.equal(fetch.mock.callCount(),6);
 });
+
+test('rights drafts accept topic IDs and language only', async t => {
+  process.env.ASTRON_MAAS_API_KEY = 'test';
+  const upstream = t.mock.method(globalThis, 'fetch', async () =>
+    Response.json({choices: [{message: {content: 'Draft text'}, finish_reason: 'stop'}]}));
+  async function send(body) {
+    const res = {setHeader(){}, status(code){this.code = code; return this}, json(data){this.data = data}};
+    await handler({method: 'POST', headers: {
+      origin: 'https://example.org', host: 'example.org', 'content-type': 'application/json', 'x-real-ip': 'rights-test'
+    }, body}, res);
+    return res;
+  }
+  for (const body of [
+    {topic: 'toString', lang: 'en'},
+    {topic: 'injury', lang: 'en', quote: 'personal information'},
+    {topic: 'disease', lang: 'es'},
+    {topic: 'harassment'}
+  ]) {
+    assert.equal((await send({mode: 'rights', ...body})).code, 400);
+  }
+  assert.equal(upstream.mock.callCount(), 0);
+  for (const [topic, lang, expected] of [
+    ['bullying', 'en', 'Workplace bullying'],
+    ['harassment', 'zh', '职场性骚扰'],
+    ['injury', 'en', 'Work injury'],
+    ['disease', 'zh', '职业病']
+  ]) {
+    const result = await send({mode: 'rights', topic, lang});
+    assert.equal(result.code, 200);
+    assert.equal(result.data.mode, 'rights');
+    assert.equal(result.data.source, 'ai');
+    const request = JSON.parse(upstream.mock.calls.at(-1).arguments[1].body);
+    assert.ok(request.messages[1].content.startsWith(expected));
+    assert.equal(request.messages[0].content.startsWith('Write a short'), lang === 'en');
+  }
+});
