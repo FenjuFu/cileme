@@ -2,7 +2,7 @@
 
 It’s 5:01 p.m. Your boss types “Quick sync?” You type “Sure!” Then you delete it. Ask Spark to help you clarify what’s needed. If something more serious happens at work, look up official resources, organise what happened, and draft a request for help.
 
-[Try it online](https://cileme.awesome-astron-workflow.dev/?lang=en) · [Download the Android beta APK](https://github.com/FenjuFu/cileme/releases/download/v0.3.1/cileme-0.3.1-arm64.apk) · [v0.3.1 release notes](https://github.com/FenjuFu/cileme/releases/tag/v0.3.1) · [中文](README.md)
+[Try it online](https://cileme.awesome-astron-workflow.dev/?lang=en) · [Download the Android beta APK](https://github.com/FenjuFu/cileme/releases/download/v0.3.2/cileme-0.3.2-arm64.apk) · [v0.3.2 release notes](https://github.com/FenjuFu/cileme/releases/tag/v0.3.2) · [中文](README.md)
 
 | Check in | Play | Quit math | Replies |
 | --- | --- | --- | --- |
@@ -32,9 +32,9 @@ Both the web and Android versions include practice scenarios, a private incident
 
 The MIT-licensed catalogue links to each publisher’s original material. To contribute, edit `rights-catalogue` and the region list in [index.html](index.html), including the jurisdiction, topics, publisher, bilingual titles, official URL and type.
 
-## Android beta v0.3.1
+## Android beta v0.3.2
 
-1. Install the [ARM64 APK](https://github.com/FenjuFu/cileme/releases/download/v0.3.1/cileme-0.3.1-arm64.apk) on Android 10 or later. It uses the same signing certificate as v0.2.0 for in-place updates. All five sections and built-in drafts are available offline.
+1. Install the [ARM64 APK](https://github.com/FenjuFu/cileme/releases/download/v0.3.2/cileme-0.3.2-arm64.apk) on Android 10 or later. It uses the same signing certificate as v0.2.0 for in-place updates. All five sections and built-in drafts are available offline.
 2. For on-device drafting, download [Spark-X2.6-4B-Q4_K_M.gguf](https://huggingface.co/XHToken/Spark-X2.6-4B-GGUF/resolve/fae6a00409d2eca299624e8690f8f15617c4552e/Spark-X2.6-4B-Q4_K_M.gguf) separately. The GGUF is about 3.54 GB. Allow 4 GB of extra space for the app’s copy.
 3. Select **Import Spark GGUF** in **Replies** or **Rights**. The app checks the SHA-256 and runs the model with llama.cpp. An existing model stays available. **Remove model** deletes only the app’s copy.
 
